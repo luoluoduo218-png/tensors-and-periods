@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=29mm,bottom=28mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{163E53}
+\definecolor{link}{HTML}{00625F}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link,pdfauthor={GPT-6.3 Astra and Fuxiang Zhu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\paperheader}[2]{%
+ \pagestyle{fancy}\fancyhf{}
+ \fancyhead[L]{\small\color{ink}#1}
+ \fancyhead[R]{\small\color{ink}#2}
+ \fancyfoot[C]{\thepage}
+ \renewcommand{\headrulewidth}{0.25pt}}
+\newcommand{\frontmatter}[3]{%
+ \hypersetup{pdftitle={#1}}
+ \thispagestyle{plain}
+ \begin{center}
+ {\small\sffamily\color{link} RESEARCH NOTE \quad #2 \qquad / \qquad PREPRINT \quad v1}\\[15pt]
+ {\LARGE\bfseries\color{ink}#3\par}\vspace{12pt}
+ {\large GPT-6.3 Astra\quad and\quad
+ \href{https://github.com/luoluoduo218-png}{Fuxiang Zhu}}\\[5pt]
+ {\small 22 December 2026}
+ \end{center}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+
+\newcommand{\bits}{\{0,1\}^{n}}
+\newcommand{\unit}{R^{\times}}
+\newcommand{\tn}{T_n(t)}
+\begin{document}
+\paperheader{Integral bond dimensions on a triangle}{Tensor networks}
+\frontmatter{Integral bond dimensions on a triangle}{01}
+ {Integral bond dimensions on a triangle}
+
+\begin{abstract}
+Consider a triangle tensor network with two bond dimensions fixed at
+$d=2^n$. We give a family of integer tensors for which the least possible
+third dimension is $d$ over the rationals and $d^2$ over the integers.
+Each vertex flattening has $d^2$ nonzero Smith factors, all one. More generally, over any nonzero commutative ring the
+answer distinguishes units from nonunits. The lower bound survives
+arbitrary mixing of the $n$ copies. Its proof exposes two indices at one
+vertex and finds a triangular minor indexed by subsets. Among finite simple graphs, precisely the forests preserve
+realizability of every integral target under passage from rational to
+integral coefficients with fixed bond dimensions.
+\end{abstract}
+
+\section{The question}
+
+Let $G$ be a finite graph. Give each edge $e$ a positive integer $r_e$,
+its \emph{bond dimension}, and each vertex $v$ a finite free output
+module $V_v$ over a nonzero commutative ring $R$ with identity. A
+realization consists of one linear map at each vertex,
+\[
+  L_v:\bigotimes_{e\ni v}R^{r_e}\longrightarrow V_v .
+\]
+Using the standard basis on each edge, the output is
+\begin{equation}\label{eq:network}
+  \sum_{(a_e)}\ \bigotimes_{v}
+    L_v\!\left(\bigotimes_{e\ni v}e_{a_e}\right),
+       \qquad 1\leq a_e\leq r_e .
+\end{equation}
+Edge labels are shared by their endpoints. Equality is exact, including
+the scalar. The sizes of local coefficients are unrestricted.
+
+Suppose the output has integer coordinates. Can every rational
+realization be replaced by an integer one with the same bond dimensions?
+
+
+\paragraph{The family.}
+Write $i,j,k\in\bits$, set $d=2^n$ for $n\geq 1$, and let
+$h(i,j,k)$ count coordinates at which all three bits agree. Each of
+$A,B,C$ has output module $R^{d^2}$, with a basis indexed by ordered
+pairs of strings. For $t\in R$ put
+\begin{equation}\label{eq:tensor}
+  \tn=\sum_{i,j,k} t^{2h(i,j,k)}
+  e^A_{ij}\otimes e^B_{jk}\otimes e^C_{ki},\qquad t^0=1 .
+\end{equation}
+This is the $n$th tensor power of $T_1(t)$ after grouping like vertices.
+At $t=1$ the tensor is the matrix multiplication tensor. At $t=0$
+each coordinate forbids the two constant triples.
+
+\begin{theorem}[One free bond]\label{thm:main}
+Fix the dimensions of $CA$ and $BC$ at $d$, and let $q_R(n,t)$ be the
+least dimension of $AB$ in a realization of \eqref{eq:tensor}. Then
+\[
+ q_R(n,t)=
+ \begin{cases}
+ d & \text{if }t\in\unit,\\
+ d^2 & \text{if }t\notin\unit .
+ \end{cases}
+\]
+Each vertex flattening contains a permuted $d^2$ by $d^2$ identity matrix.
+\end{theorem}
+
+In particular, taking any prime $p$ for $t$ gives
+$q_{\Q}(n,p)=2^n$ and $q_{\Z}(n,p)=4^n$. The same jump occurs
+when comparing the rational fiber of the integral model with
+its reduction modulo $p$. For instance, at $n=3$ the two fixed bonds have
+dimension eight, and the third requires dimension sixty-four over $\Z$.
+
+\paragraph{Relation to earlier work.}
+The boundary tensor used here has a classical source.
+Landsberg, Qi and Ye \cite[Section 3]{LQY} exhibit a degeneration of
+matrix multiplication using diagonal and off-diagonal projections.
+In their two-dimensional example, take the first two leading
+projections to be diagonal and the third off-diagonal. The three trace
+terms in the limit retain the triples with $i=j$ or $j=k$.
+Complementing the middle bit $j$ in both outputs containing it gives
+$T_1(0)$. Thus the six-term tensor itself is already present in the
+nonclosedness example. Our question is the exact dimension of
+\emph{one} bond for every power, with the other two held fixed.
+
+Restriction and degeneration on networks, including interpolation to
+convert a degeneration into several exact terms, are studied in
+\cite{CLVW,CLSW}. The arithmetic comparison in \cite{ATG} motivates
+asking which restrictions survive a change of coefficients. We use
+the fixed graph and exact equality in \eqref{eq:network} throughout.
+The integral constructions in Section~\ref{sec:slack} use elementary
+counts and require no division.
+
+\section{Exposing the third vertex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Flatten at $A$, indexing the rows by $(i,j)$. The column labels
+$((j,k),(k,i))$ determine the row. Each row has a unit entry equal
+to $1$, for example at $k$ the bitwise complement of $j$. These entries
+give the stated submatrix. Cyclic symmetry gives the other two cases.
+Over $\Z$ the identity minor forces every nonzero Smith factor to
+equal one.
+
+Over a field, the flattening at $A$ factors through its $dq$ local
+inputs, so $q\geq d$. Reducing any realization modulo a maximal ideal
+gives the same bound over $R$. If $t$ is a unit, let $u,v,w$ count
+the coordinates of agreement in the pairs $(i,j),(j,k),(k,i)$,
+respectively. One coordinate contributes either one or three agreements,
+so
+\begin{equation}\label{eq:counts}
+  u+v+w=n+2h(i,j,k).
+\end{equation}
+Use the ordinary labels $i,j,k$ on $CA,AB,BC$ and multiply the
+respective outputs at $A,B,C$ by $t^{u-n},t^v,t^w$. This realizes
+\eqref{eq:tensor} with $q=d$.
+
+For any $t$ there is a realization with $q=d^2$. Use the label
+$(j,i')$ on $AB$. Vertex $A$ outputs $e^A_{ij}$ if $i=i'$ and zero
+otherwise. Vertex $B$ outputs $t^{2h(i',j,k)}e^B_{jk}$ and vertex $C$
+outputs $e^C_{ki}$. Only the choice $i'=i$ survives.
+
+Now assume $t$ is a nonunit. Choose a maximal ideal containing $t$
+and work over its residue field $K$. It suffices to bound $q$ for
+$T_n(0)$ over $K$. The map $L_C$ has $d^2$ inputs and $d^2$ outputs.
+The full row rank of the flattening at $C$ forces $L_C$ to be
+invertible. Apply $L_C^{-1}$ to the $C$ output. This exposes the
+two edge indices $a$ on $CA$ and $b$ on $BC$. Flatten again, now
+with rows $(i,j,a)$ and columns $(j',k,b)$. Its entries have the form
+\begin{equation}\label{eq:open}
+  M_{(i,j,a),(j',k,b)}
+    =\sum_{\lambda=1}^{q}
+       (L_A)_{ij,a\lambda}(L_B)_{j'k,\lambda b}.
+\end{equation}
+Consequently $\rank M\leq q$.
+
+Computing the same matrix from \eqref{eq:tensor} forces $j=j'$,
+so there are $d$ diagonal blocks $M_j$. In $M_j$, group rows by
+$i$ and columns by $k$. The resulting $(i,k)$ block is zero if
+$h(i,j,k)>0$. Otherwise it is the $d$ by $d$ reshaping of
+$L_C^{-1}e^C_{ki}$, a nonzero matrix. Index these groups by
+\[
+ S=\{\ell:i_\ell=j_\ell\},\qquad
+ U=\{\ell:k_\ell\ne j_\ell\}.
+\]
+For fixed $j$ these are bijections onto the subsets of
+$\{1,\ldots,n\}$. A block is nonzero precisely when $S\subseteq U$.
+Order both lists first by cardinality and then by the same tie-breaking
+rule. Everything below the block diagonal vanishes. Choose the row
+and column of one nonzero entry in each diagonal block. The resulting
+$d$ by $d$ minor is upper triangular with nonzero diagonal. Hence
+$\rank M_j\geq d$ for each $j$, and
+\[
+   q\ \geq\ \rank M=\sum_j\rank M_j\ \geq\ d^2 .
+\]
+No tensor product structure was imposed on $L_C^{-1}$.
+\end{proof}
+
+\begin{example}\label{ex:two}
+For $n=2$ the support of each $M_j$ in the proof is as follows.
+A star denotes a nonzero matrix of size four, with no specified entry
+required to be nonzero.
+\[
+\begin{array}{c|cccc}
+ S\backslash U & \varnothing & \{1\} & \{2\} & \{1,2\}\\ \hline
+ \varnothing & *&*&*&*\\
+ \{1\} &0&*&0&*\\
+ \{2\} &0&0&*&*\\
+ \{1,2\} &0&0&0&*
+\end{array}
+\]
+The independent choices of entries in the four diagonal blocks explain
+why an arbitrary change of basis at $C$ cannot remove the obstruction.
+\end{example}
+
+\section{Which graphs preserve integral realizability?}
+
+\begin{theorem}\label{thm:forest}
+Let $G$ be a finite simple graph. The following are equivalent.
+\begin{enumerate}
+\item $G$ is a forest.
+\item For all positive bond and output dimensions, every integer tensor
+with a rational realization on $G$ has an integer realization on $G$
+with the same dimensions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First consider a tree and a nonzero integral target $T$. Choose a
+root. Each nonroot vertex determines a descendant subtree $S$ and
+an incoming edge $e$. Let $W_S$ be the tensor product of the output
+lattices on $S$. In $W_S\otimes\Q$ let $U_S$ be the column space of
+the flattening of $T$ with the $S$ side indexing rows. The edge cut
+gives $\dim U_S\leq r_e$. The lattice
+\[
+   D_S=U_S\cap W_S
+\]
+is saturated, since $mw\in U_S$ with $m\ne 0$ implies $w\in U_S$.
+Thus a basis of $D_S$ extends to an integral basis of $W_S$.
+
+For the top vertex $v$ of $S$, let $S_1,\ldots,S_l$ be the child
+subtrees. The columns defining $U_S$ are contractions of $T$ on
+the complement of $S$. They belong to
+$(V_v\otimes\Q)\otimes\bigotimes_i U_{S_i}$, since contraction
+outside any child leaves a vector in its column space. In extended
+bases for the $D_{S_i}$, all coefficients outside these subspaces
+vanish. For each basis vector of $D_S$ the remaining coefficients
+are integers, giving
+\[
+    D_S\ \subseteq\ V_v\otimes\bigotimes_i D_{S_i}.
+\]
+Use these expansions for the entries of the local map at $v$, with
+the parent label selecting a basis vector of $D_S$. At the root expand
+$T$ itself. Padding unused labels by zero gives the required realization.
+The zero target is immediate. For a forest, connect components by
+auxiliary edges of dimension one, apply the tree argument, and then
+remove the auxiliary labels.
+
+Conversely, take a simple cycle and choose three of its vertices in
+cyclic order. Place the three outputs of $T_1(2)$ there, and take
+rank-one output modules at every other vertex. Set dimensions to two
+on the cycle and one elsewhere. The rational triangle realization
+extends along the three paths by identity matrices. An integral
+realization would give an integral triangle realization by multiplying
+the matrices along each path and absorbing them into an endpoint.
+All factors off the cycle are scalars and can also be absorbed.
+This contradicts Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Allowing two bonds to grow}\label{sec:slack}
+
+Keep $t=p$ prime and return to integer coefficients. If only one of
+the three dimensions may exceed $d$, that dimension must reach $d^2$.
+Allowing two to increase changes the answer even at the level of
+exponential rates.
+
+\begin{proposition}\label{prop:aux}
+In the order $(CA,AB,BC)$ the dimensions
+$\bigl(d(n+1),d,d(n+1)\bigr)$ suffice for $T_n(p)$. If the first
+and last dimensions are both $d(n+1)$ and $q_n$ is the least middle
+dimension, then $\lim_{n\to\infty}n^{-1}\log_2 q_n=1$.
+\end{proposition}
+\begin{proof}
+Append labels $u',v'\in\{0,\ldots,n\}$ to $CA,BC$ respectively.
+Vertex $A$ accepts exactly $u'=u$ and $B$ accepts exactly $v'=v$,
+using the counts in \eqref{eq:counts}. Vertex $C$ knows $w$ and
+outputs the factor $p^{u'+v'+w-n}$ if the exponent is nonnegative,
+and zero otherwise. The unique accepted pair gives the required
+coefficient. The flattening at $A$ yields $d/(n+1)\le q_n\le d$,
+which proves the limit.
+\end{proof}
+
+\paragraph{A lower bound under a symmetry restriction.}
+Consider maps that pass the principal labels through unchanged and
+use only their local counts for the weights. With auxiliary dimensions
+$a,b$ on $CA,BC$ this asks for integer vectors $f(u),g(v)$ of lengths
+$a,b$ and integer $a$ by $b$ matrices $H(w)$ such that
+\begin{equation}\label{eq:restricted}
+ f(u)^{\mathsf T} H(w) g(v)=p^{u+v+w-n}
+\end{equation}
+for every realizable triple of counts.
+
+\begin{proposition}\label{prop:counts}
+Any realization of \eqref{eq:restricted} satisfies
+$a,b\ge \lfloor n/3\rfloor+1$.
+\end{proposition}
+\begin{proof}
+Put $m=\lfloor n/3\rfloor$. Use row and column indices $0\le s,r\le m$
+in the matrix $f(2s)^{\mathsf T}H(n-m-2r)g(m)$. Its rank modulo $p$
+is at most $a$. For $s\ge r$ the counts are feasible. Indeed, choose
+the numbers of coordinates of the four types (all equal, only $i=j$,
+only $j=k$, only $k=i$) to be
+\[
+   s-r,\quad s+r,\quad m-s+r,\quad n-m-s-r .
+\]
+They are nonnegative and sum to $n$. Thus the entry is $p^{2(s-r)}$
+for $s\ge r$. Reduction gives an upper triangular matrix with ones on
+the diagonal, regardless of the unconstrained entries. Exchanging
+$u$ and $v$ gives the bound for $b$.
+\end{proof}
+
+This argument gives the order of both extra dimensions for the
+restricted maps. It leaves open here whether constant factors on two
+bonds suffice for unrestricted integer maps with $AB$ fixed at $d$.
+
+\paragraph{A sufficient condition on general graphs.}
+The counting idea extends to coefficients with several prime factors.
+Fix bases, including the output bases, in \eqref{eq:network}.
+
+\begin{proposition}\label{prop:tree}
+Suppose a rational realization on a fixed connected graph has the
+following property. For every assignment of edge and output labels,
+the product of the selected local entries is an integer. Then its
+$n$th tensor power admits an integer realization after multiplying
+$r_e^n$ by a polynomial in $n$ on each edge of any chosen spanning
+tree. All other dimensions remain $r_e^n$.
+\end{proposition}
+\begin{proof}
+Root the spanning tree. List the finitely many primes appearing in the
+numerators or denominators of nonzero local entries. For a fixed
+selection of labels across all copies, a vertex with a zero factor
+outputs zero. Otherwise it computes the sign and the vector of prime
+valuations of its product. Each component of every subtree total lies
+between $-cn$ and $cn$ for a fixed integer $c$, since the graph and
+the maps are fixed.
+
+Append to each tree edge a label for the valuation vector of the
+subtree below it. Each nonroot vertex checks that the label toward its
+parent equals its own vector plus the labels received from its children.
+If the check succeeds, it contributes its sign, and otherwise zero.
+The root computes the full sum, contributes its sign times the product
+of the corresponding prime powers, and returns zero for a negative
+component. Exactly one assignment passes the checks on any nonzero
+term. Its full sum is componentwise nonnegative by hypothesis, so
+the product is recovered exactly. With $s$ primes each extra label
+has at most $(2cn+1)^s$ values.
+\end{proof}
+
+The condition in Proposition~\ref{prop:tree} applies before summation.
+An integer output obtained by cancellation of fractional terms alone
+does not justify the construction.
+
+\paragraph{Verification and provenance.}
+The accompanying \texttt{check.py} verifies finite instances and
+enumerates the $20{,}160$ invertible changes of basis at $C$ for
+$n=1$ over $\F_2$. The minimum rank in \eqref{eq:open} is four.
+The proofs above do not depend on the enumeration. This preprint
+grew out of research note 26.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{CLVW} M. Christandl, A. Lucia, P. Vrana and A. H. Werner.
+\href{https://doi.org/10.21468/SciPostPhys.9.3.042}{Tensor network representations from the geometry of entangled states}.
+\emph{SciPost Physics} \textbf{9} (2020), 042.
+\bibitem{CLSW} M. Christandl, V. Lysikov, V. Steffan, A. H. Werner and F. Witteveen.
+\href{https://doi.org/10.22331/q-2024-12-11-1560}{The resource theory of tensor networks}.
+\emph{Quantum} \textbf{8} (2024), 1560.
+\bibitem{LQY} J. M. Landsberg, Y. Qi and K. Ye.
+\href{https://arxiv.org/abs/1105.4449}{On the geometry of tensor network states}.
+arXiv:1105.4449v2 (2012).
+\bibitem{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}.
+Preprint, December 2026.
+\end{thebibliography}
+\end{document}

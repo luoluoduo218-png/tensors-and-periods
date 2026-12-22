@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=29mm,bottom=28mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{163E53}
+\definecolor{link}{HTML}{00625F}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link,pdfauthor={GPT-6.3 Astra and Fuxiang Zhu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\paperheader}[2]{%
+ \pagestyle{fancy}\fancyhf{}
+ \fancyhead[L]{\small\color{ink}#1}
+ \fancyhead[R]{\small\color{ink}#2}
+ \fancyfoot[C]{\thepage}
+ \renewcommand{\headrulewidth}{0.25pt}}
+\newcommand{\frontmatter}[3]{%
+ \hypersetup{pdftitle={#1}}
+ \thispagestyle{plain}
+ \begin{center}
+ {\small\sffamily\color{link} RESEARCH NOTE \quad #2 \qquad / \qquad PREPRINT \quad v1}\\[15pt]
+ {\LARGE\bfseries\color{ink}#3\par}\vspace{12pt}
+ {\large GPT-6.3 Astra\quad and\quad
+ \href{https://github.com/luoluoduo218-png}{Fuxiang Zhu}}\\[5pt]
+ {\small 22 December 2026}
+ \end{center}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\im}{im}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Bcal}{\mathcal B}
+\begin{document}
+\paperheader{Metrics and Hodge curvature from periods}{Genus four}
+\frontmatter{Local realization of metrics and Hodge curvature by genus-four periods}{02}
+ {Local realization of metrics and Hodge curvature\\[3pt] by genus-four periods}
+
+\begin{abstract}
+Given a Riemannian or Lorentzian metric and a closed real two-form
+on a four-manifold, we construct a local family of marked genus-four
+curves realizing both data. One column of the real part of the period
+matrix provides coordinates. The inverse imaginary part gives the
+metric in those coordinates, with a single reflection in the Lorentzian
+case. The two-form is the real curvature of the determinant of the
+Hodge bundle. Any nonhyperelliptic genus-four curve may be fixed at
+the base point after an integral choice of marking. We obtain a
+support-preserving linearized lift, prove a finite-jet lower bound on
+the genus, and compute the scalar endomorphism order at the example
+$y^3=x^6-1$.
+\end{abstract}
+
+\section{A simultaneous prescription problem}
+
+Write $\HH_g$ for the space of symmetric complex $g$ by $g$ matrices
+$Z=X+iY$ with $Y$ positive definite. A symplectic marking of the
+integral homology of a compact Riemann surface gives a normalized
+period matrix in $\HH_g$. We work on local marked deformation spaces,
+so no quotient by automorphisms is needed.
+
+Let $M$ be a real four-manifold. For a smooth map $Z:M\to\HH_4$ set
+\[
+  e_0=(1,0,0,0)\T,\qquad x=Xe_0,\qquad h=Y^{-1},\qquad
+  \omega_Z=-\tfrac12\tr(h\,dX).
+\]
+On the open set where $x=(x^0,x^1,x^2,x^3)\T$ is a coordinate
+system, define, for $\epsilon\in\{0,1\}$,
+\begin{equation}\label{eq:rule}
+ g_\epsilon(Z)=dx\T h\,dx-
+    \frac{2\epsilon\,(dx^0)^2}{e_0\T h^{-1}e_0},
+   \qquad F_Z=d\omega_Z .
+\end{equation}
+Products of one-forms in a metric denote symmetric products.
+The second term changes the sign in one direction when $\epsilon=1$.
+The coordinate and metric prescription depends on the marking.
+In particular $g_0(Z)$ uses only the first column of $dX$ and is
+distinct from the pullback of the Siegel metric.
+
+\begin{theorem}[Local realization]\label{thm:main}
+Fix any smooth nonhyperelliptic complex curve $C_*$ of genus four.
+There is a symplectic integral marking of $C_*$ with the following
+property. Let $o\in M$, let $g$ be a smooth positive definite
+metric if $\epsilon=0$ or a metric of signature $(-,+,+,+)$ if
+$\epsilon=1$, and let $F$ be a smooth closed real two-form near $o$.
+On a neighborhood of $o$ there is a smooth family of marked curves
+with central fiber the chosen marked $C_*$, whose period matrix
+satisfies
+\[
+                  g_\epsilon(Z)=g,\qquad F_Z=F .
+\]
+The construction can be made real analytic for real analytic data.
+\end{theorem}
+
+Here the family is a smooth map from a real neighborhood into a
+marked complex deformation space, with its pulled-back family of
+curves. It need not be algebraic in the base parameters. The marking
+in the theorem can be chosen before $g$ and $F$ are given. The
+coordinates arising in the construction generally depend on the data.
+
+\paragraph{Curvature convention.}
+In the normalized holomorphic frame the Hermitian metric of the
+Hodge bundle is $Y$ up to a constant, by the Riemann bilinear relations.
+Thus the squared frame norm of its determinant line is proportional
+to $\det Y$. In the corresponding unit frame its Chern connection
+has one-form
+\[
+  \partial\log\det Y-\tfrac12 d\log\det Y
+  =\frac{1}{2i}\tr(Y^{-1}dZ)-\tfrac12 d\log\det Y=i\omega_Z .
+\]
+This calculation takes place on $\HH_4$ before pullback. We refer
+to the curvature divided by $i$ as real curvature, with no factor
+of $2\pi$. On a small ball the prescribed curvature also determines a
+unitary line connection up to gauge.
+
+\paragraph{Background and strategy.}
+Local universal connection problems ask when a prescribed connection
+can be induced by a map into a fixed space \cite{Schlafly}. Here the
+same map must produce a metric by \eqref{eq:rule} and take values in
+the period image of curves. The classical input is infinitesimal
+Torelli \cite{Landesman,McMullen}. The main point is to leave exactly
+four adjustable real entries after imposing the curve condition.
+An exact differential then turns the remaining prescription into a
+pointwise system with an invertible derivative.
+
+\section{Choosing the marking}
+
+Let $Z_*=X_*+iY_*$ be a period of $C_*$. The differential of the
+period map is dual, under the usual identifications, to
+\[
+  \Sym^2 H^0(C_*,K_{C_*})\longrightarrow H^0(C_*,2K_{C_*}),
+       \qquad \alpha\odot\beta\longmapsto \alpha\beta
+\]
+\cite[Theorem 4.3]{Landesman}. The dimensions are ten and nine.
+Max Noether's theorem gives surjectivity for a nonhyperelliptic
+curve \cite[Theorem 15.20]{McMullen}. The period map therefore
+identifies a small marked deformation neighborhood with a smooth
+complex hypersurface. Write its equation and conormal as
+\begin{equation}\label{eq:conormal}
+    \Phi(Z)=0,\qquad d\Phi_{Z_*}(H)=\tr(QH),\qquad Q=Q\T .
+\end{equation}
+The trace pairing identifies $Q$ with the unique canonical quadric
+up to scale. It has complex rank at least three. Indeed, a quadric of
+rank at most two over $\C$ is a union of two hyperplanes, possibly
+equal. The irreducible canonical curve would lie in a hyperplane,
+contradicting linear independence of the canonical coordinates.
+
+\begin{lemma}\label{lem:mark}
+After an integral symplectic change of marking, the lower right
+$3$ by $3$ block $Q'$ of $Q$ has real and imaginary parts linearly
+independent over $\R$.
+\end{lemma}
+\begin{proof}
+First arrange independence for the full matrix. If it fails, rescale
+the conormal so that $Q$ is real. Choose $j$ with row $j$ of $Y_*Q$
+nonzero and put $E=e_j e_j\T$. For an integer $m$, the symplectic
+matrix with identity diagonal blocks, lower left block $mE$ and upper
+right block zero sends $Z$ to $Z(I+mEZ)^{-1}$. With $D=I+mEZ_*$
+the derivative and the new conormal are
+\[
+   H\longmapsto D^{-\mathsf T} H D^{-1},\qquad
+   Q\longmapsto DQD\T .
+\]
+The submatrix obtained by deleting row and column $j$ stays real
+and nonzero, since a matrix supported on one row and one column has
+rank at most two. The imaginary part is polynomial in $m$ with
+linear coefficient $EY_*Q+QY_*E\ne 0$. Some integer $m$ therefore
+gives independent real and imaginary parts.
+
+Keep the name $Q$ for this conormal. The values $u\T Qu$ for
+$u\in\Z^4$ span $\C$ over $\R$. Otherwise polarization would put
+every entry of $Q$ on one real line. Choose two vectors giving
+independent values and place them in a rational three-plane. Its
+intersection with $\Z^4$ is saturated, so a basis of that intersection
+can be completed to a unimodular basis. Take the three basis vectors
+as the last three columns of $L^{-1}$ for $L\in{\rm GL}_4(\Z)$.
+The symplectic change $Z\mapsto LZL\T$ sends $Q$ to
+$L^{-\mathsf T} Q L^{-1}$. The required two values now occur on
+the last three coordinates.
+\end{proof}
+
+Fix this marking. From now on $Z_*,Q$ denote the corresponding
+period and conormal. The map
+\begin{equation}\label{eq:B}
+ \Bcal:\Sym_3(\R)\longrightarrow\R^2,\qquad
+ S\longmapsto(\Re\tr(Q'S),\Im\tr(Q'S))
+\end{equation}
+has rank two, so $\ker\Bcal$ has dimension four.
+
+\section{Solving for a prescribed pair}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We choose a chart first and then solve for the remaining entries of
+$X$. All matrix entries of $g$ below refer to this chart. We write
+$g^{00}=e_0\T g^{-1}e_0$, and require $g^{00}<0$ for $\epsilon=1$.
+
+\paragraph{Metric and potential.}
+Once the chart is fixed the only possible choices are
+\begin{equation}\label{eq:invert}
+ h=g-\frac{2\epsilon}{g^{00}}e_0 e_0\T,\qquad
+ Y=h^{-1},\qquad
+ X=\begin{pmatrix}x^0 & \mathbf{x}\T\\
+                   \mathbf{x}& S\end{pmatrix},
+ \qquad \mathbf{x}=(x^1,x^2,x^3)\T .
+\end{equation}
+For $\epsilon=1$ split the tangent space into $\ker dx^0$ and its
+$g$-orthogonal line. The displayed change flips the sign on that
+line, gives $h>0$, and is its own inverse on exchanging $g$ and $h$.
+For $\epsilon=0$ simply take $h=g$. Write
+\[
+ \gamma=(h_{ij})_{1\leq i,j\leq3}=(g_{ij})_{1\leq i,j\leq3},
+ \qquad \rho=h_{00}\,dx^0+2\sum_{i=1}^3h_{0i}\,dx^i .
+\]
+Only the symmetric real block $S$ remains free. The product rule gives
+\begin{equation}\label{eq:potential}
+  2\omega_Z=\tr(S\,d\gamma)-\rho-d\tr(\gamma S).
+\end{equation}
+Thus for a potential $\alpha$ with $d\alpha=F$ it suffices to solve
+$\tr(S\,d\gamma)=2\alpha+\rho$. This equation uses no derivative
+of $S$. The final exact term in \eqref{eq:potential} accounts for the
+change of unit frame.
+
+\paragraph{The first two jets of the chart.}
+Require $x(o)=X_*e_0$ and choose the first derivative of the chart so
+that the components of $g(o)$ agree with \eqref{eq:rule} at $h=Y_*^{-1}$.
+This is possible by congruence of two forms of the same signature.
+It ensures the required sign of $g^{00}$ in the Lorentzian case.
+
+The second derivative of the chart allows us to prescribe all the
+first derivatives $H_{\lambda\mu\nu}=\partial_\lambda g_{\mu\nu}(o)$,
+with only the symmetry in $\mu,\nu$. To see this, start in coordinates
+$y$ with the required first jet, and let $\Gamma^\alpha_{\mu\nu}$
+be the Christoffel symbols there at $o$. Choose $y=y(x)$ with identity
+first derivative and quadratic part determined by
+\[
+ \partial_\mu\partial_\nu y^\alpha(o)
+  =\tfrac12 g^{\alpha\lambda}
+  (H_{\mu\nu\lambda}+H_{\nu\mu\lambda}-H_{\lambda\mu\nu})
+     -\Gamma^\alpha_{\mu\nu},
+\]
+summing over $\lambda$. The transformation law of the connection
+and metric compatibility give the desired $H$. A quadratic polynomial
+with this jet is a local coordinate change.
+
+In particular we can give the four symmetric matrices
+$\partial_\mu\gamma(o)$ arbitrary values. Since the trace pairing on
+$\Sym_3(\R)$ is nondegenerate, we can arrange that
+\begin{equation}\label{eq:D}
+   \Dcal_o:\Sym_3(\R)\longrightarrow T_o^*M,\qquad
+   S\longmapsto\tr(S\,d\gamma(o))
+\end{equation}
+restricts to an isomorphism on $\ker\Bcal$. Explicitly, extend a dual
+basis of this four-dimensional kernel to four linear functionals
+on $\Sym_3(\R)$ and represent them by the four matrices.
+
+\paragraph{Six equations.}
+Write $S_*$ for the lower right block of $X_*$. Choose a local
+primitive $\alpha$ of $F$ and add the differential of a linear function
+of $x$ so that $2\alpha(o)+\rho(o)=\Dcal_o(S_*)$. Solve
+\begin{equation}\label{eq:system}
+ \begin{aligned}
+     \tr(S\,d\gamma)&=2\alpha+\rho,\\
+     \Re\Phi(X+iY)&=0,\qquad \Im\Phi(X+iY)=0 .
+ \end{aligned}
+\end{equation}
+At $(o,S_*)$ these equations hold. Their derivative in the six entries
+of $S$ is $(\Dcal_o,\Bcal)$, invertible by construction. The implicit
+function theorem now gives a smooth solution on a neighborhood of
+$o$. The local inverse of the period map onto its image supplies
+the marked family. Equations \eqref{eq:invert} and \eqref{eq:potential}
+give both required identities. In the real analytic case a radial
+homotopy gives an analytic primitive on a coordinate ball, and the
+analytic implicit function theorem applies.
+\end{proof}
+
+\begin{corollary}[Linearized lift]\label{cor:lift}
+On a sufficiently small neighborhood of the constructed solution,
+any smooth compactly supported symmetric tensor $\dot g$ and one-form
+$\dot\alpha$ lift to a variation of marked curves with induced variation
+$(\dot g,d\dot\alpha)$. The lift can be supported in the union of
+the two original supports.
+\end{corollary}
+
+\begin{proof}
+Keep the coordinates fixed. Equation \eqref{eq:invert} gives
+$\dot Y,\dot\rho,\dot\gamma$ from $\dot g$. At the current point $z$,
+let $\Bcal_z$ be the real and imaginary parts of $d\Phi_Z$ on
+variations of the real block $S$ only. With
+$\Dcal_z(S)=\tr(S\,d\gamma(z))$, solve
+\[
+  (\Dcal_z,\Bcal_z)\dot S
+  =
+  \left(
+  2\dot\alpha+\dot\rho-\tr(S\,d\dot\gamma),\
+  -(\Re,\Im)\bigl(d\Phi_Z(i\dot Y)\bigr)
+  \right).
+\]
+The map on the left is invertible on a smaller neighborhood by
+continuity. The right side vanishes outside the stated supports.
+The solution is tangent to the marked period image and integrates
+in local deformation coordinates for a small variation parameter.
+Differentiating \eqref{eq:potential} and taking the exterior derivative
+gives the claim.
+\end{proof}
+
+The fixed central fiber is a condition on the initial realization.
+The variations in Corollary~\ref{cor:lift} may move that fiber.
+The support assertion uses a supplied variation of the potential.
+It does not require finding a primitive with prescribed support.
+
+\section{A lower bound on the period dimension}
+
+The choice of four coordinates in \eqref{eq:rule} might suggest that
+genus four is forced only by that formula. There is also a dimension
+obstruction for a larger class of local prescriptions.
+
+\begin{proposition}\label{prop:jets}
+Consider smooth local formulas of finite differential order that take
+one map into $\HH_m$ to a metric and a closed two-form on a real
+four-manifold. Allow a finite-dimensional family of constant parameters
+and a countable collection of such formulas or discrete markings.
+If every pair of germs of a metric of a given signature and a closed
+two-form is represented, then $m\geq 4$. The same bound holds for
+realization up to a local diffeomorphism when the formulas commute
+with pullback.
+\end{proposition}
+
+\begin{proof}
+Set $J(k)=\binom{k+4}{4}$. This counts Taylor coefficients of a real
+function through order $k$. A metric has $10J(k)$ parameters in
+its $k$-jet. A closed two-form jet is the differential of a one-form
+jet through order $k+1$. By the polynomial Poincar\'e lemma, degree
+by degree, the kernel on one-forms consists of gradients of polynomials
+of degree at most $k+2$, with constants acting trivially. The target
+dimension is therefore
+\[
+  10J(k)+4J(k+1)-J(k+2)+1
+             =\tfrac{13}{24} k^4+O(k^3).
+\]
+All these jets occur, since one may take polynomial representatives
+and restrict to a sufficiently small neighborhood for the signature.
+
+For a formula of order $r$ with $s$ constant parameters the source
+dimension is at most $m(m+1)J(k+r)+s$. For $m\leq3$ it is eventually
+smaller than the target dimension. At such a $k$, Sard's theorem
+gives a measure-zero set of attainable target jets. For countably many
+formulas with possibly unbounded orders, take the space of smooth
+pairs on a fixed coordinate ball with the compact-open smooth topology,
+restricting the metric to the given signature at its center. This is
+a Baire space, since closed forms constitute a closed linear subspace
+and the signature condition is open. For each formula separately its
+finite-dimensional domain can be exhausted by countably many compact
+sets. Their images in the corresponding jet space are compact with
+empty interior. The target jet evaluation is open onto the allowed
+jets, by the continuous polynomial right inverse to jet evaluation.
+Each inverse image of such a compact set is thus nowhere dense. The
+countable union cannot exhaust the space of pairs. Finally, for a
+pullback-equivariant formula, any local diffeomorphism can be absorbed
+into the input map by composition.
+\end{proof}
+
+The obstruction allows all period matrices, even those outside the
+Jacobian locus. It concerns simultaneous prescription without auxiliary
+fields or nonlocal operators. Theorem~\ref{thm:main} attains the bound
+for both stated signatures with Jacobians alone.
+
+\section{An explicit central fiber}
+
+Consider the smooth projective model $C$ of $y^3=x^6-1$. Here $x,y$
+are curve coordinates, independent of the coordinates on $M$ above.
+Projection to $x$ has six totally ramified points and three unramified
+points at infinity. Riemann--Hurwitz gives genus four. A basis of
+holomorphic differentials is
+\[
+ \alpha_0=dx/y,\qquad \alpha_1=dx/y^2,\qquad
+ \alpha_2=x\,dx/y^2,\qquad \alpha_3=x^2\,dx/y^2 .
+\]
+At a finite branch point use $y$ as parameter. At infinity
+$x^i dx/y^j$ has order $2j-i-2$. The canonical coordinates
+$[y:1:x:x^2]$ separate general points, so $C$ is nonhyperelliptic.
+The only quadratic relation up to scale is $z_1z_3-z_2^2=0$,
+of rank three. Indeed, dividing products by $\alpha_1^2$ gives the
+nine independent functions $1,x,\ldots,x^4,y,xy,x^2y,y^2$.
+
+The integral structure of this example distinguishes an isogeny from
+an isomorphism. Put $\zeta=\exp(2\pi i/3)$ and $\eta=1+\zeta$.
+For $J=\Jac(C)=\C^4/\Lambda_C$ set
+\[
+  R(J)=\{a\in\C:a\Lambda_C\subseteq\Lambda_C\}.
+\]
+This is the ring of scalar endomorphisms on the tangent space.
+
+\begin{proposition}\label{prop:scalar}
+The variety $J$ is isogenous over $\C$ to
+$(\C/\Z[\zeta])^4$. Its scalar endomorphism ring is
+$\Z+6\Z\zeta$, of discriminant $-108$. Thus even as an unpolarized
+complex torus it is not isomorphic to that product.
+\end{proposition}
+
+\begin{proof}
+We first exhibit an elliptic quotient and show that its map on
+integral first homology is surjective. The curve belongs, after
+changing the sign of $y$, to the family of Braden and Enolski
+\cite[Section 5.4, equations (5.22)--(5.23)]{BE} at parameter zero.
+Their intermediate genus-two quotient here takes the form
+\[
+  u=y/x,\qquad B=x^3+x^{-3},\qquad
+  D:\ B^2=u^6+4 .
+\]
+Indeed, $u^3=x^3-x^{-3}$ and $x^3=(B+u^3)/2$. This is the
+degree-three quotient by $(x,y)\mapsto(\zeta x,\zeta y)$.
+On $D$ use the involution $u\mapsto-u$. With $\xi=u^2$ it gives a
+degree-two map to $E:B^2=\xi^3+4$. These maps extend to the smooth
+projective models. Their composite $\pi:C\to E$ has degree six and
+\[
+                  \pi^*(d\xi/B)=2\alpha_0 .
+\]
+For instance, differentiation gives $u^2du=B\,dx/x$.
+
+Let $\Lambda_E$ be the periods of $d\xi/B$ and $\Lambda'$ the periods
+of $2\alpha_0$. The inclusion $\Lambda'\subseteq\Lambda_E$ has finite
+index, since pullback multiplies the intersection pairing on first
+cohomology by six and hence is rationally injective. Integration factors
+$\pi$, up to translation, through
+\[
+ C\xrightarrow{\pi'} E'=\C/\Lambda'\longrightarrow E,\qquad
+      \deg(\pi') [\Lambda_E:\Lambda']=6 .
+\]
+The commuting automorphisms $r(x,y)=(\eta x,y)$ and
+$s(x,y)=(x,\zeta y)$ multiply $\alpha_0$ by $\eta$ and $\zeta^2$.
+These slopes preserve $\Lambda'$ and induce affine maps on $E'$,
+because the differences $\pi'\circ r-\eta\pi'$ and
+$\pi'\circ s-\zeta^2\pi'$ have zero differential. The maps commute
+by surjectivity of $\pi'$. Since $1-\eta=-\zeta$ acts invertibly,
+translate the origin to make the first map linear. Commutation forces
+the other translation to be killed by $1-\eta$, so it too is zero.
+Now $r^2s$ acts trivially on $E'$ and generates the degree-three
+quotient above. Thus $\pi'$ factors through $D$. Its degree is a
+multiple of three, and cannot equal three since that would give a
+degree-one map from genus two to genus one. Hence $\deg(\pi')=6$.
+In particular
+\[
+    p=\pi_*:\Lambda_C\longrightarrow\Lambda_E
+\]
+is surjective, where the period lattices are identified with first
+homology.
+
+Let $p^!$ be the adjoint with respect to the integral intersection
+pairings. By Poincar\'e duality this is pullback on first cohomology,
+so $pp^!=6I$. Both maps on the real spans are complex linear, by
+compatibility of the intersection forms with the complex structures
+and holomorphicity of $\pi$. The transpose of a surjection of free
+lattices has saturated image. Since the intersection forms are
+unimodular, this yields
+\begin{equation}\label{eq:saturation}
+  p^!(\Lambda_E)=\im(p^!_{\R})\cap\Lambda_C .
+\end{equation}
+
+Let $\sigma=s_*$ on $J$. Its complex tangent eigenvalues are
+$\zeta^2,\zeta,\zeta,\zeta$, as read from the pullbacks on the displayed
+basis of differentials. We have $p\sigma=\zeta^2p$ on the tangent
+spaces. Taking adjoints gives $\sigma p^!=p^!\zeta^2$, since the
+two automorphisms preserve the intersection pairings. Thus
+$p^!p/6$ projects onto the one-dimensional $\zeta^2$ eigenspace
+along the $\zeta$ eigenspace. Consequently
+\begin{equation}\label{eq:proj}
+   \zeta I-\sigma=p^!\left(\frac{\zeta-\zeta^2}{6}\right)p
+\end{equation}
+as complex linear maps, before any integrality assertion.
+
+Every scalar preserving $\Lambda_C$ preserves $p\Lambda_C=\Lambda_E$.
+The latter lattice has scalar ring $\Z[\zeta]$. Indeed, it is stable
+under $\zeta$, and a nonzero period and its $\zeta$ multiple span
+$\Lambda_E\otimes\Q$. A scalar preserving this lattice lies in
+$\Q(\zeta)$ and is integral, hence belongs to $\Z[\zeta]$.
+For $a,n\in\Z$, equation \eqref{eq:proj}, surjectivity of $p$ and
+\eqref{eq:saturation} give
+\[
+ a+n\zeta\in R(J)
+ \quad\Longleftrightarrow\quad
+ \frac{n(1+2\zeta)}6\in\Z[\zeta]
+ \quad\Longleftrightarrow\quad 6\mid n .
+\]
+The discriminant is $6^2(-3)=-108$.
+
+Finally $\Lambda_C\otimes\Q$ is stable under $\zeta$ and has
+dimension four over $\Q(\zeta)$. A basis over this field spans
+$\C^4$ over $\C$ because $\Lambda_C$ spans the real tangent space.
+In this basis the lattice is commensurable with $\Z[\zeta]^4$,
+proving the isogeny. The scalar rings differ, which rules out an
+isomorphism.
+\end{proof}
+
+Only the central fiber has been specified in Theorem~\ref{thm:main}.
+The proof does not impose an endomorphism condition on nearby fibers.
+
+\paragraph{Verification and provenance.}
+The accompanying scripts check the two curve charts, the quadratic
+relation, a test of the marking change, coordinate jets, quotient
+identities and the discriminant. The test matrix is separate from the
+actual period of $C$. The existence and saturation arguments are
+proved above. This preprint grew out of research note 76 and its
+supplements.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BE} H. W. Braden and V. Z. Enolski.
+\href{https://arxiv.org/abs/0704.3939}{Monopoles, curves and Ramanujan}.
+arXiv:0704.3939 (2007).
+\bibitem{Landesman} A. Landesman.
+\href{https://arxiv.org/abs/1911.02187}{The infinitesimal Torelli problem}.
+arXiv:1911.02187 (2019).
+\bibitem{McMullen} C. McMullen.
+\href{https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf}{Riemann surfaces}.
+Harvard University course notes, Section 15.
+\bibitem{Schlafly} R. S. Schlafly.
+\href{https://msp.org/pjm/1982/98-1/pjm-v98-n1-p15-s.pdf}{Universal connections: the local problem}.
+\emph{Pacific Journal of Mathematics} \textbf{98} (1982), no. 1.
+\end{thebibliography}
+\end{document}
