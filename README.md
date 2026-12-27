@@ -14,7 +14,7 @@ even though each vertex flattening has only unit nonzero Smith factors.
 The proof turns the support of a matrix into the inclusion order on subsets.
 It also gives a characterization of forests by preservation of integral realizability.
 
-[PDF · 5 pages](triangle/triangle.pdf) · [LaTeX](triangle/triangle.tex) · [Exact checks](triangle/check.py)
+[PDF · 5 pages](triangle/triangle.pdf) · [LaTeX](triangle/triangle.tex) · [Exact checks](triangle/check.py) · [Lean 4](lean/README.md#triangle)
 
 ## [Local realization of metrics and Hodge curvature by genus-four periods](periods/periods.pdf)
 
@@ -25,9 +25,15 @@ The construction uses marked period matrices and allows any nonhyperelliptic gen
 as the central fiber. A jet count explains the lower bound for finite-order local rules.
 For the example $y^3=x^6-1$, the scalar endomorphism order of the Jacobian has conductor six.
 
-[PDF · 7 pages](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Period checks](periods/check_periods.py) · [Order checks](periods/check_order.py)
+[PDF · 7 pages](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Period checks](periods/check_periods.py) · [Order checks](periods/check_order.py) · [Lean 4](lean/README.md#genus-four-periods)
 
-## Reproducing the checks
+## Lean 4 proofs
+
+The [Lean project](lean/README.md) proves the sharp bound in Theorem 1.1 of the triangle paper
+and verifies selected steps of the genus-four argument under explicit hypotheses.
+The [verification instructions](lean/README.md#verification) cover both papers.
+
+## Reproducing the Python checks
 
 Run the commands from the repository root with Python 3.10 or newer.
 The triangle script uses only the standard library. The other two scripts use SymPy.
