@@ -36,6 +36,7 @@ Under the hypotheses of OpenAI's *Synthetic arithmetic cohomology I* and its Art
 translating one balanced edge can reverse the sign while preserving every width and energy.
 For a spanning simple cycle of any length, the proposed correction to the matching sum
 is the negative polarization of the energy between the path convolution and the closing edge.
+[Related work](cycles/README.md#related-work) includes two finite-graph formulas and another conditional Lean proof.
 
 [PDF · 5 pages](cycles/cycles.pdf) · [LaTeX](cycles/cycles.tex) · [中文全文](cycles/sac-cycles/README.md) · [Proof and checks](cycles/README.md) · [Lean 4](cycles/lean4-rings-reviewed/README.md)
 

@@ -40,7 +40,7 @@
 \hypersetup{pdftitle={The simple-cycle term in synthetic arithmetic Riemann--Roch}}
 \thispagestyle{plain}
 \begin{center}
-{\small\sffamily\color{link} RESEARCH NOTE \quad 03 \qquad / \qquad PREPRINT \quad v1}\\[14pt]
+{\small\sffamily\color{link} RESEARCH NOTE \quad 03 \qquad / \qquad PREPRINT \quad v1.1}\\[14pt]
 {\LARGE\bfseries\color{ink}The simple-cycle term in synthetic\\[3pt] arithmetic Riemann--Roch\par}\vspace{10pt}
 {\large\href{https://github.com/luoluoduo218-png}{Fuxiang Zhu}}\\[4pt]
 {\small Research with ChatGPT and Codex \quad $\cdot$ \quad 30 December 2026}
@@ -302,11 +302,24 @@ half-lines used in interpolation. The final seams need no separation.
 See the \repo{README.md}{reproduction guide} for the pinned Lean build,
 kernel replay and finite checks. This preprint has not been peer reviewed.
 
-\begin{thebibliography}{2}
+\paragraph{Related work.}
+Liu and Liu~\cite{LL} and He and Jian~\cite{HJ} give finite-graph
+formulas under their respective hypotheses. On a spanning cycle the
+covers consist of a matching with singletons or the entire cycle, giving
+\eqref{main}. Both arguments use section quotients and interpolation.
+See also \href{https://github.com/ALSTAKL/synthetic-cycle-proof}{ALSTAKL's conditional Lean reduction}.
+We learned of these works during the publication search and claim no priority.
+
+\begin{thebibliography}{4}
+\small
 \bibitem{I} OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}}.
 OpenAI Math Release, 25 December 2026. See the forest theorem and the
 \vol{9459}{9486}{paragraph on cycles} following its proof.
 \bibitem{A} OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{\emph{Artin holomorphy and positive interpolation}}.
 OpenAI Math Release, 25 December 2026, Corollary 6.5.
+\bibitem{LL} C. Liu and C. Liu. \href{https://hexagonmath.org/2612.09483v1}{\emph{Riemann--Roch for Finite Seam Graphs in Synthetic Arithmetic Cohomology}}.
+Hexagon 2612.09483v1, 27 December 2026, Theorem 1.2 and (6.2).
+\bibitem{HJ} K. He and W. Jian. \href{https://hexagonmath.org/2612.10119v1}{\emph{A Cycle Formula for Riemann--Roch in Synthetic Arithmetic Cohomology}}.
+Hexagon 2612.10119v1, 28 December 2026, Theorem 1.1.
 \end{thebibliography}
 \end{document}
