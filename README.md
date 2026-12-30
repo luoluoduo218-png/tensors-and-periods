@@ -1,8 +1,8 @@
 # Tensors and Periods
 
-**GPT-6.3 Astra and Fuxiang Zhu**
+Three mathematical preprints with Lean 4 projects · Updated 30 December 2026
 
-Two independent mathematical preprints · Version 1 · 22 December 2026
+The first two papers are by **GPT-6.3 Astra and Fuxiang Zhu** (22 December 2026).
 
 ## [Integral bond dimensions on a triangle](triangle/triangle.pdf)
 
@@ -27,16 +27,30 @@ For the example $y^3=x^6-1$, the scalar endomorphism order of the Jacobian has c
 
 [PDF · 7 pages](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Period checks](periods/check_periods.py) · [Order checks](periods/check_order.py) · [Lean 4](lean/README.md#genus-four-periods)
 
+## [The simple-cycle term in synthetic arithmetic Riemann–Roch](cycles/cycles.pdf)
+
+Fuxiang Zhu · Research with ChatGPT and Codex · 30 December 2026
+
+Can the three edge energies determine the Euler characteristic of a triangle?
+Under the hypotheses of OpenAI's *Synthetic arithmetic cohomology I* and its Artin companion,
+translating one balanced edge can reverse the sign while preserving every width and energy.
+For a spanning simple cycle of any length, the proposed correction to the matching sum
+is the negative polarization of the energy between the path convolution and the closing edge.
+
+[PDF · 5 pages](cycles/cycles.pdf) · [LaTeX](cycles/cycles.tex) · [中文全文](cycles/sac-cycles/README.md) · [Proof and checks](cycles/README.md) · [Lean 4](cycles/lean4-rings-reviewed/README.md)
+
 ## Lean 4 proofs
 
 The [Lean project](lean/README.md) proves the sharp bound in Theorem 1.1 of the triangle paper
 and verifies selected steps of the genus-four argument under explicit hypotheses.
-The [verification instructions](lean/README.md#verification) cover both papers.
+The [verification instructions](lean/README.md#verification) cover those two papers.
+
+The [cycle project](cycles/README.md#reproduction) separately verifies the cycle formula under [explicit upstream hypotheses](cycles/lean4-rings-reviewed/REVIEW.md).
 
 ## Reproducing the Python checks
 
 Run the commands from the repository root with Python 3.10 or newer.
-The triangle script uses only the standard library. The other two scripts use SymPy.
+The triangle and cycle scripts use only the standard library. The two period scripts use SymPy.
 The following commands use a virtual environment on macOS or Linux.
 
 ```sh
@@ -45,6 +59,8 @@ python3 -m venv .venv
 .venv/bin/python triangle/check.py
 .venv/bin/python periods/check_periods.py
 .venv/bin/python periods/check_order.py
+.venv/bin/python cycles/sac-triangle/check.py
+.venv/bin/python cycles/sac-cycles/check.py
 ```
 
 - The triangle script enumerates all 20,160 elements of $\mathrm{GL}_4(\mathbb F_2)$ for one copy.
@@ -54,18 +70,19 @@ python3 -m venv .venv
 - The order script checks the quotient formulas and the discriminant $-108$.
   The integral surjectivity argument is in Section 5 of the paper.
 
-The computations test finite cases and algebraic identities. Both papers contain proofs independent of the scripts.
+The computations test finite cases and algebraic identities. The proofs are independent of the Python scripts.
 
 To rebuild the PDFs with Tectonic, run
 
 ```sh
 (cd triangle && tectonic triangle.tex)
 (cd periods && tectonic periods.tex)
+(cd cycles && tectonic cycles.tex)
 ```
 
 ## Status
 
-These preprints grew out of research notes 26 and 76. Each paper is self-contained.
-Neither preprint has undergone peer review. The references identify related work and the authors make no claim of priority.
+These preprints grew out of research notes 26 and 76. They have not undergone peer review.
+The references identify related work. No priority claim is intended.
 
-[Download the two BibTeX entries](citations.bib)
+[Download the three BibTeX entries](citations.bib)

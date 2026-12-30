@@ -1,0 +1,84 @@
+@artin_cycle : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : IsGalois ℚ K]
+  [inst_3 : IsTotallyComplex K] {J : Type} [inst_4 : Fintype J] {n : ℕ} {U : Models K J} {F : U.Continuation}
+  (Z : ZeroCount F),
+  U.Analysis F →
+    ∀ (k : ℕ) (T : Padding (Z.space k)) (R : Complexes n (seam (Gal K)) (level K)) {s : ℝ},
+      0 ≤ s →
+        ∀ (E : Deletion R (Z.space k) s),
+          CohomologyLaws E T ⋯ →
+            ∀ (M : ℝ) (X : Twist n (Signed (Gal K)) ((level K).At M)),
+              X.chord = 0 →
+                R.euler ((level K).atBand M X) =
+                  s * (matching F.spectrum (fullWidth (level K) M X) X.rim - traceSum F.spectrum X.rim)
+@cycle_of_separated : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : IsGalois ℚ K]
+  [inst_3 : IsTotallyComplex K] {J : Type} [inst_4 : Fintype J] {n : ℕ} {U : Models K J} {F : U.Continuation},
+  separatedFormula F →
+    ∀ (Z : ZeroCount F) (k : ℕ) (T : Padding (Z.space k)) (R : Complexes n (seam (Gal K)) (level K)) {s : ℝ},
+      0 ≤ s →
+        ∀ (E : Deletion R (Z.space k) s),
+          CohomologyLaws E T ⋯ →
+            ∀ (M : ℝ) (X : Twist n (Signed (Gal K)) ((level K).At M)),
+              X.chord = 0 →
+                R.euler ((level K).atBand M X) =
+                  s * (matching F.spectrum (fullWidth (level K) M X) X.rim - traceSum F.spectrum X.rim)
+@triangle_of_separated : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : IsGalois ℚ K]
+  [inst_3 : IsTotallyComplex K] {J : Type} [inst_4 : Fintype J] {U : Models K J} {F : U.Continuation},
+  separatedFormula F →
+    ∀ (Z : ZeroCount F) (k : ℕ) (T : Padding (Z.space k)) (R : Complexes 0 (seam (Gal K)) (level K)) {s : ℝ},
+      0 ≤ s →
+        ∀ (E : Deletion R (Z.space k) s),
+          CohomologyLaws E T ⋯ →
+            ∀ (M : ℝ) (X : Twist 0 (Signed (Gal K)) ((level K).At M)),
+              R.euler ((level K).atBand M X) =
+                s * (matching F.spectrum (fullWidth (level K) M X) X.rim - traceSum F.spectrum X.rim)
+'ATG.Cycle.Fine.Fields.artin_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Cycle.Fine.Fields.triangle_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Cycle.Fine.Fields.cycle_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Cycle.Fine.Fields.triangle_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Cycle.Fine.Fields.four_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ATG.Cycle.Fine.Fields.artin_cycle
+Required [ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Complexes,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Analytic.WeilLimit,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit]
+Absent [ATG.Cycle.Fine.Fields.separatedFormula, ATG.Cycle.Fine.Fields.restricted_pair]
+PASS ATG.Cycle.Fine.Fields.cycle_of_separated
+Required [ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Complexes,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ ATG.Cycle.Fine.Fields.restricted_pair]
+Absent [ATG.Cycle.Fine.Analytic.WeilLimit,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit,
+ ATG.Cycle.Fine.Fields.artin_cycle]
+PASS ATG.Cycle.Fine.Fields.triangle_of_separated
+Required [ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Complexes,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ ATG.Cycle.Fine.Fields.restricted_pair]
+Absent [ATG.Cycle.Fine.Analytic.WeilLimit,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit,
+ ATG.Cycle.Fine.Fields.artin_cycle]

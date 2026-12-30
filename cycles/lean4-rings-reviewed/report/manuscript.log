@@ -1,0 +1,4 @@
+PASS sac-cycles/README.md SHA-256 ff8798dc5ba6a934883d3090c3d3051e640273e5af29a483edd6166584cfabd6
+PASS sections 1-8 at [9, 33, 100, 147, 211, 296, 347, 413]
+PASS equations 1-13 at [20, 79, 95, 107, 115, 164, 172, 206, 217, 250, 291, 364, 370]
+PASS sac-cycles/check.py SHA-256 29efcae5e78055a0a47ade3fbc9d37d28723d77daac6633a83a41e526ae7444d

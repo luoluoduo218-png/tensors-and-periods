@@ -1,0 +1,140 @@
+REJECT Alternating.telescope / wrong lower boundary sign
+  Clean prefix PASS. Alternating.lean:17:9 unsolved goals
+REJECT Alternating.telescope / missing upper kernel
+  Clean prefix PASS. Alternating.lean:17:9 unsolved goals
+REJECT Long.component / opposite next kernel
+  Clean prefix PASS. Long.lean:55:2 type mismatch
+REJECT AllDegrees.complete_sum / wrong signed Euler term
+  Clean prefix PASS. AllDegrees.lean:42:2 type mismatch, term
+REJECT Slot.pin_difference / reversed cone subtraction
+  Clean prefix PASS. Slot.lean:77:2 type mismatch
+REJECT Forest.forest_iff / full rim allowed as forest
+  Clean prefix PASS. Forest.lean:50:44 application type mismatch
+REJECT Forest.induced_erase / induced chosen by one endpoint
+  Clean prefix PASS. Forest.lean:69:70 application type mismatch
+REJECT Sides.rim_order / cycle closing orientation inverted
+  Clean prefix PASS. Sides.lean:34:28 application type mismatch
+REJECT Difference.poly_change / erase the wrong vertex
+  Clean prefix PASS. Difference.lean:52:24 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Match.term_eq / positive energy sign
+  Clean prefix PASS. Match.lean:19:63 unsolved goals
+REJECT Measure.original_integral / wrong Fourier matrix inverse
+  Clean prefix PASS. Measure.lean:32:58 unsolved goals
+REJECT Measure.cost_eq / lost half in energy
+  Clean prefix PASS. Measure.lean:48:46 unsolved goals
+REJECT Measure.arm_charge / swap exit mass
+  Clean prefix PASS. Measure.lean:68:13 tactic 'unfold' failed to unfold 'ATG.Cycle.Fine.dst' at
+REJECT Widths.width_lower / wrong pole displacement
+  Clean prefix PASS. Widths.lean:53:2 unsolved goals
+REJECT Widths.realizes / uncorrected normalized pole
+  Clean prefix PASS. Widths.lean:81:73 unsolved goals
+REJECT Offset.back / discard a null chord toll
+  Clean prefix PASS. Offset.lean:30:31 unsolved goals
+REJECT Margins.back / discard exterior toll
+  Clean prefix PASS. Margins.lean:31:46 application type mismatch
+REJECT Counts.square_pair / diagonal gap starts too late
+  Clean prefix PASS. Counts.lean:51:21 application type mismatch
+REJECT Counts.count_extra / under-count all omitted pairs
+  Clean prefix PASS. Counts.lean:42:2 omega could not prove the goal:
+REJECT Global.global_at / drop global extra masses
+  Clean prefix PASS. Global.lean:43:2 tactic 'rfl' failed, the left-hand side
+REJECT Star.cut_polynomial / wrong top minus bottom
+  Clean prefix PASS. Star.lean:68:2 ring failed, ring expressions not equal
+REJECT Star.kept / forget the inactive unary data
+  Clean prefix PASS. Star.lean:26:10 unsolved goals
+REJECT Price.star_difference / misprice the comparison star
+  Clean prefix PASS. Price.lean:20:82 unsolved goals
+REJECT Spokes.keep_all / neglect incident seams
+  Clean prefix PASS. Spokes.lean:43:24 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Spokes.star_unit / wrong active unit width
+  Clean prefix PASS. Spokes.lean:57:55 unsolved goals
+REJECT SingleCut.actual_cone / wrong cut slope
+  Clean prefix PASS. SingleCut.lean:48:18 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Delta.split_mass / signed split is addition
+  Clean prefix PASS. Delta.lean:64:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Residual.signed / failed translation of signed decrement
+  Clean prefix PASS. Residual.lean:36:2 ring failed, ring expressions not equal
+REJECT Primary.original_unary / retaining deleted vertex
+  Clean prefix PASS. Primary.lean:36:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Small.uniform_small / loss of uniformity in small edge
+  Clean prefix PASS. Small.lean:41:33 application type mismatch
+REJECT Ring.all_cycle / incorrect final trace sign
+  Clean prefix PASS. Ring.lean:41:2 type mismatch
+REJECT SquareTrial.diag_fees / incorrect nonzero endpoint cost
+  Clean prefix PASS. SquareTrial.lean:43:2 tactic 'rfl' failed, the left-hand side
+REJECT Ends.endpoints / zero-map obstruction ignored
+  Clean prefix PASS. Ends.lean:61:70 unsolved goals
+REJECT CellMass.mass_time / time interval counted without probability
+  Clean prefix PASS. CellMass.lean:92:2 unsolved goals
+REJECT CellMass.mass_place / wrong place weight
+  Clean prefix PASS. CellMass.lean:84:2 unsolved goals
+REJECT CellMass.mass_sub / reversed sign of anchor
+  Clean prefix PASS. CellMass.lean:73:51 unsolved goals
+REJECT CellField.mass_interval / mass multiplied by group degree
+  Clean prefix PASS. CellField.lean:27:76 unsolved goals
+REJECT CellTrial.signs / left closed endpoint lost
+  Clean prefix PASS. CellTrial.lean:28:68 unsolved goals
+REJECT CellTrial.signs / wrong right endpoint convention
+  Clean prefix PASS. CellTrial.lean:28:69 unsolved goals
+REJECT CellTrial.cost_overlap / too large overlapping pole
+  Clean prefix PASS. CellTrial.lean:31:45 unsolved goals
+REJECT CellTables.simultaneous / dropped time contribution
+  Clean prefix PASS. CellTables.lean:83:4 application type mismatch
+REJECT CellGraph.widths_table / lost width of pole
+  Clean prefix PASS. CellGraph.lean:69:25 application type mismatch
+REJECT CellGraph.widths_keep / foreign width added during compression
+  Clean prefix PASS. CellGraph.lean:88:56 unsolved goals
+REJECT CellSlot.slot_sum / wrong sign of mixed cone
+  Clean prefix PASS. CellSlot.lean:30:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT CellSigned.signed_delta / wrong signed mixed slope
+  Clean prefix PASS. CellSigned.lean:32:2 ring failed, ring expressions not equal
+REJECT CellSigned.signed_delta / deleted vertex restored in signed slope
+  Clean prefix PASS. CellSigned.lean:32:2 ring failed, ring expressions not equal
+REJECT CellStar.star_unit / calibration still keeps all vertices
+  Clean prefix PASS. CellStar.lean:48:11 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT CellStar.star_difference / incorrect star price
+  Clean prefix PASS. CellStar.lean:57:78 unsolved goals
+REJECT CellShift.positive / negative effective order allowed
+  Clean prefix PASS. CellShift.lean:38:4 type mismatch, term
+REJECT CellShift.increase_eq / pin increment changes all axes
+  Clean prefix PASS. CellShift.lean:26:2 unsolved goals
+REJECT CellStar.actual_slot / active slot priced as uncut
+  Clean prefix PASS. CellStar.lean:70:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT CellThird.forest_zero / forest after zero packet negated
+  Clean prefix PASS. CellThird.lean:39:2 type mismatch
+REJECT CellThird.third / old scalar used twice
+  Clean prefix PASS. CellThird.lean:68:2 type mismatch
+REJECT CellSpectrum.cost_sum / energy factor doubled
+  Clean prefix PASS. CellSpectrum.lean:36:2 type mismatch
+REJECT CellSpectrum.energy_support / zero energies counted as edges
+  Clean prefix PASS. CellSpectrum.lean:43:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT CellFinal.printed / positive trace in all-cell main proof
+  Clean prefix PASS. CellFinal.lean:42:85 type mismatch
+REJECT CellCycle.normalized_cycle / hidden non-unit multiplier
+  Clean prefix PASS. CellCycle.lean:41:14 tactic 'assumption' failed
+REJECT CellTrial.negative_scale / positive multiplier used for negative mass
+  Clean prefix PASS. CellTrial.lean:53:25 application type mismatch
+REJECT Audit / EulerData hidden in a structure
+  Clean PASS. PREMISES AxisAudit.leak: forbidden dependency Quantitative.EulerData
+REJECT Audit / smuggled forest theorem
+  Clean PASS. BODY AxisAudit.splice: forbidden dependency RimEuler.AllPairs.ForestTheorem
+REJECT Audit / reverse route in forward proof
+  Clean PASS. BODY AxisAudit.reverseUse: forbidden dependency RimEuler.AllPairs.active_of_print
+REJECT Audit / recycled ring answer
+  Clean PASS. BODY AxisAudit.circular: forbidden dependency RimEuler.AllPairs.all_cycle
+REJECT Audit / hidden trace
+  Clean PASS. BODY AxisAudit.traceAlias: forbidden dependency ATG.Cycle.Fine.Analytic.traceSum
+REJECT Audit / deletion hidden inside active slot
+  Clean PASS. PREMISES AxisAudit.hiddenDeletion: forbidden dependency RimEuler.Cells.EffectiveLaw
+REJECT Audit / assumed unit normalization
+  Clean PASS. BODY AxisAudit.hiddenScale: forbidden dependency RimEuler.Cells.UnitObject
+REJECT Audit / reversed slot derivation
+  Clean PASS. BODY AxisAudit.hiddenCircular: forbidden dependency RimEuler.Cells.Test.reverse
+REJECT Audit / full cycle result as premise
+  Clean PASS. BODY AxisAudit.finalResult: forbidden dependency RimEuler.Cells.cycle_by_cone
+REJECT Audit / test diagram in production proof
+  Clean PASS. BODY AxisAudit.diagramAsOracle: forbidden dependency RimEuler.Cells.Test.exampleDiagram
+REJECT Audit / trace integral hidden in a definition
+  Clean PASS. BODY AxisAudit.contraction: forbidden dependency RimEuler.Cells.traceTerm
+REJECT Audit / unexpected binder
+  Clean PASS. AxisAudit.extra: binder heads changed

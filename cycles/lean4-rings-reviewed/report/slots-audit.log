@@ -1,0 +1,1145 @@
+PASS FIELDS SlotBridge.Original
+  must use [SlotBridge.Twists.slot,
+ SlotBridge.Twists.cut,
+ SlotBridge.Twists.step,
+ SlotBridge.IsGuard,
+ SlotBridge.Piece.Forest,
+ SlotBridge.Covers]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Frame,
+ SlotBridge.Board,
+ SlotBridge.Cube,
+ SlotBridge.Guards,
+ SlotBridge.Link,
+ SlotBridge.Canonical,
+ SlotBridge.Original.frame]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Board.reindex
+  must use [SlotBridge.Twists.slot,
+ SlotBridge.Match.cut,
+ SlotBridge.Match.shift_comm,
+ SlotBridge.cone_square,
+ SlotBridge.Board.step]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Original,
+ SlotBridge.Frame,
+ SlotBridge.Cube.Upper,
+ SlotBridge.Inertia]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Original.frame
+  must use [SlotBridge.Twists.slot,
+ SlotBridge.Twists.cut,
+ SlotBridge.Twists.step,
+ SlotBridge.IsGuard,
+ SlotBridge.Original,
+ SlotBridge.Original.forest,
+ SlotBridge.Original.rule3,
+ SlotBridge.Original.rule4,
+ SlotBridge.Board.of_guard,
+ SlotBridge.Board.reindex,
+ SlotBridge.Match.align]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Cube.Upper,
+ SlotBridge.Inertia,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.canonical
+  must use [SlotBridge.Board.compareSlot_top,
+ SlotBridge.Board.compareSlot_natural,
+ SlotBridge.Board.reindex_top,
+ SlotBridge.Board.reindex_up,
+ SlotBridge.Link.compare,
+ SlotBridge.Twists.enter]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Original,
+ SlotBridge.Frame,
+ SlotBridge.Inertia,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS FIELDS SlotBridge.Volume
+  must use [SlotBridge.Inertia, SlotBridge.Frame, SlotBridge.Guards, SlotBridge.Covers, SlotBridge.Piece.Forest]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Volume.laws]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS FIELDS SlotBridge.Raw
+  must use [SlotBridge.Mix.Single, CochainComplex.mappingCone]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ ATG.Cycle.Fine.Complexes,
+ SlotBridge.Raw.inject,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Raw.inject
+  must use [SlotBridge.Raw.single, SlotBridge.Mix.one, SlotBridge.Mix.between, SlotBridge.mono_of_cone]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ ATG.Cycle.Fine.Complexes,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Link.compare
+  must use [SlotBridge.coneIso,
+ SlotBridge.cone_exact,
+ SlotBridge.cone_epi,
+ SlotBridge.Cube.upper_total,
+ ATG.Cycle.Fine.WideCube.nextIso,
+ SlotBridge.Link.Comparison.rise,
+ SlotBridge.Link.Comparison.natural]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.mono_of_cone,
+ SlotBridge.Frame,
+ ATG.Cycle.Fine.Complexes,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Board.translate
+  must use [SlotBridge.compare_change, SlotBridge.Change.entry, ATG.Cycle.Fine.Complexes.mapped]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.path
+  must use [SlotBridge.Link.rise_mono_clean,
+ SlotBridge.Link.rise_mono,
+ SlotBridge.mono_of_cone,
+ SlotBridge.overlap_zero,
+ SlotBridge.rise_used,
+ SlotBridge.Frame.forest,
+ SlotBridge.path_forest,
+ SlotBridge.path_nodup]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.pin
+  must use [SlotBridge.Link.rise_mono,
+ SlotBridge.mono_of_cone,
+ SlotBridge.Frame.forest,
+ SlotBridge.pin_forest,
+ SlotBridge.end_nodup]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.join
+  must use [SlotBridge.Link.rise_zero_iff, SlotBridge.Frame.rule4, SlotBridge.join_config, SlotBridge.join_nodup]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.forest,
+ SlotBridge.mono_of_cone]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.closePair
+  must use [SlotBridge.Link.rise_zero_iff,
+ SlotBridge.Frame.rule3,
+ SlotBridge.close_config,
+ SlotBridge.covers,
+ SlotBridge.Orbit.full_sum,
+ SlotBridge.fee_witness,
+ SlotBridge.end_pair,
+ SlotBridge.close_nodup]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule4,
+ SlotBridge.Frame.forest,
+ SlotBridge.mono_of_cone]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Nested.short_exact
+  must use [SlotBridge.Nested.into,
+ SlotBridge.Nested.onto,
+ CategoryTheory.ShortComplex.exact_of_f_is_kernel,
+ CategoryTheory.ShortComplex.exact_of_g_is_cokernel]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Frame,
+ SlotBridge.Board,
+ SlotBridge.Cube,
+ SlotBridge.Guards,
+ SlotBridge.Link,
+ SlotBridge.Canonical,
+ ATG.Cycle.Fine.Length,
+ SlotBridge.Original,
+ SlotBridge.Volume]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Propagation.inclusion
+  must use [SlotBridge.Propagation.guard_le,
+ SlotBridge.Propagation.contains,
+ ATG.Cycle.Fine.Square.contain,
+ ATG.Cycle.Fine.WideCube.square_vanish]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.Length,
+ SlotBridge.Original,
+ SlotBridge.Frame,
+ SlotBridge.Volume,
+ ATG.Cycle.Fine.Diagram.pin_le,
+ SlotBridge.Link.compare]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Propagation.result
+  must use [SlotBridge.Propagation.inclusion,
+ SlotBridge.Nested.short_exact,
+ SlotBridge.Propagation.push_kernel,
+ SlotBridge.Propagation.push_top,
+ SlotBridge.Board.compareSlot_top,
+ SlotBridge.Link.compare]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Original,
+ SlotBridge.Frame,
+ SlotBridge.Volume,
+ ATG.Cycle.Fine.Diagram.pin_le,
+ SlotBridge.Volume.exact_defect,
+ SlotBridge.Frame.path,
+ SlotBridge.Frame.pin,
+ SlotBridge.Link.rise_mono]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PREMISES SlotBridge.first_gap
+  must use [SlotBridge.Twists.slot,
+ SlotBridge.Twists.cut,
+ SlotBridge.Twists.step,
+ SlotBridge.IsGuard,
+ SlotBridge.Original,
+ SlotBridge.Raw,
+ SlotBridge.Inertia,
+ ATG.Cycle.Fine.Analytic.Allowance,
+ ATG.Cycle.Fine.Chain]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Frame,
+ SlotBridge.Board,
+ SlotBridge.Cube,
+ SlotBridge.Guards,
+ SlotBridge.Link,
+ SlotBridge.Canonical,
+ SlotBridge.Volume.laws,
+ SlotBridge.EulerInputs.deletion]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.first_gap
+  must use [SlotBridge.Original.frame,
+ SlotBridge.Original.forest,
+ SlotBridge.Original.rule3,
+ SlotBridge.Original.rule4,
+ SlotBridge.Board.of_guard,
+ SlotBridge.Board.reindex,
+ SlotBridge.Match.align,
+ SlotBridge.canonical,
+ SlotBridge.all_effective,
+ SlotBridge.Propagation.result,
+ SlotBridge.Nested.short_exact,
+ SlotBridge.Frame.path,
+ SlotBridge.Frame.pin,
+ SlotBridge.Frame.join,
+ SlotBridge.Frame.closePair,
+ SlotBridge.Frame.forest,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4,
+ SlotBridge.widen_without_euler,
+ SlotBridge.Raw.inject,
+ SlotBridge.Link.compare,
+ ATG.Cycle.Fine.absoluteLabels,
+ ATG.Cycle.Fine.Atlas.pays,
+ SlotBridge.Link.rise_mono_clean]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Volume.laws,
+ SlotBridge.EulerInputs.deletion,
+ SlotBridge.Volume.exact_defect,
+ SlotBridge.Volume.two_terms]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.forest_comparison
+  must use [SlotBridge.Frame.forest,
+ SlotBridge.Link.project_iff,
+ SlotBridge.Truncate.left_quasi,
+ SlotBridge.Truncate.right_quasi_iff]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.closed_comparison_iff
+  must use [SlotBridge.Frame.closed_range,
+ SlotBridge.Frame.closure_criterion,
+ SlotBridge.Link.obstruction_iff,
+ SlotBridge.Link.project_iff]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4,
+ SlotBridge.Frame.pin]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Volume.laws
+  must use [SlotBridge.Frame.path,
+ SlotBridge.Frame.pin,
+ SlotBridge.Frame.join,
+ SlotBridge.Frame.closePair,
+ SlotBridge.Frame.forest,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4,
+ SlotBridge.wide_of_reserve,
+ SlotBridge.upper_of_reserve,
+ SlotBridge.Link.compare]
+  excludes [ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.Diagram.defect,
+ SlotBridge.Volume.exact_defect]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Frame.branch_negative
+  must use [SlotBridge.obstruction, SlotBridge.branchKernel, SlotBridge.Link.kernelIso, SlotBridge.Frame.forest]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4,
+ SlotBridge.Frame.pin]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Volume.exact_defect
+  must use [SlotBridge.Volume.identifies,
+ SlotBridge.Frame.branch_negative,
+ ATG.Cycle.Fine.Diagram.defect,
+ SlotBridge.Volume.laws]
+  excludes [ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Volume.two_terms
+  must use [SlotBridge.Propagation.result,
+ SlotBridge.Volume.exact_defect,
+ SlotBridge.Volume.identifies,
+ SlotBridge.Board.reindex,
+ ATG.Cycle.Fine.Length.nn]
+  excludes [ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF SlotBridge.Lines.rational_example
+  must use [SlotBridge.Lines.negativeIso, SlotBridge.obstruction, SlotBridge.Lines.all_mono]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ ATG.Cycle.Fine.Analytic.Padding,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ SlotBridge.Frame,
+ SlotBridge.Link.compare]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS TYPE ATG.Cycle.Fine.Fields.cycle_of_frame
+  must use [SlotBridge.Raw,
+ SlotBridge.Original,
+ SlotBridge.Inertia,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ ATG.Cycle.Fine.Analytic.Padding]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit,
+ ATG.Cycle.Fine.Analytic.WeilLimit,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Frame,
+ SlotBridge.Board,
+ SlotBridge.Cube,
+ SlotBridge.Guards,
+ SlotBridge.Link,
+ SlotBridge.Canonical,
+ SlotBridge.Volume.laws,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ SlotBridge.Link.rise_mono,
+ SlotBridge.Link.rise_zero_iff]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF ATG.Cycle.Fine.Fields.cycle_of_frame
+  must use [SlotBridge.Raw,
+ SlotBridge.Original,
+ SlotBridge.Inertia,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ ATG.Cycle.Fine.Analytic.Padding,
+ SlotBridge.Original.frame,
+ SlotBridge.Original.forest,
+ SlotBridge.Original.rule3,
+ SlotBridge.Original.rule4,
+ SlotBridge.Board.of_guard,
+ SlotBridge.Board.reindex,
+ SlotBridge.Match.align,
+ SlotBridge.Frame.forest,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4,
+ SlotBridge.Frame.path,
+ SlotBridge.Frame.pin,
+ SlotBridge.Frame.join,
+ SlotBridge.Frame.closePair,
+ SlotBridge.Raw.inject,
+ SlotBridge.Volume.laws,
+ SlotBridge.EulerInputs.deletion,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.Fine.formula,
+ SlotBridge.Link.compare,
+ ATG.Cycle.Fine.Fields.restricted_pair,
+ SlotBridge.Link.rise_zero_iff,
+ SlotBridge.Link.rise_mono]
+  excludes [ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit,
+ ATG.Cycle.Fine.Analytic.WeilLimit,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.Diagram.defect,
+ SlotBridge.Volume.exact_defect,
+ SlotBridge.Volume.two_terms]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS TYPE ATG.Cycle.Fine.Fields.triangle_of_frame
+  must use [SlotBridge.Raw,
+ SlotBridge.Original,
+ SlotBridge.Inertia,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ ATG.Cycle.Fine.Analytic.Padding]
+  excludes [ATG.Cycle.Fine.Analytic.CohomologyLaws,
+ ATG.Cycle.Fine.Family.Rules,
+ ATG.Cycle.Fine.Diagram,
+ ATG.Cycle.Fine.SlotLaws,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.Fine.formula,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.Fields.cycle_of_volume,
+ ATG.Cycle.Fine.Fields.cycle_of_frame,
+ ATG.Cycle.Fine.Fields.triangle_of_frame,
+ ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit,
+ ATG.Cycle.Fine.Analytic.WeilLimit,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.WideCube.rise,
+ ATG.Cycle.Fine.WideCube.slot,
+ SlotBridge.Link,
+ SlotBridge.Link.compare,
+ SlotBridge.Frame,
+ SlotBridge.Board,
+ SlotBridge.Cube,
+ SlotBridge.Guards,
+ SlotBridge.Link,
+ SlotBridge.Canonical,
+ SlotBridge.Volume.laws,
+ ATG.Cycle.Fine.Analytic.Deletion,
+ SlotBridge.Link.rise_mono,
+ SlotBridge.Link.rise_zero_iff]
+  axioms [propext, Quot.sound, Classical.choice]
+PASS PROOF ATG.Cycle.Fine.Fields.triangle_of_frame
+  must use [SlotBridge.Raw,
+ SlotBridge.Original,
+ SlotBridge.Inertia,
+ SlotBridge.EulerInputs,
+ ATG.Cycle.Fine.Fields.ZeroCount,
+ ATG.Cycle.Fine.Fields.Models.Continuation,
+ ATG.Cycle.Fine.Fields.separatedFormula,
+ ATG.Cycle.Fine.Analytic.Padding,
+ SlotBridge.Original.frame,
+ SlotBridge.Original.forest,
+ SlotBridge.Original.rule3,
+ SlotBridge.Original.rule4,
+ SlotBridge.Board.of_guard,
+ SlotBridge.Board.reindex,
+ SlotBridge.Match.align,
+ SlotBridge.Frame.forest,
+ SlotBridge.Frame.rule3,
+ SlotBridge.Frame.rule4,
+ SlotBridge.Frame.path,
+ SlotBridge.Frame.pin,
+ SlotBridge.Frame.join,
+ SlotBridge.Frame.closePair,
+ SlotBridge.Raw.inject,
+ SlotBridge.Volume.laws,
+ SlotBridge.EulerInputs.deletion,
+ ATG.Cycle.Fine.Fields.cycle_of_separated,
+ ATG.Cycle.fromCuts,
+ ATG.Cycle.Fine.fine,
+ ATG.Cycle.Fine.formula,
+ SlotBridge.Link.compare,
+ ATG.Cycle.Fine.Fields.restricted_pair,
+ SlotBridge.Link.rise_zero_iff,
+ SlotBridge.Link.rise_mono]
+  excludes [ATG.Cycle.Fine.Fields.artin_cycle,
+ ATG.Cycle.Fine.Fields.Models.Analysis,
+ ATG.Cycle.Fine.Fields.Models.Analysis.limit,
+ ATG.Cycle.Fine.Analytic.WeilLimit,
+ SlotBridge.Lines.cube,
+ SlotBridge.Lines.rational_example,
+ ATG.Cycle.Fine.Diagram.defect,
+ SlotBridge.Volume.exact_defect,
+ SlotBridge.Volume.two_terms]
+  axioms [propext, Quot.sound, Classical.choice]
+'SlotBridge.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Propagation.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Propagation.exact_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Volume.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Canonical.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Board.reindex_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Board.compareSlot_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Original.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Mask.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Link.project_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Link.project_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Frame.forest_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Frame.closed_comparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Mask.directSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Mask.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Mask.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Mask.no_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Mask.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Board.summand_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Link.Comparison.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Link.reorder_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Board.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Frame.marked_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Frame.closed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Frame.closure_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Volume.common_widening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Volume.exact_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBridge.Lines.rational_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Cycle.Fine.Fields.cycle_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Cycle.Fine.Fields.triangle_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@first_gap : ∀ {G Ω : Type} [inst : Group G] [inst_1 : Fintype G] {n : ℕ} {D : Spectrum G Ω} {L : Fine.Level G}
+  (Q : Raw n (seam G) L),
+  (∀ (x : Signed G), ∃ y, Allowance D x y) →
+    Inertia Q.diagram D →
+      Original Q.diagram ⋯ →
+        ∑ i, L.archWeight i = 1 →
+          ∀ (c : Signed G) (M : ℝ) (hc : (seam G).cut c) (wc : window (seam G) c (-M) (-1))
+            (Y : Family n ((L.places M).atlas (seam G) ⋯ c M hc wc)),
+            Chain (seam G) (atEdge Y.d) Y.h (n + 1) →
+              ∀ (b : Edge n → ℝ),
+                ∃ r,
+                  0 ≤ r ∧
+                    ∀ (t : ℝ),
+                      r ≤ t →
+                        let P := board Y (L.unit M) (lifted b t) ⋯;
+                        let W := P.small Q.diagram;
+                        (P.chain Q.diagram).Upper ∧
+                          (∀ (s : List (Tag n)), Nonempty ((P.link Q.diagram).Comparison s)) ∧
+                            (∀ (s : List (Tag n)),
+                                s.Nodup →
+                                  ∃ (ok : Permitted (seam G) (List.map P.part s)),
+                                    Nonempty (Canonical P Q.diagram ⋯ s ok)) ∧
+                              (∀ i < n + 2,
+                                  ∀ (U : Finset (Tag n)),
+                                    CategoryTheory.Mono (W.rise U (edges (edgeTag n) i) (edgeTag n i))) ∧
+                                CategoryTheory.Mono (W.rise ∅ (edges (edgeTag n) (n + 2)) (lastTag n true)) ∧
+                                  (∀ i < n + 1, W.rise ∅ {guardTag n i, edgeTag n (i + 1)} (guardTag n (i + 1)) = 0) ∧
+                                    W.rise ∅ {guardTag n (n + 1), lastTag n false} (lastTag n true) = 0 ∧
+                                      Propagation.Result P Q.diagram ⋯ ⋯
+@canonical : {S G : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      {A : Seam S G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            [inst_2 : Fintype G] →
+              {L : Fine.Level G} →
+                (B : Board n A (L.At M)) →
+                  (R : Complexes n A L) →
+                    (F : Functions A) →
+                      (s : List (Tag n)) →
+                        (ok : Permitted A (List.map B.part s)) → s.Nodup → (B.chain R).Upper → Canonical B R F s ok
+@Canonical.unique : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] {A : Seam S G} {n : ℕ} {M : ℝ}
+  [inst_2 : Fintype G] {L : Fine.Level G} {B : Board n A (L.At M)} {R : Complexes n A L} {F : Functions A}
+  {s : List (Tag n)} {ok : Permitted A (List.map B.part s)} (e : Canonical B R F s ok) (U : Finset (Tag n))
+  (t : Disjoint U (Link.labels s))
+  (g :
+    R.embed.obj ((B.small R).slot U (Link.labels s)) ⟶
+      (H R.Big 0).obj (((SlotBridge.model R M).slot F (List.map B.part s) ok).obj (B.corner U))),
+  CategoryTheory.CategoryStruct.comp (R.embed.map ((B.small R).proj U (Link.labels s))) g =
+      CategoryTheory.CategoryStruct.comp (R.compare (B.atCorner U) 0).hom
+        ((H R.Big 0).map ((SlotBridge.model R M).enter F (B.corner U) (List.map B.part s) ok)) →
+    g = (e.iso U t).hom
+@Board.compareSlot_natural : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G]
+  {A : Seam S G} {n : ℕ} {L : Fine.Level G} {M : ℝ} (B : Board n A (L.At M)) (R : Complexes n A L) (F : Functions A)
+  (s : List (Tag n)) (nd : s.Nodup) (ok : Permitted A (List.map B.part s)) {T U : Finset (Tag n)}
+  (upper : (B.chain R).Upper) (h : T ⊆ U) (t : Disjoint T (Link.labels s)) (u : Disjoint U (Link.labels s)),
+  CategoryTheory.CategoryStruct.comp (R.embed.map (descend (B.small R) h (Link.labels s)))
+      (B.compareSlot R F s nd ok upper T t).hom =
+    CategoryTheory.CategoryStruct.comp (B.compareSlot R F s nd ok upper U u).hom
+      ((H R.Big 0).map (((SlotBridge.model R M).slot F (List.map B.part s) ok).up ⋯))
+@Original.frame : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] {A : Seam S G} {n : ℕ} [inst_2 : Fintype G]
+  {L : Fine.Level G} {R : Complexes n A L} {F : Functions A}, Original R F → Frame R
+@Frame.forest_comparison : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G] {n : ℕ}
+  {A : Seam S G} {L : Fine.Level G} {M : ℝ} {R : Complexes n A L},
+  Frame R →
+    ∀ (Q : Board n A (L.At M)) (upper : (Q.chain R).Upper) (T : Finset (Tag n)) (s : List (Tag n)),
+      s.Nodup →
+        Disjoint T (Link.labels s) →
+          Piece.Forest A (List.map Q.part s) →
+            QuasiIso (Truncate.left ((Q.chain R).K s T)) ∧ QuasiIso ((Q.link R).project upper s T)
+@Frame.closed_comparison_iff : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G] {n : ℕ}
+  {A : Seam S G} {L : Fine.Level G} {M : ℝ} {R : Complexes n A L},
+  Frame R →
+    ∀ (Q : Board n A (L.At M)) (upper : (Q.chain R).Upper),
+      Piece.Forest A (List.map Q.part (pathList n (n + 2))) →
+        (QuasiIso ((Q.link R).project upper (finishing n false) ∅) ↔
+          CategoryTheory.Mono ((Q.small R).rise ∅ (edges (edgeTag n) (n + 2)) (lastTag n false)))
+@Board.iso : {S G : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      [inst_2 : Fintype G] →
+        {n : ℕ} →
+          {L : Fine.Level G} →
+            {A : Seam S G} →
+              {M : ℝ} →
+                (B : Board n A (L.At M)) →
+                  (R : Complexes n A L) →
+                    (B.chain R).Upper →
+                      (s : List (Tag n)) →
+                        (U : Finset (Tag n)) →
+                          R.embed.obj ((B.small R).slot U (Link.labels s)) ≅ (H R.Big 0).obj ((B.chain R).K s U)
+@Board.natural : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G] {n : ℕ}
+  {L : Fine.Level G} {A : Seam S G} {M : ℝ} (B : Board n A (L.At M)) (R : Complexes n A L) (u : (B.chain R).Upper)
+  (s : List (Tag n)) {U V : Finset (Tag n)} (h : U ⊆ V),
+  CategoryTheory.CategoryStruct.comp (R.embed.map (descend (B.small R) h (Link.labels s))) (B.iso R u s U).hom =
+    CategoryTheory.CategoryStruct.comp (B.iso R u s V).hom ((H R.Big 0).map (((B.chain R).total s).up h))
+@Raw.inject : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G] {n : ℕ} {A : Seam S G}
+  {L : Fine.Level G} (Q : Raw n A L) {X Y : L.Divisor n S} (h : Below A ↑X ↑Y),
+  CategoryTheory.Mono ((H Q.Big 0).map (Q.up h))
+@Volume.laws : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {n : ℕ} →
+        {D : Spectrum G Ω} →
+          {L : Fine.Level G} →
+            {R : Complexes n (seam G) L} →
+              {B : Control D} →
+                {s : ℝ} →
+                  Volume R D →
+                    (E : Deletion R B s) → (T : Padding B) → (h : ∑ i, L.archWeight i = 1) → CohomologyLaws E T h
+@Frame.closure_criterion : ∀ {n : ℕ} {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G]
+  {A : Seam S G} {L : Fine.Level G} {M : ℝ} {R : Complexes n A L},
+  Frame R →
+    ∀ (Q : Board n A (L.At M)),
+      Piece.Forest A (List.map Q.part (pathList n (n + 2))) →
+        (Q.chain R).Upper →
+          (CategoryTheory.Mono ((Q.small R).rise ∅ (edges (edgeTag n) (n + 2)) (lastTag n false)) ↔
+            CategoryTheory.Limits.IsZero ((H R.Big (-1)).obj ((Q.chain R).K (finishing n false) ∅)))
+@Volume.exact_defect : ∀ {G Ω : Type} [inst : Group G] [inst_1 : Fintype G] {n : ℕ} {D : Spectrum G Ω}
+  {L : Fine.Level G} {R : Complexes n (seam G) L} {B : Control D} {s : ℝ} (v : Volume R D) (E : Deletion R B s)
+  (T : Padding B) (h : ∑ i, L.archWeight i = 1) (c : Signed G) (M : ℝ) (hc : (seam G).cut c)
+  (wc : window (seam G) c (-M) (-1)) (Y : Family n ((L.places M).atlas (seam G) ⋯ c M hc wc)) (b : Edge n → ℝ)
+  (w : Y.isWide (L.unit M) b (E.geometry T h M (reserve T))) (base : Edge n → ℝ)
+  (ch : Chain (seam G) (atEdge Y.d) Y.h (n + 1)) (N : R.C),
+  (R.embed.obj N ≅ (H R.Big (-1)).obj (((board Y (L.unit M) b ⋯).chain R).K (finishing n false) ∅)) →
+    s * (pathMass (seam G).μ Y.d * ((L.places M).atlas (seam G) ⋯ c M hc wc).price (Y.h (n + 1))) -
+        box (actual (seam G) (E.arithmetic T h) base) Y.x Y.d =
+      R.len.val
+          (CategoryTheory.Limits.cokernel
+            (((v.concrete E T h c M hc wc Y b w).sumCuts true).ofLE ((v.concrete E T h c M hc wc Y b w).sumCuts false)
+              ⋯)) +
+        R.len.val N
+@Propagation.result : ∀ {S G : Type} [inst : AddCommGroup S] [inst_1 : Group G] [inst_2 : Fintype G] {A : Seam S G}
+  {n : ℕ} {L : Fine.Level G} {M : ℝ} (B : Board n A (L.At M)) (R : Complexes n A L) (F : Functions A)
+  (ok : ∀ (s : List (Tag n)), Permitted A (List.map B.part s)),
+  (B.chain R).Upper → Propagation.Step (B.small R) → Propagation.Stop (B.small R) → Propagation.Result B R F ok
+@Volume.two_terms : ∀ {G Ω : Type} [inst : Group G] [inst_1 : Fintype G] {n : ℕ} {D : Spectrum G Ω} {L : Fine.Level G}
+  {R : Complexes n (seam G) L} {B : Control D} {s : ℝ},
+  Volume R D →
+    ∀ (E : Deletion R B s) (T : Padding B) (h : ∑ i, L.archWeight i = 1) (c : Signed G) (M : ℝ) (hc : (seam G).cut c)
+      (wc : window (seam G) c (-M) (-1)) (Y : Family n ((L.places M).atlas (seam G) ⋯ c M hc wc)) (b : Edge n → ℝ),
+      Y.isWide (L.unit M) b (E.geometry T h M (reserve T)) →
+        ∀ (base : Edge n → ℝ),
+          Chain (seam G) (atEdge Y.d) Y.h (n + 1) →
+            let F := ⋯;
+            let P := board Y (L.unit M) b F;
+            let ok := ⋯;
+            ∃ f,
+              CategoryTheory.CategoryStruct.comp (Propagation.enter P R F ok true) f =
+                  Propagation.enter P R F ok false ∧
+                CategoryTheory.Epi f ∧
+                  ∃ A N,
+                    Nonempty (R.embed.obj A ≅ CategoryTheory.Limits.kernel f) ∧
+                      Nonempty
+                          (R.embed.obj N ≅
+                            (H R.Big (-1)).obj
+                              (((SlotBridge.model R M).slot F (List.map P.part (finishing n false)) ⋯).obj
+                                (P.corner ∅))) ∧
+                        s * (pathMass (seam G).μ Y.d * ((L.places M).atlas (seam G) F c M hc wc).price (Y.h (n + 1))) -
+                              box (actual (seam G) (E.arithmetic T h) base) Y.x Y.d =
+                            R.len.val A + R.len.val N ∧
+                          0 ≤ R.len.val A ∧ 0 ≤ R.len.val N
+@cycle_of_frame : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : IsGalois ℚ K]
+  [inst_3 : NumberField.IsTotallyComplex K] {J : Type} [inst_4 : Fintype J] {n : ℕ} {U : Models K J}
+  {F : U.Continuation},
+  separatedFormula F →
+    ∀ (Z : ZeroCount F) (k : ℕ),
+      Padding (Z.space k) →
+        ∀ (Q : Raw n (seam (Gal K)) (level K)) {s : ℝ},
+          0 ≤ s →
+            EulerInputs Q.diagram (Z.space k) s →
+              Inertia Q.diagram F.spectrum →
+                Original Q.diagram ⋯ →
+                  ∀ (M : ℝ) (X : Twist n (Signed (Gal K)) ((level K).At M)),
+                    X.chord = 0 →
+                      Q.diagram.euler ((level K).atBand M X) =
+                        s * (matching F.spectrum (fullWidth (level K) M X) X.rim - traceSum F.spectrum X.rim)
+@triangle_of_frame : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : IsGalois ℚ K]
+  [inst_3 : NumberField.IsTotallyComplex K] {J : Type} [inst_4 : Fintype J] {U : Models K J} {F : U.Continuation},
+  separatedFormula F →
+    ∀ (Z : ZeroCount F) (k : ℕ),
+      Padding (Z.space k) →
+        ∀ (Q : Raw 0 (seam (Gal K)) (level K)) {s : ℝ},
+          0 ≤ s →
+            EulerInputs Q.diagram (Z.space k) s →
+              Inertia Q.diagram F.spectrum →
+                Original Q.diagram ⋯ →
+                  ∀ (M : ℝ) (X : Twist 0 (Signed (Gal K)) ((level K).At M)),
+                    Q.diagram.euler ((level K).atBand M X) =
+                      s * (matching F.spectrum (fullWidth (level K) M X) X.rim - traceSum F.spectrum X.rim)

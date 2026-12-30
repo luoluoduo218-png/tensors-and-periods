@@ -1,0 +1,693 @@
+def ATG.Cycle.Fine.Analytic.Rapid : (ℝ → ℝ) → Prop :=
+fun f =>
+  ContDiff ℝ (↑⊤) f ∧
+    ∃ a,
+      1 / 2 < a ∧
+        ∀ (n : ℕ),
+          ∃ B, 0 ≤ B ∧ ∀ (t : ℝ), |iteratedDeriv n (ATG.Cycle.Fine.Analytic.balance f) t| ≤ B * Real.exp (-a * |t|)
+@[reducible] def ATG.Cycle.Fine.Analytic.Signed : Type → Type :=
+fun G => G → ATG.Cycle.Fine.Analytic.Line
+structure ATG.Cycle.Fine.Fields.Models (K J : Type) [Field K] [NumberField K] [Fintype J] : Type
+number of parameters: 5
+fields:
+  ATG.Cycle.Fine.Fields.Models.dim : J → ℕ
+  ATG.Cycle.Fine.Fields.Models.pos : ∀ (j : J), 0 < self.dim j
+  ATG.Cycle.Fine.Fields.Models.rep : (j : J) → ATG.Cycle.Fine.Fields.Gal K →* ATG.Spectral.Mat (self.dim j)
+  ATG.Cycle.Fine.Fields.Models.adj : ∀ (j : J) (g : ATG.Cycle.Fine.Fields.Gal K),
+      (self.rep j) g⁻¹ = Matrix.conjTranspose ((self.rep j) g)
+  ATG.Cycle.Fine.Fields.Models.orth : ∀ (i j : J),
+      ∑ g, Matrix.trace ((self.rep i) g) * star (Matrix.trace ((self.rep j) g)) =
+        if i = j then ↑(Fintype.card (ATG.Cycle.Fine.Fields.Gal K)) else 0
+  ATG.Cycle.Fine.Fields.Models.complete : ∑ j, self.dim j ^ 2 = Fintype.card (ATG.Cycle.Fine.Fields.Gal K)
+constructor:
+  ATG.Cycle.Fine.Fields.Models.mk {K J : Type} [Field K] [NumberField K] [Fintype J] (dim : J → ℕ)
+    (pos : ∀ (j : J), 0 < dim j) (rep : (j : J) → ATG.Cycle.Fine.Fields.Gal K →* ATG.Spectral.Mat (dim j))
+    (adj : ∀ (j : J) (g : ATG.Cycle.Fine.Fields.Gal K), (rep j) g⁻¹ = Matrix.conjTranspose ((rep j) g))
+    (orth :
+      ∀ (i j : J),
+        ∑ g, Matrix.trace ((rep i) g) * star (Matrix.trace ((rep j) g)) =
+          if i = j then ↑(Fintype.card (ATG.Cycle.Fine.Fields.Gal K)) else 0)
+    (complete : ∑ j, dim j ^ 2 = Fintype.card (ATG.Cycle.Fine.Fields.Gal K)) : ATG.Cycle.Fine.Fields.Models K J
+structure ATG.Cycle.Fine.Fields.Models.Continuation {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] (U : ATG.Cycle.Fine.Fields.Models K J) : Type
+number of parameters: 8
+fields:
+  ATG.Cycle.Fine.Fields.Models.Continuation.Λ : J → ℂ → ℂ
+  ATG.Cycle.Fine.Fields.Models.Continuation.euler : ∀ (j : J) (z : ℂ),
+      1 < z.re → ∃ l, HasProd (U.factor j z) l ∧ self.Λ j z = U.arch j z * l
+  ATG.Cycle.Fine.Fields.Models.Continuation.extend : ∀ (j : J) (z : ℂ), MeromorphicAt (self.Λ j) z
+  ATG.Cycle.Fine.Fields.Models.Continuation.regular : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → AnalyticAt ℂ (self.Λ j) z
+  ATG.Cycle.Fine.Fields.Models.Continuation.nonzero : ∀ (j : J) (u : ℝ),
+      ¬∀ᶠ (z : ℂ) in nhds (ATG.Cycle.Fine.Fields.Models.crit u), self.Λ j z = 0
+  ATG.Cycle.Fine.Fields.Models.Continuation.onLine : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → self.Λ j z = 0 → z.re = 1 / 2
+constructor:
+  ATG.Cycle.Fine.Fields.Models.Continuation.mk {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} (Λ : J → ℂ → ℂ)
+    (euler : ∀ (j : J) (z : ℂ), 1 < z.re → ∃ l, HasProd (U.factor j z) l ∧ Λ j z = U.arch j z * l)
+    (extend : ∀ (j : J) (z : ℂ), MeromorphicAt (Λ j) z)
+    (regular : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → AnalyticAt ℂ (Λ j) z)
+    (nonzero : ∀ (j : J) (u : ℝ), ¬∀ᶠ (z : ℂ) in nhds (ATG.Cycle.Fine.Fields.Models.crit u), Λ j z = 0)
+    (onLine : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → Λ j z = 0 → z.re = 1 / 2) : U.Continuation
+def ATG.Cycle.Fine.Fields.Models.Continuation.mult : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : ATG.Cycle.Fine.Fields.Models K J} → U.Continuation → J → ℝ → ℕ :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F j u =>
+  ⋯.order.toNat
+@[reducible] def ATG.Cycle.Fine.Fields.Models.Continuation.Occurrence : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : ATG.Cycle.Fine.Fields.Models K J} → U.Continuation → Type :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F =>
+  (j : J) × (u : ℝ) × Fin (F.mult j u)
+def RingPaper.conv : {G : Type} →
+  [inst : Group G] →
+    [inst : Fintype G] →
+      ATG.Cycle.Fine.Analytic.Signed G → ATG.Cycle.Fine.Analytic.Signed G → ATG.Cycle.Fine.Analytic.Signed G :=
+fun {G} [Group G] [Fintype G] a b g => (↑(Fintype.card G))⁻¹ • ∑ j, RingPaper.line (a j) (b (j⁻¹ * g))
+def RingPaper.path : {G : Type} →
+  [inst : Group G] →
+    [inst : Fintype G] →
+      {n : ℕ} → (ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) → ATG.Cycle.Fine.Analytic.Signed G :=
+fun {G} [Group G] [Fintype G] {n} x => RingPaper.chain (ATG.Cycle.Fine.atEdge x) (n + 1)
+def RingPaper.polar : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      ATG.Cycle.Fine.Analytic.Spectrum G Ω → ATG.Cycle.Fine.Analytic.Signed G → ATG.Cycle.Fine.Analytic.Signed G → ℝ :=
+fun {G Ω} [Group G] [Fintype G] D a b =>
+  ATG.Cycle.Fine.Analytic.quadratic D (a + b) - ATG.Cycle.Fine.Analytic.quadratic D a -
+    ATG.Cycle.Fine.Analytic.quadratic D b
+def RingPaper.T : {n : ℕ} →
+  {K J : Type} →
+    [inst : Field K] →
+      [inst_1 : NumberField K] →
+        [inst_2 : IsGalois ℚ K] →
+          [inst_3 : NumberField.IsTotallyComplex K] →
+            [inst_4 : Fintype J] →
+              {U : ATG.Cycle.Fine.Fields.Models K J} →
+                RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → U.Continuation → ℝ :=
+fun {n} {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} X F =>
+  RingPaper.polar F.spectrum (RingPaper.path (RimEuler.Cells.rim X)) (RimEuler.Cells.rim X (ATG.Cycle.Fine.close n))
+def RingPaper.Manuscript.{u_1, u_2} : {n : ℕ} →
+  {K J : Type} →
+    [inst : Field K] →
+      [inst_1 : NumberField K] →
+        [inst_2 : IsGalois ℚ K] →
+          [inst_3 : NumberField.IsTotallyComplex K] →
+            [inst_4 : Fintype J] →
+              {U : ATG.Cycle.Fine.Fields.Models K J} →
+                RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K) →
+                  RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → U.Continuation → ℝ → Prop :=
+fun {n} {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} W X F l =>
+  HasSum (RimEuler.Cells.termAt W X) (l * (RimEuler.Cells.poly X F.spectrum Finset.univ - RingPaper.T X F)) ∧
+    RingPaper.T X F = (∑' (z : F.Occurrence), RingPaper.onZeros X F z).re ∧
+      (Summable fun z => ‖RingPaper.onZeros X F z‖) ∧
+        ∑' (z : F.Occurrence), ‖RingPaper.onZeros X F z‖ ≤
+            ∏ i, RingPaper.packetNorm F.spectrum (RimEuler.Cells.rim X i) ∧
+          |RingPaper.T X F| ≤ ∏ i, RingPaper.packetNorm F.spectrum (RimEuler.Cells.rim X i)
+def RingPaper.onZeros : {n : ℕ} →
+  {K J : Type} →
+    [inst : Field K] →
+      [inst_1 : NumberField K] →
+        [inst_2 : IsGalois ℚ K] →
+          [inst_3 : NumberField.IsTotallyComplex K] →
+            [inst_4 : Fintype J] →
+              {U : ATG.Cycle.Fine.Fields.Models K J} →
+                RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → (F : U.Continuation) → F.Occurrence → ℂ :=
+fun {n} {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} X F z =>
+  (List.ofFn fun i =>
+        if i = 0 then Matrix.conjTranspose (RimEuler.Paper.transform F.spectrum (RimEuler.Cells.rim X (Fin.rev i)) z)
+        else RimEuler.Paper.transform F.spectrum (RimEuler.Cells.rim X (Fin.rev i)) z).prod.trace
+def RingPaper.SubsetInertia.{u_1, u_2} : {n : ℕ} →
+  {G Ω : Type} →
+    [inst : Group G] →
+      [inst_1 : Fintype G] →
+        {L : ATG.Cycle.Fine.Level G} →
+          [inst_2 : MeasurableSpace G] → RimEuler.Cells.Diagram n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {n} {G Ω} [Group G] [Fintype G] {L} [MeasurableSpace G] W D =>
+  ∀ (X : RimEuler.Cells.Divisor n L) (V : Finset (ATG.Cycle.Edge n))
+    (s : RimEuler.AllPairs.Label n → ATG.Cycle.Fine.Analytic.Signed G),
+    (∀ (e : RimEuler.AllPairs.Label n),
+        RimEuler.AllPairs.key e ⊆ V → ATG.Cycle.Fine.Analytic.Allowance D (X.profile e) (s e)) →
+      (∀ (e : RimEuler.AllPairs.Label n), ¬RimEuler.AllPairs.key e ⊆ V → s e = 0) →
+        ((∀ i ∈ V, RimEuler.Cells.widthsOf X i ≤ -RimEuler.Cells.fees s i) → ∀ j < ↑V.card, RingPaper.Gone W X j) ∧
+          ((∀ i ∈ V, RimEuler.Cells.fees s i ≤ RimEuler.Cells.widthsOf X i) →
+            ∀ (j : ℤ), ↑n + 3 - ↑V.card < j → RingPaper.Gone W X j)
+structure RingPaper.FrameInput.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J}
+  (W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)) (F : U.Continuation)
+  (b : RimEuler.AllPairs.Outside n (ATG.Cycle.Fine.Fields.Gal K)) : Type
+number of parameters: 12
+fields:
+  RingPaper.FrameInput.formula : ATG.Cycle.Fine.Fields.separatedFormula F
+  RingPaper.FrameInput.count : ATG.Cycle.Fine.Fields.ZeroCount F
+  RingPaper.FrameInput.interpolation : Quantitative.Book2283 F.spectrum
+  RingPaper.FrameInput.inertia : RingPaper.SubsetInertia W F.spectrum
+  RingPaper.FrameInput.forest : RimEuler.Cells.ForestLaw W F.spectrum
+  RingPaper.FrameInput.deletion : RimEuler.Cells.EffectiveLaw W F.spectrum
+  RingPaper.FrameInput.guards : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) b).diagram ⋯
+constructor:
+  RingPaper.FrameInput.mk.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J}
+    {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} {F : U.Continuation}
+    {b : RimEuler.AllPairs.Outside n (ATG.Cycle.Fine.Fields.Gal K)} (formula : ATG.Cycle.Fine.Fields.separatedFormula F)
+    (count : ATG.Cycle.Fine.Fields.ZeroCount F) (interpolation : Quantitative.Book2283 F.spectrum)
+    (inertia : RingPaper.SubsetInertia W F.spectrum) (forest : RimEuler.Cells.ForestLaw W F.spectrum)
+    (deletion : RimEuler.Cells.EffectiveLaw W F.spectrum)
+    (guards : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) b).diagram ⋯) :
+    RingPaper.FrameInput W F b
+def RingPaper.Renumber.OnCycle : {n : ℕ} →
+  Equiv.Perm (ATG.Cycle.Edge n) →
+    {G Ω : Type} →
+      [inst : Group G] →
+        {L : ATG.Cycle.Fine.Level G} →
+          RimEuler.Cells.Divisor n L →
+            [inst_1 : Fintype G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → [inst : MeasurableSpace G] → Prop :=
+fun {n} σ {G Ω} [Group G] {L} X [Fintype G] D [MeasurableSpace G] =>
+  ∀ e ∈ RimEuler.Cells.graph X D, ∃ i, e = {σ i, σ ((RimEuler.after n) i)}
+@[reducible] def RingPaper.Renumber.CutInput.{u_1, u_2} : {n : ℕ} →
+  Equiv.Perm (ATG.Cycle.Edge n) →
+    {K : Type} →
+      [inst : Field K] →
+        [inst_1 : NumberField K] →
+          [inst_2 : IsGalois ℚ K] →
+            [inst_3 : NumberField.IsTotallyComplex K] →
+              RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K) →
+                RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → Prop :=
+fun {n} σ {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] W X =>
+  SlotBridge.Original
+    (RimEuler.AllPairs.restrict (RimEuler.Cells.base (RingPaper.Renumber.pull (Equiv.symm σ) W))
+        (RimEuler.Cells.other (RingPaper.Renumber.relabel σ X))).diagram
+    ⋯
+def RingPaper.Renumber.OrderedManuscript.{u_1, u_2} : {n : ℕ} →
+  Equiv.Perm (ATG.Cycle.Edge n) →
+    {K J : Type} →
+      [inst : Field K] →
+        [inst_1 : NumberField K] →
+          [inst_2 : IsGalois ℚ K] →
+            [inst_3 : NumberField.IsTotallyComplex K] →
+              [inst_4 : Fintype J] →
+                {U : ATG.Cycle.Fine.Fields.Models K J} →
+                  RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K) →
+                    RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → U.Continuation → ℝ → Prop :=
+fun {n} σ {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} W X F l =>
+  HasSum (RimEuler.Cells.termAt W X)
+      (l * (RimEuler.Cells.poly X F.spectrum Finset.univ - RingPaper.Renumber.correction σ X F.spectrum)) ∧
+    RingPaper.Renumber.correction σ X F.spectrum =
+        (RingPaper.complexTrace F.spectrum (RingPaper.Renumber.edges σ X)).re ∧
+      (Summable fun z => ‖RingPaper.complexTerm F.spectrum (RingPaper.Renumber.edges σ X) z‖) ∧
+        ∑' (z : F.Occurrence), ‖RingPaper.complexTerm F.spectrum (RingPaper.Renumber.edges σ X) z‖ ≤
+            ∏ i, RingPaper.packetNorm F.spectrum (RingPaper.Renumber.edges σ X i) ∧
+          |RingPaper.Renumber.correction σ X F.spectrum| ≤
+            ∏ i, RingPaper.packetNorm F.spectrum (RingPaper.Renumber.edges σ X i)
+def RingPaper.SameWeil : {G H Ω Γ : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      [inst_2 : Group H] →
+        [inst_3 : Fintype H] →
+          (H →* G) → ATG.Cycle.Fine.Analytic.Spectrum G Ω → ATG.Cycle.Fine.Analytic.Spectrum H Γ → Prop :=
+fun {G H Ω Γ} [Group G] [Fintype G] [Group H] [Fintype H] π D R =>
+  ∀ (a : ATG.Cycle.Fine.Analytic.Signed G),
+    ATG.Cycle.Fine.Analytic.quadratic R (RingPaper.liftSigned π a) = ATG.Cycle.Fine.Analytic.quadratic D a
+structure RingPaper.OldTypes {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {E I : Type} [Field E] [NumberField E] [IsGalois ℚ E]
+  [NumberField.IsTotallyComplex E] [Fintype I] {V : ATG.Cycle.Fine.Fields.Models E I}
+  (π : ATG.Cycle.Fine.Fields.Gal E →* ATG.Cycle.Fine.Fields.Gal K) (F : U.Continuation) (B : V.Continuation) : Type
+number of parameters: 19
+fields:
+  RingPaper.OldTypes.index : J ↪ I
+  RingPaper.OldTypes.dim : ∀ (j : J), V.dim (self.index j) = U.dim j
+  RingPaper.OldTypes.model : ∀ (j : J), HEq (V.rep (self.index j)) ((U.rep j).comp π)
+  RingPaper.OldTypes.germs : ∀ (j : J) (t : ℝ), F.Λ j =ᶠ[nhds (ATG.Cycle.Fine.Fields.Models.crit t)] B.Λ (self.index j)
+constructor:
+  RingPaper.OldTypes.mk {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+    [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {E I : Type} [Field E] [NumberField E] [IsGalois ℚ E]
+    [NumberField.IsTotallyComplex E] [Fintype I] {V : ATG.Cycle.Fine.Fields.Models E I}
+    {π : ATG.Cycle.Fine.Fields.Gal E →* ATG.Cycle.Fine.Fields.Gal K} {F : U.Continuation} {B : V.Continuation}
+    (index : J ↪ I) (dim : ∀ (j : J), V.dim (index j) = U.dim j)
+    (model : ∀ (j : J), HEq (V.rep (index j)) ((U.rep j).comp π))
+    (germs : ∀ (j : J) (t : ℝ), F.Λ j =ᶠ[nhds (ATG.Cycle.Fine.Fields.Models.crit t)] B.Λ (index j)) :
+    RingPaper.OldTypes π F B
+structure RingPaper.Projection {G H : Type} [Group G] [Group H] (π : H →* G) (L : ATG.Cycle.Fine.Level G)
+  (M : ATG.Cycle.Fine.Level H) : Type
+number of parameters: 7
+fields:
+  RingPaper.Projection.onto : Function.Surjective ⇑π
+  RingPaper.Projection.restrict : M.All → L.All
+  RingPaper.Projection.finite : ∀ (v : L.All), (self.restrict ⁻¹' {v}).Finite
+  RingPaper.Projection.weight : ∀ (v : L.All),
+      ∑ w ∈ ⋯.toFinset, RimEuler.AllPairs.placeWeight M w = RimEuler.AllPairs.placeWeight L v
+constructor:
+  RingPaper.Projection.mk {G H : Type} [Group G] [Group H] {π : H →* G} {L : ATG.Cycle.Fine.Level G}
+    {M : ATG.Cycle.Fine.Level H} (onto : Function.Surjective ⇑π) (restrict : M.All → L.All)
+    (finite : ∀ (v : L.All), (restrict ⁻¹' {v}).Finite)
+    (weight : ∀ (v : L.All), ∑ w ∈ ⋯.toFinset, RimEuler.AllPairs.placeWeight M w = RimEuler.AllPairs.placeWeight L v) :
+    RingPaper.Projection π L M
+def RingPaper.Compatible.{u_1, u_2, u_3, u_4} : {n : ℕ} →
+  {K J : Type} →
+    [inst : Field K] →
+      [inst_1 : NumberField K] →
+        [inst_2 : IsGalois ℚ K] →
+          [inst_3 : NumberField.IsTotallyComplex K] →
+            [inst_4 : Fintype J] →
+              {U : ATG.Cycle.Fine.Fields.Models K J} →
+                {E I : Type} →
+                  [inst_5 : Field E] →
+                    [inst_6 : NumberField E] →
+                      [inst_7 : IsGalois ℚ E] →
+                        [inst_8 : NumberField.IsTotallyComplex E] →
+                          [inst_9 : Fintype I] →
+                            {V : ATG.Cycle.Fine.Fields.Models E I} →
+                              [inst_10 : Algebra K E] →
+                                RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) →
+                                  RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K) →
+                                    RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level E) →
+                                      U.Continuation → V.Continuation → Prop :=
+fun {n} {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} {E I} [Field E]
+    [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I] {V} [Algebra K E] X W R F B =>
+  let Y := (RingPaper.down K E).inflate X;
+  RimEuler.Cells.widthsOf Y = RimEuler.Cells.widthsOf X ∧
+    (∀ (S : Finset (ATG.Cycle.Edge n)), RimEuler.Cells.poly Y B.spectrum S = RimEuler.Cells.poly X F.spectrum S) ∧
+      RimEuler.Cells.circle Y B.spectrum ∧
+        RingPaper.T Y B = RingPaper.T X F ∧
+          RingPaper.Manuscript W X F (RimEuler.Cells.lambda W) ∧
+            RingPaper.Manuscript R Y B (RimEuler.Cells.lambda R) ∧
+              RimEuler.Cells.lambda W * RimEuler.Cells.chi R Y = RimEuler.Cells.lambda R * RimEuler.Cells.chi W X ∧
+                (RimEuler.Cells.UnitObject W →
+                  RimEuler.Cells.UnitObject R → RimEuler.Cells.chi R Y = RimEuler.Cells.chi W X)
+def RingPaper.Phase.mat : {n : ℕ} →
+  (ATG.Cycle.Edge n → ℝ) → (ATG.Cycle.Edge n → ℝ) → ℝ → Matrix (ATG.Cycle.Edge n) (ATG.Cycle.Edge n) ℂ :=
+fun {n} w E θ i j =>
+  if i = j then ↑(w i)
+  else
+    if i = (RimEuler.after n) j then RingPaper.Phase.weight E θ j
+    else if j = (RimEuler.after n) i then star (RingPaper.Phase.weight E θ i) else 0
+def RingPaper.Phase.angle : {n : ℕ} → (ATG.Cycle.Edge n → ℝ) → ℝ → ℝ :=
+fun {n} E T => if √(∏ i, E i) = 0 then 0 else Real.arccos ((-1) ^ (n + 3) * T / (2 * √(∏ i, E i)))
+def RingPaper.Phase.poleLine : {n : ℕ} →
+  {G : Type} →
+    [inst : Group G] →
+      [inst_1 : Fintype G] →
+        {L : ATG.Cycle.Fine.Level G} →
+          RimEuler.Cells.Divisor n L → (ATG.Cycle.Edge n → ℝ) → ℝ → RimEuler.Cells.Divisor n L :=
+fun {n} {G} [Group G] [Fintype G] {L} X v t =>
+  { pole := fun i => X.pole i + (t * v i) • RimEuler.Cells.arch L, profile := X.profile }
+structure RingPaper.Isolate.Source {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} (F : U.Continuation) (j : J)
+  (ω : ℝ) (p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) : Prop
+number of parameters: 12
+fields:
+  RingPaper.Isolate.Source.positive : 0 < ω
+  RingPaper.Isolate.Source.trivial : ∀ (g : ATG.Cycle.Fine.Fields.Gal K), (U.rep j) g = 1
+  RingPaper.Isolate.Source.dimension : U.dim j = 1
+  RingPaper.Isolate.Source.isZero : F.Λ j (ATG.Cycle.Fine.Fields.Models.crit ω) = 0
+  RingPaper.Isolate.Source.orders : F.mult j (-ω) = F.mult j ω
+  RingPaper.Isolate.Source.effective : ∀ (g : ATG.Cycle.Fine.Fields.Gal K) (t : ℝ), 0 ≤ ↑(p g) t
+  RingPaper.Isolate.Source.onPair : ∀ (z : F.Occurrence),
+      z.fst = j → z.snd.fst = ω ∨ z.snd.fst = -ω → F.spectrum.fourier p z = 1
+  RingPaper.Isolate.Source.quiet : ∀ (z : F.Occurrence),
+      ¬(z.fst = j ∧ (z.snd.fst = ω ∨ z.snd.fst = -ω)) → F.spectrum.fourier p z = 0
+constructor:
+  RingPaper.Isolate.Source.mk {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+    [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {j : J} {ω : ℝ}
+    {p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)} (positive : 0 < ω)
+    (trivial : ∀ (g : ATG.Cycle.Fine.Fields.Gal K), (U.rep j) g = 1) (dimension : U.dim j = 1)
+    (isZero : F.Λ j (ATG.Cycle.Fine.Fields.Models.crit ω) = 0) (orders : F.mult j (-ω) = F.mult j ω)
+    (effective : ∀ (g : ATG.Cycle.Fine.Fields.Gal K) (t : ℝ), 0 ≤ ↑(p g) t)
+    (onPair : ∀ (z : F.Occurrence), z.fst = j → z.snd.fst = ω ∨ z.snd.fst = -ω → F.spectrum.fourier p z = 1)
+    (quiet : ∀ (z : F.Occurrence), ¬(z.fst = j ∧ (z.snd.fst = ω ∨ z.snd.fst = -ω)) → F.spectrum.fourier p z = 0) :
+    RingPaper.Isolate.Source F j ω p
+def RingPaper.waveWord : {G : Type} →
+  (n : ℕ) → ATG.Cycle.Fine.Analytic.Signed G → ℝ → ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G :=
+fun {G} n p s i => if i = ATG.Cycle.Fine.close n then RingPaper.shift s p else p
+RingPaper.admissible_iff {G : Type} [Fintype G] [Nonempty G] (p : G → ℝ → ℝ) :
+  (∃ d, 1 / 2 < d ∧ Quantitative.Decay d fun g => ATG.Cycle.Fine.Analytic.balance (p g)) ↔ ∃ a, ∀ (g : G), ↑(a g) = p g
+RingPaper.conv_integral {G : Type} [Group G] [Fintype G] (a b : ATG.Cycle.Fine.Analytic.Signed G) [MeasurableSpace G]
+  [MeasurableSingletonClass G] (g : G) (t : ℝ) :
+  MeasureTheory.Integrable (fun p => ↑(a p.2) p.1 * ↑(b (p.2⁻¹ * g)) (t - p.1))
+      (MeasureTheory.volume.prod (Quantitative.dg G)) ∧
+    ↑(RingPaper.conv a b g) t =
+      ∫ (p : ℝ × G), ↑(a p.2) p.1 * ↑(b (p.2⁻¹ * g)) (t - p.1) ∂MeasureTheory.volume.prod (Quantitative.dg G)
+RingPaper.balance_conv {G : Type} [Fintype G] [Group G] [MeasurableSpace G] [MeasurableSingletonClass G]
+  (a b : ATG.Cycle.Fine.Analytic.Signed G) (g : G) (t : ℝ) :
+  MeasureTheory.Integrable
+      (fun p =>
+        ATG.Cycle.Fine.Analytic.balance (↑(a p.2)) p.1 * ATG.Cycle.Fine.Analytic.balance (↑(b (p.2⁻¹ * g))) (t - p.1))
+      (MeasureTheory.volume.prod (Quantitative.dg G)) ∧
+    ATG.Cycle.Fine.Analytic.balance (↑(RingPaper.conv a b g)) t =
+      ∫ (p : ℝ × G),
+        ATG.Cycle.Fine.Analytic.balance (↑(a p.2)) p.1 *
+          ATG.Cycle.Fine.Analytic.balance (↑(b (p.2⁻¹ * g))) (t - p.1) ∂MeasureTheory.volume.prod (Quantitative.dg G)
+RingPaper.mu_conv {G : Type} [Group G] [Fintype G] (a b : ATG.Cycle.Fine.Analytic.Signed G) [MeasurableSpace G]
+  [MeasurableSingletonClass G] : RimEuler.Paper.mu (RingPaper.conv a b) = RimEuler.Paper.mu a * RimEuler.Paper.mu b
+RingPaper.nu_conv {G : Type} [Group G] [Fintype G] (a b : ATG.Cycle.Fine.Analytic.Signed G) [MeasurableSpace G]
+  [MeasurableSingletonClass G] : RimEuler.Paper.nu (RingPaper.conv a b) = RimEuler.Paper.nu a * RimEuler.Paper.nu b
+RingPaper.fourier_conv {G Ω : Type} [Group G] [Fintype G] (D : ATG.Cycle.Fine.Analytic.Spectrum G Ω)
+  (a b : ATG.Cycle.Fine.Analytic.Signed G) (z : Ω) : D.fourier (RingPaper.conv a b) z = D.fourier b z * D.fourier a z
+RingPaper.fourier_flip {G Ω : Type} [Group G] [Fintype G] (D : ATG.Cycle.Fine.Analytic.Spectrum G Ω)
+  (a : ATG.Cycle.Fine.Analytic.Signed G) (z : Ω) : D.fourier (RingPaper.flip a) z = Matrix.conjTranspose (D.fourier a z)
+RingPaper.path_cut {G : Type} [Fintype G] [Group G] {n : ℕ} (a : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G)
+  (h : ∀ (j : Fin (n + 2)), ATG.Cycle.Fine.Analytic.Cut (a j.castSucc)) :
+  ATG.Cycle.Fine.Analytic.Cut (RingPaper.path a) ∧
+    RingPaper.path a = ATG.Cycle.Fine.convolution (ATG.Cycle.Fine.Analytic.seam G) a
+RingPaper.trace_polar {G Ω : Type} [Group G] [Fintype G] {n : ℕ} (D : ATG.Cycle.Fine.Analytic.Spectrum G Ω)
+  (e : ∀ (a : ATG.Cycle.Fine.Analytic.Signed G), Summable fun z => ATG.Spectral.hs (D.fourier a z) ^ 2)
+  (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) :
+  ATG.Cycle.Fine.Analytic.traceSum D x = RingPaper.polar D (RingPaper.path x) (x (ATG.Cycle.Fine.close n))
+RingPaper.complex_absolute {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {D : ATG.Cycle.Fine.Analytic.Spectrum G Ω}
+  (h : RingPaper.SquareSummable D) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) :
+  Summable fun z => ‖RingPaper.complexTerm D x z‖
+RingPaper.real_complexTrace {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {D : ATG.Cycle.Fine.Analytic.Spectrum G Ω}
+  (h : RingPaper.SquareSummable D) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) :
+  (RingPaper.complexTrace D x).re = ATG.Cycle.Fine.Analytic.traceSum D x
+RingPaper.absolute_bound {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {D : ATG.Cycle.Fine.Analytic.Spectrum G Ω}
+  (h : RingPaper.SquareSummable D) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) :
+  ∑' (z : Ω), ‖RingPaper.complexTerm D x z‖ ≤ ∏ i, RingPaper.packetNorm D (x i)
+RingPaper.equation_two.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (e : ATG.Cycle.Fine.Fields.separatedFormula F) (w : RimEuler.Cells.WideLaw W F.spectrum)
+  (f : RimEuler.Cells.ForestLaw W F.spectrum) (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K))
+  (u : RimEuler.Cells.circle X F.spectrum)
+  (o : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) (RimEuler.Cells.other X)).diagram ⋯)
+  (I : Quantitative.Book2283 F.spectrum) (d : RimEuler.Cells.EffectiveLaw W F.spectrum) :
+  RingPaper.Manuscript W X F (RimEuler.Cells.lambda W)
+RingPaper.equation_two_by_cone.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (e : ATG.Cycle.Fine.Fields.separatedFormula F) (w : RimEuler.Cells.WideLaw W F.spectrum)
+  (f : RimEuler.Cells.ForestLaw W F.spectrum) (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K))
+  (u : RimEuler.Cells.circle X F.spectrum)
+  (o : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) (RimEuler.Cells.other X)).diagram ⋯)
+  (A : Quantitative.Corollary65 F) (s : RimEuler.Cells.SlotLaw W F.spectrum) :
+  RingPaper.Manuscript W X F (RimEuler.Cells.lambda W)
+RingPaper.arithmetic_two.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (e : ATG.Cycle.Fine.Fields.separatedFormula F) (w : RimEuler.Cells.WideLaw W F.spectrum)
+  (f : RimEuler.Cells.ForestLaw W F.spectrum) (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K))
+  (u : RimEuler.Cells.circle X F.spectrum)
+  (o : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) (RimEuler.Cells.other X)).diagram ⋯)
+  (A : Quantitative.Corollary65 F) (s : RimEuler.Cells.SlotLaw W F.spectrum) (m : RimEuler.Cells.UnitObject W) :
+  RingPaper.Manuscript W X F 1
+RingPaper.triangle_two.{u_1, u_2} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (e : ATG.Cycle.Fine.Fields.separatedFormula F) {R : RimEuler.Cells.Diagram 0 (ATG.Cycle.Fine.Fields.level K)}
+  (h : RimEuler.Cells.WideLaw R F.spectrum) (k : RimEuler.Cells.ForestLaw R F.spectrum)
+  (Y : RimEuler.Cells.Divisor 0 (ATG.Cycle.Fine.Fields.level K))
+  (g : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base R) (RimEuler.Cells.other Y)).diagram ⋯)
+  (A : Quantitative.Corollary65 F) (s : RimEuler.Cells.SlotLaw R F.spectrum) :
+  RingPaper.Manuscript R Y F (RimEuler.Cells.lambda R)
+RingPaper.subtractive.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (e : ATG.Cycle.Fine.Fields.separatedFormula F) (w : RimEuler.Cells.WideLaw W F.spectrum)
+  (f : RimEuler.Cells.ForestLaw W F.spectrum) (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K))
+  (u : RimEuler.Cells.circle X F.spectrum)
+  (o : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) (RimEuler.Cells.other X)).diagram ⋯)
+  (I : Quantitative.Book2283 F.spectrum) (d : RimEuler.Cells.EffectiveLaw W F.spectrum)
+  (b : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K))
+  (hb : RimEuler.Cells.rim X = -b) :
+  RimEuler.Cells.chi W X - RimEuler.Cells.lambda W * RimEuler.Cells.poly X F.spectrum Finset.univ =
+    (-1) ^ (n + 3 + 1) * RimEuler.Cells.lambda W *
+      RingPaper.polar F.spectrum (RingPaper.path b) (b (ATG.Cycle.Fine.close n))
+RingPaper.equation_one.{u_1, u_2} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)}
+  {Y : RimEuler.Cells.Divisor 1 (ATG.Cycle.Fine.Fields.level K)} (a : RingPaper.FrameInput V F (RimEuler.Cells.other Y))
+  (u : RimEuler.Cells.circle Y F.spectrum) (m : RimEuler.Cells.UnitObject V) :
+  let w := RimEuler.Cells.widthsOf Y;
+  let x := RimEuler.Cells.rim Y;
+  let E := RingPaper.costs F.spectrum x;
+  RimEuler.Cells.chi V Y =
+      w 0 * w 1 * w 2 * w 3 - E 0 * w 2 * w 3 - E 1 * w 0 * w 3 - E 2 * w 0 * w 1 - E 3 * w 1 * w 2 + E 0 * E 2 +
+          E 1 * E 3 -
+        RingPaper.polar F.spectrum (RingPaper.conv (RingPaper.conv (x 0) (x 1)) (x 2)) (x 3) ∧
+    RingPaper.T Y F =
+      RingPaper.polar F.spectrum (RingPaper.conv (x 0) (x 1)) (RingPaper.conv (x 3) (RingPaper.flip (x 2)))
+RingPaper.triangle_expansion.{u_1, u_2} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {R : RimEuler.Cells.Diagram 0 (ATG.Cycle.Fine.Fields.level K)}
+  {Y : RimEuler.Cells.Divisor 0 (ATG.Cycle.Fine.Fields.level K)}
+  (a : RingPaper.FrameInput R F (RimEuler.Cells.other Y)) :
+  let w := RimEuler.Cells.widthsOf Y;
+  let x := RimEuler.Cells.rim Y;
+  let E := RingPaper.costs F.spectrum x;
+  RimEuler.Cells.chi R Y =
+    RimEuler.Cells.lambda R *
+      (w 0 * w 1 * w 2 - E 0 * w 2 - E 1 * w 0 - E 2 * w 1 -
+        RingPaper.polar F.spectrum (RingPaper.conv (x 0) (x 1)) (x 2))
+RingPaper.Renumber.cycle_in_order.{u_1, u_2} {n : ℕ} (σ : Equiv.Perm (ATG.Cycle.Edge n)) {K J : Type} [Field K]
+  [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J}
+  {F : U.Continuation} {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  (Z : ATG.Cycle.Fine.Fields.ZeroCount F) (e : ATG.Cycle.Fine.Fields.separatedFormula F)
+  (w : RimEuler.Cells.WideLaw W F.spectrum) (f : RimEuler.Cells.ForestLaw W F.spectrum)
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)) (u : RingPaper.Renumber.OnCycle σ X F.spectrum)
+  (o : RingPaper.Renumber.CutInput σ W X) (I : Quantitative.Book2283 F.spectrum)
+  (d : RimEuler.Cells.EffectiveLaw W F.spectrum) :
+  RingPaper.Renumber.OrderedManuscript σ W X F (RimEuler.Cells.lambda W)
+RingPaper.Renumber.cycle_in_order_by_cone.{u_1, u_2} {n : ℕ} (σ : Equiv.Perm (ATG.Cycle.Edge n)) {K J : Type} [Field K]
+  [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J}
+  {F : U.Continuation} {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  (Z : ATG.Cycle.Fine.Fields.ZeroCount F) (e : ATG.Cycle.Fine.Fields.separatedFormula F)
+  (w : RimEuler.Cells.WideLaw W F.spectrum) (f : RimEuler.Cells.ForestLaw W F.spectrum)
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)) (u : RingPaper.Renumber.OnCycle σ X F.spectrum)
+  (o : RingPaper.Renumber.CutInput σ W X) (A : Quantitative.Corollary65 F) (k : RimEuler.Cells.SlotLaw W F.spectrum) :
+  RingPaper.Renumber.OrderedManuscript σ W X F (RimEuler.Cells.lambda W)
+RingPaper.Renumber.rotate_order.{u_1, u_2} {n : ℕ} (σ : Equiv.Perm (ATG.Cycle.Edge n)) {K J : Type} [Field K]
+  [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J}
+  {F : U.Continuation} {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} {l : ℝ} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (h : RingPaper.Renumber.OrderedManuscript σ W X F l) (k : ATG.Cycle.Edge n) :
+  RingPaper.Renumber.OrderedManuscript (RingPaper.Renumber.rotateBy σ k) W X F l
+RingPaper.Renumber.reflect_order.{u_1, u_2} {n : ℕ} (σ : Equiv.Perm (ATG.Cycle.Edge n)) {K J : Type} [Field K]
+  [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J}
+  {F : U.Continuation} {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} {l : ℝ} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (h : RingPaper.Renumber.OrderedManuscript σ W X F l) :
+  RingPaper.Renumber.OrderedManuscript (RingPaper.Renumber.reflect σ) W X F l
+RingPaper.OldTypes.order {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {E I : Type} [Field E] [NumberField E]
+  [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I] {V : ATG.Cycle.Fine.Fields.Models E I}
+  {B : V.Continuation} {π : ATG.Cycle.Fine.Fields.Gal E →* ATG.Cycle.Fine.Fields.Gal K} (d : RingPaper.OldTypes π F B)
+  (j : J) (t : ℝ) : F.mult j t = B.mult (d.index j) t
+RingPaper.OldTypes.new_zero {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {E I : Type} [Field E] [NumberField E]
+  [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I] {V : ATG.Cycle.Fine.Fields.Models E I}
+  {B : V.Continuation} {π : ATG.Cycle.Fine.Fields.Gal E →* ATG.Cycle.Fine.Fields.Gal K} (d : RingPaper.OldTypes π F B)
+  (z : B.Occurrence) (hz : z ∉ Set.range ⇑d.occurs) (p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) :
+  B.spectrum.fourier (RingPaper.liftSigned π p) z = 0
+RingPaper.OldTypes.trace_complex {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {E I : Type}
+  [Field E] [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I]
+  {V : ATG.Cycle.Fine.Fields.Models E I} {B : V.Continuation}
+  {π : ATG.Cycle.Fine.Fields.Gal E →* ATG.Cycle.Fine.Fields.Gal K} (d : RingPaper.OldTypes π F B)
+  (hπ : Function.Surjective ⇑π) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) :
+  (RingPaper.complexTrace B.spectrum fun i => RingPaper.liftSigned π (x i)) = RingPaper.complexTrace F.spectrum x
+RingPaper.levels.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {E I : Type}
+  [Field E] [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I]
+  {V : ATG.Cycle.Fine.Fields.Models E I} {B : V.Continuation} [Algebra K E]
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {R : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level E)}
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)) (a : RingPaper.FrameInput W F (RimEuler.Cells.other X))
+  (b : RingPaper.FrameInput R B (RimEuler.Cells.other ((RingPaper.down K E).inflate X)))
+  (u : RimEuler.Cells.circle X F.spectrum)
+  (energy : RingPaper.SameWeil (RingPaper.PlaceLift.restrict K E) F.spectrum B.spectrum) :
+  RingPaper.Compatible X W R F B
+RingPaper.levels_by_types.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {E I : Type}
+  [Field E] [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I]
+  {V : ATG.Cycle.Fine.Fields.Models E I} {B : V.Continuation} [Algebra K E]
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {R : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level E)}
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)) (a : RingPaper.FrameInput W F (RimEuler.Cells.other X))
+  (b : RingPaper.FrameInput R B (RimEuler.Cells.other ((RingPaper.down K E).inflate X)))
+  (u : RimEuler.Cells.circle X F.spectrum) (d : RingPaper.OldTypes (RingPaper.PlaceLift.restrict K E) F B) :
+  RingPaper.Compatible X W R F B ∧
+    ∑' (z : B.Occurrence), RingPaper.onZeros ((RingPaper.down K E).inflate X) B z =
+      ∑' (z : F.Occurrence), RingPaper.onZeros X F z
+RingPaper.Renumber.level_in_order.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {E I : Type}
+  [Field E] [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Fintype I]
+  {V : ATG.Cycle.Fine.Fields.Models E I} {B : V.Continuation} [Algebra K E] (σ : Equiv.Perm (ATG.Cycle.Edge n))
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K))
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {R : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level E)}
+  (a :
+    RingPaper.FrameInput (RingPaper.Renumber.pull (Equiv.symm σ) W) F
+      (RimEuler.Cells.other (RingPaper.Renumber.relabel σ X)))
+  (b :
+    RingPaper.FrameInput (RingPaper.Renumber.pull (Equiv.symm σ) R) B
+      (RimEuler.Cells.other (RingPaper.Renumber.relabel σ ((RingPaper.down K E).inflate X))))
+  (u : RingPaper.Renumber.OnCycle σ X F.spectrum)
+  (p : RingPaper.SameWeil (RingPaper.PlaceLift.restrict K E) F.spectrum B.spectrum) :
+  let Y := (RingPaper.down K E).inflate X;
+  RingPaper.Renumber.OrderedManuscript σ W X F (RimEuler.Cells.lambda W) ∧
+    RingPaper.Renumber.OrderedManuscript σ R Y B (RimEuler.Cells.lambda R) ∧
+      RingPaper.Renumber.OnCycle σ Y B.spectrum ∧
+        RingPaper.Renumber.correction σ Y B.spectrum = RingPaper.Renumber.correction σ X F.spectrum ∧
+          RimEuler.Cells.lambda W * RimEuler.Cells.chi R Y = RimEuler.Cells.lambda R * RimEuler.Cells.chi W X ∧
+            (RimEuler.Cells.UnitObject W →
+              RimEuler.Cells.UnitObject R → RimEuler.Cells.chi R Y = RimEuler.Cells.chi W X)
+RingPaper.Renumber.up_pencil {n : ℕ} {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] (E : Type) [Field E] [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E]
+  [Algebra K E] (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)) (v : ATG.Cycle.Edge n → ℝ) (t : ℝ) :
+  (RingPaper.down K E).inflate (RingPaper.Phase.poleLine X v t) =
+    RingPaper.Phase.poleLine ((RingPaper.down K E).inflate X) v t
+RingPaper.Renumber.up_twice {n : ℕ} {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  (E : Type) [Field E] [NumberField E] [IsGalois ℚ E] [NumberField.IsTotallyComplex E] [Algebra K E]
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)) (P : Type) [Field P] [NumberField P] [IsGalois ℚ P]
+  [NumberField.IsTotallyComplex P] [Algebra E P] [Algebra K P] [IsScalarTower K E P] :
+  (RingPaper.down E P).inflate ((RingPaper.down K E).inflate X) = (RingPaper.down K P).inflate X
+RingPaper.formula12.{u_1, u_2} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)} (a : RingPaper.FrameInput V F 0)
+  (u : RimEuler.Cells.UnitObject V) (p q : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) :
+  RingPaper.degreeLength V (RingPaper.exhibit (ATG.Cycle.Fine.Fields.level K) (RingPaper.testWord p q) 0) 2 =
+      2 *
+        (ATG.Cycle.Fine.Analytic.quadratic F.spectrum p * ATG.Cycle.Fine.Analytic.quadratic F.spectrum q -
+          ATG.Cycle.Fine.Analytic.quadratic F.spectrum (RingPaper.conv p q)) ∧
+    ATG.Cycle.Fine.Analytic.quadratic F.spectrum (RingPaper.conv p q) ≤
+      ATG.Cycle.Fine.Analytic.quadratic F.spectrum p * ATG.Cycle.Fine.Analytic.quadratic F.spectrum q
+RingPaper.formula13.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)} (a : RingPaper.FrameInput V F 0)
+  (u : 0 < RimEuler.Cells.lambda V)
+  (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) :
+  |ATG.Cycle.Fine.Analytic.traceSum F.spectrum x| ≤ 2 * √(∏ i, RingPaper.costs F.spectrum x i)
+RingPaper.Phase.det_expansion {n : ℕ} (w E : ATG.Cycle.Edge n → ℝ) (θ : ℝ) (hE : ∀ (i : ATG.Cycle.Edge n), 0 ≤ E i) :
+  (RingPaper.Phase.mat w E θ).det = ↑(RingPaper.Phase.m w E + 2 * (-1) ^ (n + 2) * √(∏ i, E i) * Real.cos θ)
+RingPaper.Phase.original_iff {n : ℕ} (E : ATG.Cycle.Edge n → ℝ) (T : ℝ) (hE : ∀ (i : ATG.Cycle.Edge n), 0 ≤ E i)
+  (hT : |T| ≤ 2 * √(∏ i, E i)) (w : ATG.Cycle.Edge n → ℝ) :
+  (RingPaper.Phase.mat w E 0).det = ↑(RingPaper.Phase.m w E - T) ↔
+    √(∏ i, E i) = 0 ∨ T = 2 * (-1) ^ (n + 3) * √(∏ i, E i)
+RingPaper.Phase.zero_edge {n : ℕ} (E : ATG.Cycle.Edge n → ℝ) (T : ℝ) (hT : |T| ≤ 2 * √(∏ i, E i)) {i : ATG.Cycle.Edge n}
+  (he : E i = 0) : T = 0 ∧ RingPaper.Phase.angle E T = 0
+RingPaper.determinant.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} (a : RingPaper.FrameInput W F (RimEuler.Cells.other X))
+  (u : RimEuler.Cells.circle X F.spectrum) (a₄ : RingPaper.FrameInput V F 0) (h₄ : 0 < RimEuler.Cells.lambda V) :
+  ↑(RimEuler.Cells.chi W X) =
+    ↑(RimEuler.Cells.lambda W) *
+      (RingPaper.Phase.mat (RimEuler.Cells.widthsOf X) (RingPaper.costs F.spectrum (RimEuler.Cells.rim X))
+          (RingPaper.Phase.angle (RingPaper.costs F.spectrum (RimEuler.Cells.rim X)) (RingPaper.T X F))).det
+RingPaper.real_roots.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} (a : RingPaper.FrameInput W F (RimEuler.Cells.other X))
+  (u : RimEuler.Cells.circle X F.spectrum) (a₄ : RingPaper.FrameInput V F 0) (h₄ : 0 < RimEuler.Cells.lambda V)
+  (v : ATG.Cycle.Edge n → ℝ) (hv : ∀ (i : ATG.Cycle.Edge n), 0 < v i) (hs : 0 < RimEuler.Cells.lambda W) :
+  ∃ p,
+    p.natDegree = n + 3 ∧
+      (∀ (t : ℝ), HasSum (RimEuler.Cells.termAt W (RingPaper.Phase.poleLine X v t)) (Polynomial.eval t p)) ∧
+        ∀ (z : ℂ), (Polynomial.aeval z) p = 0 → z.im = 0
+RingPaper.even_length.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} {k : ℕ}
+  (a : RingPaper.FrameInput W F (RimEuler.Cells.other X)) (u : RimEuler.Cells.circle X F.spectrum)
+  (z : RimEuler.Cells.widthsOf X = 0) (e : n + 3 = 2 * k) :
+  let E := RingPaper.costs F.spectrum (RimEuler.Cells.rim X);
+  let T := ATG.Cycle.Fine.Analytic.traceSum F.spectrum (RimEuler.Cells.rim X);
+  (∀ (j : ℤ), j ≠ ↑k → RingPaper.Gone W X j) ∧
+    RingPaper.degreeLength W X ↑k = RimEuler.Cells.lambda W * (RingPaper.altA E + RingPaper.altB E - (-1) ^ k * T)
+RingPaper.even_bounds.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} {k : ℕ}
+  (a : RingPaper.FrameInput W F (RimEuler.Cells.other X)) (u : RimEuler.Cells.circle X F.spectrum)
+  (z : RimEuler.Cells.widthsOf X = 0) (e : n + 3 = 2 * k) (v : RingPaper.FrameInput V F 0)
+  (hv : 0 < RimEuler.Cells.lambda V) :
+  let E := RingPaper.costs F.spectrum (RimEuler.Cells.rim X);
+  RimEuler.Cells.lambda W * (√(RingPaper.altA E) - √(RingPaper.altB E)) ^ 2 ≤ RingPaper.degreeLength W X ↑k ∧
+    RingPaper.degreeLength W X ↑k ≤ RimEuler.Cells.lambda W * (√(RingPaper.altA E) + √(RingPaper.altB E)) ^ 2
+RingPaper.odd_length.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)} {k : ℕ}
+  (a : RingPaper.FrameInput W F (RimEuler.Cells.other X)) (u : RimEuler.Cells.circle X F.spectrum)
+  (z : RimEuler.Cells.widthsOf X = 0) (e : n + 3 = 2 * k + 1) :
+  (∀ (j : ℤ), j ≠ ↑k → j ≠ ↑k + 1 → RingPaper.Gone W X j) ∧
+    RimEuler.Cells.chi W X =
+        -RimEuler.Cells.lambda W * ATG.Cycle.Fine.Analytic.traceSum F.spectrum (RimEuler.Cells.rim X) ∧
+      (-1) ^ k * (RingPaper.degreeLength W X ↑k - RingPaper.degreeLength W X (↑k + 1)) = RimEuler.Cells.chi W X
+RingPaper.Renumber.roots_in_order.{u_1, u_2, u_3, u_4} {n : ℕ} (σ : Equiv.Perm (ATG.Cycle.Edge n)) {K J : Type}
+  [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J]
+  {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  {X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K)}
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)}
+  (a :
+    RingPaper.FrameInput (RingPaper.Renumber.pull (Equiv.symm σ) W) F
+      (RimEuler.Cells.other (RingPaper.Renumber.relabel σ X)))
+  (u : RingPaper.Renumber.OnCycle σ X F.spectrum) (a₄ : RingPaper.FrameInput V F 0) (h₄ : 0 < RimEuler.Cells.lambda V)
+  (v : ATG.Cycle.Edge n → ℝ) (hv : ∀ (i : ATG.Cycle.Edge n), 0 < v i) (hs : 0 < RimEuler.Cells.lambda W) :
+  ∃ p,
+    p.natDegree = n + 3 ∧
+      (∀ (t : ℝ), HasSum (RimEuler.Cells.termAt W (RingPaper.Phase.poleLine X v t)) (Polynomial.eval t p)) ∧
+        ∀ (z : ℂ), (Polynomial.aeval z) p = 0 → z.im = 0
+RingPaper.Isolate.wave_trace {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {j : J}
+  {ω : ℝ} {p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)} (h : RingPaper.Isolate.Source F j ω p)
+  (s : ℝ) :
+  ATG.Cycle.Fine.Analytic.traceSum F.spectrum (RingPaper.waveWord n p s) = 2 * ↑(F.mult j ω) * Real.cos (ω * s)
+RingPaper.Isolate.table_even.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {j : J}
+  {ω : ℝ} {p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (h : RingPaper.Isolate.Source F j ω p)
+  (a : RingPaper.FrameInput W F 0) (m : RimEuler.Cells.UnitObject W) (s : ℝ) {k : ℕ} (e : n + 3 = 2 * k) :
+  RimEuler.Cells.chi W (RingPaper.Isolate.exampleAt n p s) =
+    2 * (-1) ^ k * ↑(F.mult j ω) ^ k - 2 * ↑(F.mult j ω) * Real.cos (ω * s)
+RingPaper.Isolate.table_odd.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {j : J}
+  {ω : ℝ} {p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (h : RingPaper.Isolate.Source F j ω p)
+  (a : RingPaper.FrameInput W F 0) (m : RimEuler.Cells.UnitObject W) (s : ℝ) (e : (n + 3) % 2 = 1) :
+  RimEuler.Cells.chi W (RingPaper.Isolate.exampleAt n p s) = -2 * ↑(F.mult j ω) * Real.cos (ω * s)
+RingPaper.Isolate.angle_jump.{u_1, u_2, u_3, u_4} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {j : J}
+  {ω : ℝ} {p : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)}
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (h : RingPaper.Isolate.Source F j ω p)
+  (a : RingPaper.FrameInput W F 0) (m : RimEuler.Cells.UnitObject W)
+  {V : RimEuler.Cells.Diagram 1 (ATG.Cycle.Fine.Fields.level K)} (v : RingPaper.FrameInput V F 0)
+  (hv : 0 < RimEuler.Cells.lambda V) :
+  let θ := fun X => RingPaper.Phase.angle (RingPaper.costs F.spectrum (RimEuler.Cells.rim X)) (RingPaper.T X F);
+  θ (RingPaper.Isolate.exampleAt n p 0) ≠ θ (RingPaper.Isolate.exampleAt n p (Real.pi / ω))
+RingPaper.Isolate.witnesses.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation} {j : J}
+  {ω : ℝ} {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)}
+  (cardinal : ∃ p, RingPaper.Isolate.Source F j ω p) (a : RingPaper.FrameInput W F 0)
+  (m : RimEuler.Cells.UnitObject W) :
+  ∃ X Y,
+    RimEuler.Cells.circle X F.spectrum ∧
+      RimEuler.Cells.circle Y F.spectrum ∧
+        (∀ (i : ATG.Cycle.Edge n) (g : ATG.Cycle.Fine.Fields.Gal K) (t : ℝ), 0 ≤ ↑(RimEuler.Cells.rim X i g) t) ∧
+          (∀ (i : ATG.Cycle.Edge n) (g : ATG.Cycle.Fine.Fields.Gal K) (t : ℝ), 0 ≤ ↑(RimEuler.Cells.rim Y i g) t) ∧
+            RimEuler.Cells.widthsOf X = 0 ∧
+              RimEuler.Cells.widthsOf Y = 0 ∧
+                RingPaper.costs F.spectrum (RimEuler.Cells.rim X) = RingPaper.costs F.spectrum (RimEuler.Cells.rim Y) ∧
+                  RingPaper.T X F ≠ RingPaper.T Y F ∧ RimEuler.Cells.chi W X ≠ RimEuler.Cells.chi W Y
+RingPaper.GaussianControl.distinguishes :
+  RingPaper.conv (-RingPaper.GaussianControl.test) RingPaper.GaussianControl.test ≠
+    ATG.Cycle.Fine.Analytic.convolve (-RingPaper.GaussianControl.test) RingPaper.GaussianControl.test
+RingPaper.Difference.all_boxes.{u_1, u_2} {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+  (X : RimEuler.Cells.Divisor n (ATG.Cycle.Fine.Fields.level K))
+  {W : RimEuler.Cells.Diagram n (ATG.Cycle.Fine.Fields.level K)} (Z : ATG.Cycle.Fine.Fields.ZeroCount F)
+  (e : ATG.Cycle.Fine.Fields.separatedFormula F) (w : RimEuler.Cells.WideLaw W F.spectrum)
+  (f : RimEuler.Cells.ForestLaw W F.spectrum) (u : RimEuler.Cells.circle X F.spectrum)
+  (o : SlotBridge.Original (RimEuler.AllPairs.restrict (RimEuler.Cells.base W) (RimEuler.Cells.other X)).diagram ⋯)
+  (I : Quantitative.Book2283 F.spectrum) (d : RimEuler.Cells.EffectiveLaw W F.spectrum)
+  (step : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) :
+  ATG.Cycle.box (fun y => RimEuler.Cells.remainder W (RingPaper.Difference.setRim X y) F.spectrum)
+      (RimEuler.Cells.rim X) step =
+    -RimEuler.Cells.lambda W * RingPaper.polar F.spectrum (RingPaper.path step) (step (ATG.Cycle.Fine.close n))

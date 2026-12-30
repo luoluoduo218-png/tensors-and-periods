@@ -1,0 +1,15 @@
+PASS rim vertices=3 counts=[8, 96, 93, 216, 72]
+PASS rim vertices=4 counts=[16, 240, 237, 576, 192]
+PASS rim vertices=5 counts=[32, 576, 573, 1440, 480]
+PASS rim vertices=6 counts=[64, 1344, 1341, 3456, 1152]
+PASS rim vertices=7 counts=[128, 3072, 3069, 8064, 2688]
+PASS rim vertices=8 counts=[256, 6912, 6909, 18432, 6144]
+PASS rim vertices=9 counts=[512, 15360, 15357, 41472, 13824]
+PASS complete vertices=3 counts=[8, 96, 93, 216, 72]
+PASS complete vertices=4 counts=[64, 960, 786, 2304, 768]
+PASS complete vertices=5 counts=[1024, 18432, 9993, 46080, 15360]
+PASS total supports: 2112
+PASS total matching cross-checks: 47088
+PASS total forest determinants: 38451
+PASS total signed increments: 122256
+PASS total star calibrations: 40752

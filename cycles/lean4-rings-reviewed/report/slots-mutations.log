@@ -1,0 +1,24 @@
+REJECT Signs / wrong deletion sign
+  error: application type mismatch
+REJECT Transfer / forest bound before final cut
+  error: application type mismatch
+REJECT Comparison / top vanishing in place of source
+  error: application type mismatch
+REJECT FourMaps / interchanged guard rules
+  error: application type mismatch
+REJECT GuardGeometry / pin moved to the wrong endpoint
+  error: unsolved goals
+REJECT Orbit / equal-time ramification suppressed
+  error: tactic 'rfl' failed
+REJECT Defect / wrong sign for the closed kernel
+  error: type mismatch
+REJECT Original / guard applied one twist too low
+  error: type mismatch
+REJECT Transport / omitting the subtraction at the source corner
+  error: application type mismatch
+REJECT Propagation / surjection reversed
+  error: application type mismatch
+REJECT Audit / recycled quotient hypotheses
+  TYPE SlotsAudit.smuggled: forbidden dependency ATG.Cycle.Fine.Analytic.CohomologyLaws
+REJECT Audit / recycled finite-board rules
+  TYPE SlotsAudit.smuggled: forbidden dependency SlotBridge.Frame

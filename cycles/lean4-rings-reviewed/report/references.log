@@ -1,0 +1,107 @@
+PASS openai/math Git commit 0364b3e06d1c3b91010358658966a9ae79491f15
+Content identity verified. No independent signing-key verification.
+https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex
+PASS blob baa17b301af694e34f6e3032f66b90453b97f398 SHA-256 4451ae992822dce548aab3df5862002a4883bafec0f4478838a4e368aac8f36f
+PASS line 639 def:initial-poles
+PASS line 648 disjoint sets
+PASS line 670 def:initial-seam
+PASS line 764 higher Galois level
+PASS line 765 representations factoring
+PASS line 1069 int:cell-masses
+PASS line 1075 time cell
+PASS line 1079 length divided
+PASS line 1080 disjoint spaces
+PASS line 1083 subdivides
+PASS line 1085 local degrees
+PASS line 1088 mod:poles
+PASS line 1091 which can be negative
+PASS line 1094 anchor
+PASS line 1810 int:zero-level
+PASS line 1853 int:count
+PASS line 1898 def:packet
+PASS line 1912 real polarization
+PASS line 1919 def:decay
+PASS line 1928 int:seams
+PASS line 1946 Interchanging
+PASS line 1948 Fourier
+PASS line 1950 both masses
+PASS line 1951 Averaging over the kernel
+PASS line 1952 new irreducible
+PASS line 1953 original
+PASS line 2275 def:room
+PASS line 2284 int:padding
+PASS line 2335 q=R^{-1/2}P
+PASS line 2491 int:cost
+PASS line 4802 int:divisor
+PASS line 5626 sum of the unary mass
+PASS line 5630 int:divisor-cut
+PASS line 5653 int:allowance
+PASS line 5675 int:padding
+PASS line 5698 ix:slot
+PASS line 5709 iterated cone
+PASS line 5744 int:inertia
+PASS line 5745 each subset
+PASS line 5751 j<|U|
+PASS line 5753 j>n-|U|
+PASS line 5774 int:contact-guard
+PASS line 5783 int:frame-axioms
+PASS line 5845 int:lens
+PASS line 6424 def:cut-forest
+PASS line 6433 int:forest
+PASS line 6917 int:scalar-frames
+PASS line 8006 null diagrams
+PASS line 8008 extends packets by zero
+PASS line 8076 mathcal E
+PASS line 8090 int:spectral
+PASS line 8097 Gamma_
+PASS line 8118 every twist and finite slot
+PASS line 8242 For a function
+PASS line 8245 int:rrslot
+PASS line 8510 int:explicit-contacts
+PASS line 8675 int:rrpacket
+PASS line 8681 int:rrallow
+PASS line 8686 int:packet-small
+PASS line 8692 int:padding
+PASS line 8894 cor:cardinal
+PASS line 8897 effective seam
+PASS line 8941 complex conjugation
+PASS line 8943 sqrt2
+PASS line 8948 same packet
+PASS line 8962 ex:rr-translate
+PASS line 8964 multiplicity
+PASS line 8967 factors
+PASS line 9188 def:matching
+PASS line 9203 Use the original adjusted widths
+PASS line 9207 int:matching
+PASS line 9259 Partition the axes
+PASS line 9268 Fix the unary parts
+PASS line 9274 Always read active widths
+PASS line 9337 Euler characteristic
+PASS line 9376 by induction
+PASS line 9413 all vertices are active
+PASS line 9460 sec:deletions-cycles
+PASS line 9461 normalization
+PASS line 9465 signed unary increments
+PASS line 9474 Signed differences
+PASS line 9480 The recurrence does not compute that constant
+PASS line 32614 profile one at infinity
+PASS line 35906 gives a frame
+PASS line 35915 full abelian
+PASS line 35923 gives section length one
+PASS line 35926 sum_{q=0}
+https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex
+PASS blob 150187d2bddedcc400914f9dac387408685ea3b3 SHA-256 f4d02dab3453c2117a96893d53a7611135639bfeb517d52cd08cc77df62c273f
+PASS line 204 def:matrix
+PASS line 205 uniform probability
+PASS line 209 \rho(g)^{-1}
+PASS line 1778 def:decay
+PASS line 1780 every $j\ge0$
+PASS line 1813 def:room
+PASS line 1816 space
+PASS line 1827 padding
+PASS line 1834 jets
+PASS line 1845 estimate
+PASS line 1874 artinjets
+PASS line 1876 satisfy
+PASS line 1891 maximum covers every order
+PASS line 1903 end{proof}

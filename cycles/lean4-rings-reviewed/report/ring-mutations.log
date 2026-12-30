@@ -1,0 +1,74 @@
+REJECT Conv/Fourier.fourier_conv / exchange noncommuting factors
+  Clean prefix PASS. Conv/Fourier.lean:41:62 unsolved goals
+REJECT Conv/Algebra.conv_assoc / exchange the inner factors
+  Clean prefix PASS. Conv/Algebra.lean:88:21 application type mismatch
+REJECT Conv/Integral.conv_integral / wrong group action in the integrand
+  Clean prefix PASS. Conv/Integral.lean:69:32 type mismatch
+REJECT Conv/Polar.polar_summand / lost polarization factor
+  Clean prefix PASS. Conv/Polar.lean:21:2 type mismatch
+REJECT Conv/Shift.coeff_shift / wrong translation phase
+  Clean prefix PASS. Conv/Shift.lean:92:89 unsolved goals
+REJECT Conv/Integral.nu_conv / reversed time mass
+  Clean prefix PASS. Conv/Integral.lean:78:46 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Trace/Flip.fourier_flip / adjoint omitted
+  Clean prefix PASS. Trace/Flip.lean:84:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Trace/Orientation.term_backwards / reverse without conjugation
+  Clean prefix PASS. Trace/Orientation.lean:104:59 unsolved goals
+REJECT Trace/Sign.subtractive_correction / wrong subtractive sign
+  Clean prefix PASS. Trace/Sign.lean:74:66 unsolved goals
+REJECT Phase/Matrix.closing / phase at wrong endpoint
+  Clean prefix PASS. Phase/Matrix.lean:44:13 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Phase/Expand.det_expansion / lost full-turn sign
+  Clean prefix PASS. Phase/Expand.lean:102:2 type mismatch
+REJECT Phase/Choose.positive_iff / positive phase parity reversed
+  Clean prefix PASS. Phase/Choose.lean:34:49 unsolved goals
+REJECT Ring/Window.odd_window / impossible zero allowance bound
+  Clean prefix PASS. Ring/Window.lean:83:49 omega could not prove the goal:
+REJECT Ring/Parity.square / missing perfect matching
+  Clean prefix PASS. Ring/Parity.lean:75:67 unsolved goals
+REJECT Ring/Sharp.two_paths / forget to reverse the third edge
+  Clean prefix PASS. Ring/Sharp.lean:23:2 type mismatch
+REJECT Ring/Square.fourth_sum / double the correction
+  Clean prefix PASS. Ring/Square.lean:37:62 unsolved goals
+REJECT Ring/Square.formula12 / wrong direction of energy inequality
+  Clean prefix PASS. Ring/Square.lean:79:89 linarith failed to find a contradiction
+REJECT Ring/Sharp.formula13 / drop the factor two
+  Clean prefix PASS. Ring/Sharp.lean:69:2 type mismatch
+REJECT Ring/Degrees.even_length / wrong middle length
+  Clean prefix PASS. Ring/Degrees.lean:35:13 unsolved goals
+REJECT Ring/Degrees.odd_length / odd case has two signs
+  Clean prefix PASS. Ring/Degrees.lean:43:15 application type mismatch
+REJECT Ring/Consequences.equation_one / double the trace in (1)
+  Clean prefix PASS. Ring/Consequences.lean:40:4 tactic 'rfl' failed, the left-hand side
+REJECT Ring/Isolate.node_card / support assigned to a wrong sign
+  Clean prefix PASS. Ring/Isolate.lean:46:8 tactic 'introN' failed, insufficient number of binders
+REJECT Ring/Wave.wave_trace / pretend each zero is simple
+  Clean prefix PASS. Ring/Wave.lean:59:2 type mismatch
+REJECT Ring/Rows.row6 / wrong matching sign in row six
+  Clean prefix PASS. Ring/Rows.lean:32:92 unsolved goals
+REJECT Ring/Inflate.order / impossible multiplicity shift
+  Clean prefix PASS. Ring/Inflate.lean:35:2 type mismatch
+REJECT Ring/Extension.trace_complex / omit old coefficients in upper zero sum
+  Clean prefix PASS. Ring/Extension.lean:69:2 tactic 'apply' failed, failed to unify
+REJECT Places/Arch.mass_lift / multiply the lifted mass
+  Clean prefix PASS. Places/Arch.lean:70:2 type mismatch
+REJECT Ring/Crossing.test1 / forget a change of orientation
+  Clean prefix PASS. Ring/Crossing.lean:11:58 unsolved goals
+REJECT Ring/Main.of_formula / change the sign of the correction
+  Clean prefix PASS. Ring/Main.lean:58:9 application type mismatch
+REJECT Ring/Main.of_formula / forget the real part exchange
+  Clean prefix PASS. Ring/Main.lean:58:11 application type mismatch
+REJECT Ring/AllBoxes.all_boxes / reverse the signed-box correction
+  Clean prefix PASS. Ring/AllBoxes.lean:76:33 unsolved goals
+REJECT Audit / answer hidden in a structure
+  Clean PASS. PREMISES RingAudit.disguise: forbidden dependency RingPaper.Manuscript
+REJECT Audit / sharp bound smuggled into the proof
+  Clean PASS. BODY RingAudit.sharpCopy: forbidden dependency RingPaper.formula13
+REJECT Audit / subset inertia hidden in main theorem
+  Clean PASS. BODY RingAudit.accidentalFrame: forbidden dependency RingPaper.SubsetInertia
+REJECT Audit / polarization as premise
+  Clean PASS. BODY RingAudit.hiddenPolar: forbidden dependency RingPaper.polar
+REJECT Audit / sharp inequality via converse
+  Clean PASS. BODY RingAudit.recycled: forbidden dependency RingPaper.Phase.necessary
+REJECT Audit / unexpected premise
+  Clean PASS. RingAudit.extra: binder heads changed

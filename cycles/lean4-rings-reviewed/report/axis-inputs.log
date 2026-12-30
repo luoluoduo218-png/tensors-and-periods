@@ -1,0 +1,969 @@
+structure ATG.Cycle.Fine.Length (C : Type) [CategoryTheory.Category.{0, 0} C] [CategoryTheory.Abelian C] : Type
+number of parameters: 3
+fields:
+  ATG.Cycle.Fine.Length.val : C → ℝ
+  ATG.Cycle.Fine.Length.nn : ∀ (M : C), 0 ≤ self.val M
+  ATG.Cycle.Fine.Length.zero : ∀ (M : C), CategoryTheory.Limits.IsZero M → self.val M = 0
+  ATG.Cycle.Fine.Length.iso : ∀ {M N : C}, (M ≅ N) → self.val M = self.val N
+  ATG.Cycle.Fine.Length.exact : ∀ {M N : C} (f : M ⟶ N),
+      self.val N + self.val (CategoryTheory.Limits.kernel f) = self.val M + self.val (CategoryTheory.Limits.cokernel f)
+constructor:
+  ATG.Cycle.Fine.Length.mk {C : Type} [CategoryTheory.Category.{0, 0} C] [CategoryTheory.Abelian C] (val : C → ℝ)
+    (nn : ∀ (M : C), 0 ≤ val M) (zero : ∀ (M : C), CategoryTheory.Limits.IsZero M → val M = 0)
+    (iso : ∀ {M N : C}, (M ≅ N) → val M = val N)
+    (exact :
+      ∀ {M N : C} (f : M ⟶ N),
+        val N + val (CategoryTheory.Limits.kernel f) = val M + val (CategoryTheory.Limits.cokernel f)) :
+    ATG.Cycle.Fine.Length C
+structure SlotBridge.Raw.{u, v} {S G : Type} [AddCommGroup S] [Group G] [Fintype G] (n : ℕ)
+  (A : ATG.Cycle.Fine.Seam S G) (L : ATG.Cycle.Fine.Level G) : Type (max (u + 1) (v + 1))
+number of parameters: 8
+fields:
+  SlotBridge.Raw.C : Type
+  SlotBridge.Raw.cat : CategoryTheory.Category.{0, 0} self.C
+  SlotBridge.Raw.abelian : CategoryTheory.Abelian self.C
+  SlotBridge.Raw.len : ATG.Cycle.Fine.Length self.C
+  SlotBridge.Raw.Big : Type u
+  SlotBridge.Raw.bigCat : CategoryTheory.Category.{v, u} self.Big
+  SlotBridge.Raw.bigAb : CategoryTheory.Abelian self.Big
+  SlotBridge.Raw.embed : CategoryTheory.Functor self.C self.Big
+  SlotBridge.Raw.full : self.embed.Full
+  SlotBridge.Raw.faithful : self.embed.Faithful
+  SlotBridge.Raw.leftExact : CategoryTheory.Limits.PreservesFiniteLimits self.embed
+  SlotBridge.Raw.rightExact : CategoryTheory.Limits.PreservesFiniteColimits self.embed
+  SlotBridge.Raw.R : L.Divisor n S → CochainComplex self.Big ℤ
+  SlotBridge.Raw.finite : ∀ (X : L.Divisor n S) (j : ℤ),
+      ∃ U, Nonempty (self.embed.obj U ≅ (ATG.Cycle.Fine.Hfun self.Big j).obj (self.R X))
+  SlotBridge.Raw.up : {X Y : L.Divisor n S} → ATG.Cycle.Fine.Below A ↑X ↑Y → (self.R X ⟶ self.R Y)
+  SlotBridge.Raw.ident : ∀ (X : L.Divisor n S), self.up ⋯ = CategoryTheory.CategoryStruct.id (self.R X)
+  SlotBridge.Raw.comp : ∀ {X Y Z : L.Divisor n S} (h : ATG.Cycle.Fine.Below A ↑X ↑Y) (k : ATG.Cycle.Fine.Below A ↑Y ↑Z),
+      CategoryTheory.CategoryStruct.comp (self.up h) (self.up k) = self.up ⋯
+  SlotBridge.Raw.amplitude : ∀ (X : L.Divisor n S) (j : ℤ),
+      j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun self.Big j).obj (self.R X))
+  SlotBridge.Raw.single : ∀ {X Y : L.Divisor n S} (h : ATG.Cycle.Fine.Below A ↑X ↑Y),
+      SlotBridge.Mix.Single X Y →
+        CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun self.Big (-1)).obj (CochainComplex.mappingCone (self.up h)))
+constructor:
+  SlotBridge.Raw.mk.{u, v} {S G : Type} [AddCommGroup S] [Group G] [Fintype G] {n : ℕ} {A : ATG.Cycle.Fine.Seam S G}
+    {L : ATG.Cycle.Fine.Level G} (C : Type) [cat : CategoryTheory.Category.{0, 0} C]
+    [abelian : CategoryTheory.Abelian C] (len : ATG.Cycle.Fine.Length C) (Big : Type u)
+    [bigCat : CategoryTheory.Category.{v, u} Big] [bigAb : CategoryTheory.Abelian Big]
+    (embed : CategoryTheory.Functor C Big) [full : embed.Full] [faithful : embed.Faithful]
+    [leftExact : CategoryTheory.Limits.PreservesFiniteLimits embed]
+    [rightExact : CategoryTheory.Limits.PreservesFiniteColimits embed] (R : L.Divisor n S → CochainComplex Big ℤ)
+    (finite : ∀ (X : L.Divisor n S) (j : ℤ), ∃ U, Nonempty (embed.obj U ≅ (ATG.Cycle.Fine.Hfun Big j).obj (R X)))
+    (up : {X Y : L.Divisor n S} → ATG.Cycle.Fine.Below A ↑X ↑Y → (R X ⟶ R Y))
+    (ident : ∀ (X : L.Divisor n S), up ⋯ = CategoryTheory.CategoryStruct.id (R X))
+    (comp :
+      ∀ {X Y Z : L.Divisor n S} (h : ATG.Cycle.Fine.Below A ↑X ↑Y) (k : ATG.Cycle.Fine.Below A ↑Y ↑Z),
+        CategoryTheory.CategoryStruct.comp (up h) (up k) = up ⋯)
+    (amplitude :
+      ∀ (X : L.Divisor n S) (j : ℤ),
+        j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun Big j).obj (R X)))
+    (single :
+      ∀ {X Y : L.Divisor n S} (h : ATG.Cycle.Fine.Below A ↑X ↑Y),
+        SlotBridge.Mix.Single X Y →
+          CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun Big (-1)).obj (CochainComplex.mappingCone (up h)))) :
+    SlotBridge.Raw n A L
+structure SlotBridge.Original.{u_2, u_3} {S G : Type} [AddCommGroup S] [Group G] {A : ATG.Cycle.Fine.Seam S G} {n : ℕ}
+  [Fintype G] {L : ATG.Cycle.Fine.Level G} (R : ATG.Cycle.Fine.Complexes n A L) (F : ATG.Cycle.Fine.Functions A) : Prop
+number of parameters: 10
+fields:
+  SlotBridge.Original.forest : ∀ {M : ℝ} (X : ATG.Cycle.Fine.Twist n S (L.At M))
+      (s : List (SlotBridge.Piece n S (L.At M))) (f : SlotBridge.Piece.Forest A s),
+      ∀ j < 0, CategoryTheory.Limits.IsZero ((SlotBridge.H R.Big j).obj (((SlotBridge.model R M).slot F s ⋯).obj X))
+  SlotBridge.Original.rule3 : ∀ {M : ℝ} (a b g : SlotBridge.Piece n S (L.At M)),
+      SlotBridge.PaidContact L A M a b g → SlotBridge.IsGuard (SlotBridge.model R M) F a b g
+  SlotBridge.Original.rule4 : ∀ {M : ℝ} (a b g : SlotBridge.Piece n S (L.At M)),
+      SlotBridge.ThreeAxes A a b g → SlotBridge.IsGuard (SlotBridge.model R M) F a b g
+constructor:
+  SlotBridge.Original.mk.{u_2, u_3} {S G : Type} [AddCommGroup S] [Group G] {A : ATG.Cycle.Fine.Seam S G} {n : ℕ}
+    [Fintype G] {L : ATG.Cycle.Fine.Level G} {R : ATG.Cycle.Fine.Complexes n A L} {F : ATG.Cycle.Fine.Functions A}
+    (forest :
+      ∀ {M : ℝ} (X : ATG.Cycle.Fine.Twist n S (L.At M)) (s : List (SlotBridge.Piece n S (L.At M)))
+        (f : SlotBridge.Piece.Forest A s),
+        ∀ j < 0, CategoryTheory.Limits.IsZero ((SlotBridge.H R.Big j).obj (((SlotBridge.model R M).slot F s ⋯).obj X)))
+    (rule3 :
+      ∀ {M : ℝ} (a b g : SlotBridge.Piece n S (L.At M)),
+        SlotBridge.PaidContact L A M a b g → SlotBridge.IsGuard (SlotBridge.model R M) F a b g)
+    (rule4 :
+      ∀ {M : ℝ} (a b g : SlotBridge.Piece n S (L.At M)),
+        SlotBridge.ThreeAxes A a b g → SlotBridge.IsGuard (SlotBridge.model R M) F a b g) :
+    SlotBridge.Original R F
+def ATG.Cycle.Fine.Complexes.euler.{u_1, u_2} : {G S : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      [inst_2 : AddCommGroup S] →
+        {n : ℕ} →
+          {A : ATG.Cycle.Fine.Seam S G} →
+            {L : ATG.Cycle.Fine.Level G} → ATG.Cycle.Fine.Complexes n A L → L.Divisor n S → ℝ :=
+fun {G S} [Group G] [Fintype G] [AddCommGroup S] {n} {A} {L} R X =>
+  ∑ j ∈ Finset.range (n + 4), (-1) ^ j * R.len.val (R.H X ↑j)
+structure Quantitative.EulerData.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {L : ATG.Cycle.Fine.Level G} {n : ℕ}
+  (R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L) (D : ATG.Cycle.Fine.Analytic.Spectrum G Ω)
+  (s : ℝ) : Prop
+number of parameters: 9
+fields:
+  Quantitative.EulerData.widths : ∀ (M : ℝ) (X : ATG.Cycle.Fine.Twist n (ATG.Cycle.Fine.Analytic.Signed G) (L.At M)),
+      X.chord = 0 → R.euler (L.atBand M X) = ATG.Cycle.Fine.Analytic.χ R (ATG.Cycle.Fine.Analytic.fullWidth L M X) X.rim
+  Quantitative.EulerData.unary : ∀ (w : ATG.Cycle.Edge n → ℝ) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G)
+      (i : ATG.Cycle.Edge n) (t : ℝ),
+      ATG.Cycle.Fine.Analytic.χ R (Function.update w i t) x - ATG.Cycle.Fine.Analytic.χ R w x =
+        s * Quantitative.intrinsic D (Function.update w i t) x - s * Quantitative.intrinsic D w x
+  Quantitative.EulerData.forest : ∀ (w : ATG.Cycle.Edge n → ℝ) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G)
+      (i : ATG.Cycle.Edge n), D.fourier (x i) = 0 → ATG.Cycle.Fine.Analytic.χ R w x = s * Quantitative.intrinsic D w x
+constructor:
+  Quantitative.EulerData.mk.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {L : ATG.Cycle.Fine.Level G} {n : ℕ}
+    {R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L} {D : ATG.Cycle.Fine.Analytic.Spectrum G Ω}
+    {s : ℝ}
+    (widths :
+      ∀ (M : ℝ) (X : ATG.Cycle.Fine.Twist n (ATG.Cycle.Fine.Analytic.Signed G) (L.At M)),
+        X.chord = 0 →
+          R.euler (L.atBand M X) = ATG.Cycle.Fine.Analytic.χ R (ATG.Cycle.Fine.Analytic.fullWidth L M X) X.rim)
+    (unary :
+      ∀ (w : ATG.Cycle.Edge n → ℝ) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) (i : ATG.Cycle.Edge n)
+        (t : ℝ),
+        ATG.Cycle.Fine.Analytic.χ R (Function.update w i t) x - ATG.Cycle.Fine.Analytic.χ R w x =
+          s * Quantitative.intrinsic D (Function.update w i t) x - s * Quantitative.intrinsic D w x)
+    (forest :
+      ∀ (w : ATG.Cycle.Edge n → ℝ) (x : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G) (i : ATG.Cycle.Edge n),
+        D.fourier (x i) = 0 → ATG.Cycle.Fine.Analytic.χ R w x = s * Quantitative.intrinsic D w x) :
+    Quantitative.EulerData R D s
+structure RimEuler.Rep.{u_1, u_2} {C : Type} [CategoryTheory.Category.{0, 0} C] {D : Type u_1}
+  [CategoryTheory.Category.{u_2, u_1} D] (F : CategoryTheory.Functor C D) (X : D) : Type u_2
+number of parameters: 6
+fields:
+  RimEuler.Rep.small : C
+  RimEuler.Rep.iso : F.obj self.small ≅ X
+constructor:
+  RimEuler.Rep.mk.{u_1, u_2} {C : Type} [CategoryTheory.Category.{0, 0} C] {D : Type u_1}
+    [CategoryTheory.Category.{u_2, u_1} D] {F : CategoryTheory.Functor C D} {X : D} (small : C)
+    (iso : F.obj small ≅ X) : Rep F X
+@[reducible] def RimEuler.FiniteH.{u_1, u_2} : {C : Type} →
+  [inst : CategoryTheory.Category.{0, 0} C] →
+    {D : Type u_1} →
+      [inst_1 : CategoryTheory.Category.{u_2, u_1} D] →
+        [inst_2 : CategoryTheory.Abelian D] → CategoryTheory.Functor C D → CochainComplex D ℤ → Type u_2 :=
+fun {C} [CategoryTheory.Category.{0, 0} C] {D} [CategoryTheory.Category.{u_2, u_1} D] [CategoryTheory.Abelian D] F X =>
+  (j : ℤ) → Rep F ((SlotBridge.H D j).obj X)
+def RimEuler.signedLength.{u_1, u_2} : {C : Type} →
+  [inst : CategoryTheory.Category.{0, 0} C] →
+    [inst_1 : CategoryTheory.Abelian C] →
+      {B : Type u_1} →
+        [inst_2 : CategoryTheory.Category.{u_2, u_1} B] →
+          [inst_3 : CategoryTheory.Abelian B] →
+            {F : CategoryTheory.Functor C B} →
+              {K : CochainComplex B ℤ} → ATG.Cycle.Fine.Length C → FiniteH F K → ℤ → ℝ :=
+fun {C} [CategoryTheory.Category.{0, 0} C] [CategoryTheory.Abelian C] {B} [CategoryTheory.Category.{u_2, u_1} B]
+    [CategoryTheory.Abelian B] {F} {K} l a j =>
+  (-1) ^ j * l.val (a j).small
+def RimEuler.alternating.{u_1, u_2} : {C : Type} →
+  [inst : CategoryTheory.Category.{0, 0} C] →
+    [inst_1 : CategoryTheory.Abelian C] →
+      {B : Type u_1} →
+        [inst_2 : CategoryTheory.Category.{u_2, u_1} B] →
+          [inst_3 : CategoryTheory.Abelian B] →
+            {F : CategoryTheory.Functor C B} → {K : CochainComplex B ℤ} → ATG.Cycle.Fine.Length C → FiniteH F K → ℝ :=
+fun {C} [CategoryTheory.Category.{0, 0} C] [CategoryTheory.Abelian C] {B} [CategoryTheory.Category.{u_2, u_1} B]
+    [CategoryTheory.Abelian B] {F} {K} l a =>
+  ∑' (j : ℤ), signedLength l a j
+def RimEuler.euler.{u_1, u_2} : {C : Type} →
+  [inst : CategoryTheory.Category.{0, 0} C] →
+    [inst_1 : CategoryTheory.Abelian C] →
+      {D : Type u_1} →
+        [inst_2 : CategoryTheory.Category.{u_2, u_1} D] →
+          [inst_3 : CategoryTheory.Abelian D] →
+            {F : CategoryTheory.Functor C D} →
+              {X : CochainComplex D ℤ} → ATG.Cycle.Fine.Length C → ℕ → FiniteH F X → ℝ :=
+fun {C} [CategoryTheory.Category.{0, 0} C] [CategoryTheory.Abelian C] {D} [CategoryTheory.Category.{u_2, u_1} D]
+    [CategoryTheory.Abelian D] {F} {X} l d a =>
+  alt d fun j => l.val (a ↑j).small
+@[reducible] def RimEuler.Stage : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → ℕ → ATG.Cycle.Fine.Level G → ℝ → Type :=
+fun {G} [Group G] [Fintype G] n L M => Option (Pin n L M)
+def RimEuler.active : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → {M : ℝ} → Stage n L M → Finset (ATG.Cycle.Edge n) :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} x =>
+  match x with
+  | none => Finset.univ
+  | some p => Finset.univ.erase p.axis
+structure RimEuler.Pin {G : Type} [Group G] [Fintype G] (n : ℕ) (L : ATG.Cycle.Fine.Level G) (M : ℝ) : Type
+number of parameters: 6
+fields:
+  RimEuler.Pin.axis : ATG.Cycle.Edge n
+  RimEuler.Pin.pole : L.At M → ℝ
+  RimEuler.Pin.effective : ∀ (v : L.At M), 0 ≤ self.pole v
+constructor:
+  RimEuler.Pin.mk {G : Type} [Group G] [Fintype G] {n : ℕ} {L : ATG.Cycle.Fine.Level G} {M : ℝ}
+    (axis : ATG.Cycle.Edge n) (pole : L.At M → ℝ) (effective : ∀ (v : L.At M), 0 ≤ pole v) : Pin n L M
+def RimEuler.Pin.arrow.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            (P : Pin n L M) →
+              (X : RimEuler.Div n L M) →
+                (R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L) →
+                  R.R (L.atBand M (P.lower X)) ⟶ R.R (L.atBand M X) :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} P X R => (SlotBridge.model R M).step ⋯ ⋯ X
+def RimEuler.Pin.slot.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            Pin n L M →
+              RimEuler.Div n L M →
+                (R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L) → CochainComplex R.Big ℤ :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} P X R => ((SlotBridge.model R M).slot ⋯ [P.piece] ⋯).obj X
+def RimEuler.complex.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            (R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L) →
+              RimEuler.Div n L M → Stage n L M → CochainComplex R.Big ℤ :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} R X x =>
+  match x with
+  | none => R.R (L.atBand M X)
+  | some p => p.slot X R
+def RimEuler.Paper.transform : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      [inst_2 : MeasurableSpace G] →
+        (D : ATG.Cycle.Fine.Analytic.Spectrum G Ω) →
+          ATG.Cycle.Fine.Analytic.Signed G → (z : Ω) → ATG.Spectral.Mat (D.dim z) :=
+fun {G Ω} [Group G] [Fintype G] [MeasurableSpace G] D x z i j =>
+  ∫ (p : ℝ × G),
+    Complex.exp (D.point z * ↑p.1) * ↑(↑(x p.2) p.1) *
+      ((D.rep z) p.2)⁻¹ i j ∂MeasureTheory.volume.prod (Quantitative.dg G)
+def RimEuler.Paper.mu : {G : Type} →
+  [inst : Fintype G] → [inst : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Signed G → ℝ :=
+fun {G} [Fintype G] [MeasurableSpace G] x => ∫ (p : ℝ × G), ↑(x p.2) p.1 ∂MeasureTheory.volume.prod (Quantitative.dg G)
+def RimEuler.Paper.nu : {G : Type} →
+  [inst : Fintype G] → [inst : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Signed G → ℝ :=
+fun {G} [Fintype G] [MeasurableSpace G] x =>
+  ∫ (p : ℝ × G), Real.exp p.1 * ↑(x p.2) p.1 ∂MeasureTheory.volume.prod (Quantitative.dg G)
+def RimEuler.Paper.cost : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → ATG.Cycle.Fine.Analytic.Signed G → ℝ :=
+fun {G Ω} [Group G] [Fintype G] [MeasurableSpace G] D x =>
+  1 / 2 * ∑' (z : Ω), ATG.Spectral.hs (Paper.transform D x z) ^ 2
+def RimEuler.Graph.asGraph : {V : Type} → [inst : DecidableEq V] → Graph.Edges V → SimpleGraph V :=
+fun {V} [DecidableEq V] E => { Adj := fun i j => i ≠ j ∧ {i, j} ∈ E, symm := ⋯, loopless := ⋯ }
+def RimEuler.Graph.forest : {V : Type} → Graph.Edges V → Prop :=
+fun {V} E => Graph.simple E ∧ ∀ U ⊆ E, Finset.Nonempty U → ∃ v, ∃! e, e ∈ U ∧ v ∈ e
+def RimEuler.Graph.subgraph : {V : Type} → [inst : DecidableEq V] → Graph.Edges V → Finset V → Finset (Finset V) :=
+fun {V} [DecidableEq V] E A => {e ∈ E | e ⊆ A}
+def RimEuler.Graph.matchings : {V : Type} → [inst : DecidableEq V] → Graph.Edges V → Finset (Finset (Finset V)) :=
+fun {V} [DecidableEq V] E => {M ∈ Finset.powerset E | ∀ e ∈ M, ∀ f ∈ M, e ≠ f → Disjoint e f}
+def RimEuler.Graph.sum : {V : Type} →
+  [inst : DecidableEq V] → (V → ℝ) → (Finset V → ℝ) → Finset V → Graph.Edges V → ℝ :=
+fun {V} [DecidableEq V] w a A E =>
+  ∑ M ∈ Graph.matchings (Graph.subgraph E A), (∏ e ∈ M, -a e) * ∏ i ∈ A \ M.biUnion id, w i
+@[reducible] def RimEuler.AllPairs.Extra : ℕ → Type :=
+fun n => { p // 0 < ↑p.1 ∧ ↑p.1 + 2 ≤ ↑p.2 }
+@[reducible] def RimEuler.AllPairs.Label : ℕ → Type :=
+fun n => SlotBridge.Side n ⊕ Extra n
+def RimEuler.AllPairs.ordered : {n : ℕ} → Label n → ATG.Cycle.Edge n × ATG.Cycle.Edge n :=
+fun {n} x =>
+  match x with
+  | Sum.inl s => (first s, second s)
+  | Sum.inr a => ↑a
+def RimEuler.AllPairs.key : {n : ℕ} → Label n → Finset (ATG.Cycle.Edge n) :=
+fun {n} e => {(ordered e).1, (ordered e).2}
+@[reducible] def RimEuler.AllPairs.Outside : ℕ → Type → Type :=
+fun n G => Extra n → ATG.Cycle.Fine.Analytic.Signed G
+def RimEuler.AllPairs.parts : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → {M : ℝ} → RimEuler.Div n L M → Outside n G → Label n → ATG.Cycle.Fine.Analytic.Signed G :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} X b => Sum.elim (Paper.side X) b
+structure RimEuler.AllPairs.System.{u, v} {G : Type} [Group G] [Fintype G] (n : ℕ) (L : ATG.Cycle.Fine.Level G) :
+  Type (max (u + 1) (v + 1))
+number of parameters: 5
+fields:
+  RimEuler.AllPairs.System.C : Type
+  RimEuler.AllPairs.System.cat : CategoryTheory.Category.{0, 0} self.C
+  RimEuler.AllPairs.System.abelian : CategoryTheory.Abelian self.C
+  RimEuler.AllPairs.System.len : ATG.Cycle.Fine.Length self.C
+  RimEuler.AllPairs.System.Big : Type u
+  RimEuler.AllPairs.System.bigCat : CategoryTheory.Category.{v, u} self.Big
+  RimEuler.AllPairs.System.bigAb : CategoryTheory.Abelian self.Big
+  RimEuler.AllPairs.System.embed : CategoryTheory.Functor self.C self.Big
+  RimEuler.AllPairs.System.full : self.embed.Full
+  RimEuler.AllPairs.System.faithful : self.embed.Faithful
+  RimEuler.AllPairs.System.leftExact : CategoryTheory.Limits.PreservesFiniteLimits self.embed
+  RimEuler.AllPairs.System.rightExact : CategoryTheory.Limits.PreservesFiniteColimits self.embed
+  RimEuler.AllPairs.System.R : Outside n G → L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G) → CochainComplex self.Big ℤ
+  RimEuler.AllPairs.System.finite : ∀ (b : Outside n G) (X : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)) (j : ℤ),
+      ∃ U, Nonempty (self.embed.obj U ≅ (ATG.Cycle.Fine.Hfun self.Big j).obj (self.R b X))
+  RimEuler.AllPairs.System.up : {b c : Outside n G} →
+      {X Y : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)} →
+        Le b c → ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑X ↑Y → (self.R b X ⟶ self.R c Y)
+  RimEuler.AllPairs.System.ident : ∀ (b : Outside n G) (X : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)),
+      self.up ⋯ ⋯ = CategoryTheory.CategoryStruct.id (self.R b X)
+  RimEuler.AllPairs.System.comp : ∀ {a b c : Outside n G} {X Y Z : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)}
+      (f : Le a b) (g : Le b c) (h : ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑X ↑Y)
+      (k : ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑Y ↑Z),
+      CategoryTheory.CategoryStruct.comp (self.up f h) (self.up g k) = self.up ⋯ ⋯
+  RimEuler.AllPairs.System.amplitude : ∀ (b : Outside n G) (X : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)) (j : ℤ),
+      j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun self.Big j).obj (self.R b X))
+  RimEuler.AllPairs.System.single : ∀ (b : Outside n G) {X Y : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)}
+      (h : ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑X ↑Y),
+      SlotBridge.Mix.Single X Y →
+        CategoryTheory.Limits.IsZero
+          ((ATG.Cycle.Fine.Hfun self.Big (-1)).obj (CochainComplex.mappingCone (self.up ⋯ h)))
+constructor:
+  RimEuler.AllPairs.System.mk.{u, v} {G : Type} [Group G] [Fintype G] {n : ℕ} {L : ATG.Cycle.Fine.Level G} (C : Type)
+    [cat : CategoryTheory.Category.{0, 0} C] [abelian : CategoryTheory.Abelian C] (len : ATG.Cycle.Fine.Length C)
+    (Big : Type u) [bigCat : CategoryTheory.Category.{v, u} Big] [bigAb : CategoryTheory.Abelian Big]
+    (embed : CategoryTheory.Functor C Big) [full : embed.Full] [faithful : embed.Faithful]
+    [leftExact : CategoryTheory.Limits.PreservesFiniteLimits embed]
+    [rightExact : CategoryTheory.Limits.PreservesFiniteColimits embed]
+    (R : Outside n G → L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G) → CochainComplex Big ℤ)
+    (finite :
+      ∀ (b : Outside n G) (X : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)) (j : ℤ),
+        ∃ U, Nonempty (embed.obj U ≅ (ATG.Cycle.Fine.Hfun Big j).obj (R b X)))
+    (up :
+      {b c : Outside n G} →
+        {X Y : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)} →
+          Le b c → ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑X ↑Y → (R b X ⟶ R c Y))
+    (ident :
+      ∀ (b : Outside n G) (X : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)),
+        up ⋯ ⋯ = CategoryTheory.CategoryStruct.id (R b X))
+    (comp :
+      ∀ {a b c : Outside n G} {X Y Z : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)} (f : Le a b) (g : Le b c)
+        (h : ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑X ↑Y)
+        (k : ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑Y ↑Z),
+        CategoryTheory.CategoryStruct.comp (up f h) (up g k) = up ⋯ ⋯)
+    (amplitude :
+      ∀ (b : Outside n G) (X : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)) (j : ℤ),
+        j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun Big j).obj (R b X)))
+    (single :
+      ∀ (b : Outside n G) {X Y : L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G)}
+        (h : ATG.Cycle.Fine.Below (ATG.Cycle.Fine.Analytic.seam G) ↑X ↑Y),
+        SlotBridge.Mix.Single X Y →
+          CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun Big (-1)).obj (CochainComplex.mappingCone (up ⋯ h)))) :
+    System n L
+def RimEuler.AllPairs.restrict.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → System n L → Outside n G → SlotBridge.Raw n (ATG.Cycle.Fine.Analytic.seam G) L :=
+fun {G} [Group G] [Fintype G] {L} {n} S b =>
+  { C := S.C, cat := S.cat, abelian := S.abelian, len := S.len, Big := S.Big, bigCat := S.bigCat, bigAb := S.bigAb,
+    embed := S.embed, full := ⋯, faithful := ⋯, leftExact := ⋯, rightExact := ⋯, R := fun X => S.R b X, finite := ⋯,
+    up := fun {X Y} h => S.up ⋯ h, ident := ⋯, comp := ⋯, amplitude := ⋯, single := ⋯ }
+def RimEuler.AllPairs.atAll.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → {M : ℝ} → System n L → RimEuler.Div n L M → Outside n G → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} S X b => atDiv (restrict S b).diagram X
+def RimEuler.AllPairs.term.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → {M : ℝ} → System n L → RimEuler.Div n L M → Outside n G → ℤ → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} S X b => signedLength S.len (reps (restrict S b).diagram (L.atBand M X))
+def RimEuler.AllPairs.normalization.{u_1, u_2} : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → System n L → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} S => Paper.unitLength (restrict S 0).diagram
+def RimEuler.AllPairs.Le : {G : Type} →
+  [inst : Group G] → [inst : Fintype G] → {n : ℕ} → Outside n G → Outside n G → Prop :=
+fun {G} [Group G] [Fintype G] {n} b c =>
+  ∀ (e : Extra n) (t : ℝ) (g : G),
+    (ATG.Cycle.Fine.Analytic.seam G).val (b e) t g ≤ (ATG.Cycle.Fine.Analytic.seam G).val (c e) t g
+def RimEuler.AllPairs.gamma : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            [inst_2 : MeasurableSpace G] →
+              ATG.Cycle.Fine.Analytic.Spectrum G Ω →
+                RimEuler.Div n L M → Outside n G → Graph.Edges (ATG.Cycle.Edge n) :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} {M} [MeasurableSpace G] D X b =>
+  Finset.image key {e | Paper.transform D (parts X b e) ≠ 0}
+def RimEuler.AllPairs.price : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            [inst_2 : MeasurableSpace G] →
+              ATG.Cycle.Fine.Analytic.Spectrum G Ω → RimEuler.Div n L M → Outside n G → Finset (ATG.Cycle.Edge n) → ℝ :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} {M} [MeasurableSpace G] D X b p =>
+  ∑ e, if key e = p then Paper.cost D (parts X b e) else 0
+def RimEuler.AllPairs.adjusted : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → {M : ℝ} → [inst_2 : MeasurableSpace G] → RimEuler.Div n L M → Outside n G → ATG.Cycle.Edge n → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} [MeasurableSpace G] X b i =>
+  ∑ v, (L.places M).β v * X.unary i v +
+    ∑ e,
+      ((if (ordered e).1 = i then Paper.mu (parts X b e) else 0) +
+        if (ordered e).2 = i then Paper.nu (parts X b e) else 0)
+def RimEuler.AllPairs.globalWidth : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G) → Outside n G → ATG.Cycle.Edge n → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} X b i =>
+  ∑' (v : L.All), placeWeight L v * (↑X).unary i v + SlotBridge.incident (↑X).rim (↑X).chord i + fee b i
+def RimEuler.AllPairs.matching : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          {M : ℝ} →
+            [inst_2 : MeasurableSpace G] →
+              ATG.Cycle.Fine.Analytic.Spectrum G Ω → RimEuler.Div n L M → Outside n G → Finset (ATG.Cycle.Edge n) → ℝ :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} {M} [MeasurableSpace G] D X b A =>
+  Graph.sum (adjusted X b) (price D X b) A (gamma D X b)
+def RimEuler.AllPairs.Silent : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {n : ℕ} → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Outside n G → Prop :=
+fun {G Ω} [Group G] [Fintype G] {n} D b => ∀ (e : Extra n), D.fourier (b e) = 0
+def RimEuler.AllPairs.RimOnly : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → {M : ℝ} → ATG.Cycle.Fine.Analytic.Spectrum G Ω → RimEuler.Div n L M → Outside n G → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} {M} D X b =>
+  ∀ (e : Label n), (∀ (i : ATG.Cycle.Edge n), e ≠ Sum.inl (Sum.inl i)) → D.fourier (parts X b e) = 0
+def RimEuler.AllPairs.zeroOutside : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] →
+            {U : ATG.Cycle.Fine.Fields.Models K J} →
+              {n : ℕ} →
+                {M : ℝ} →
+                  RimEuler.Div n (ATG.Cycle.Fine.Fields.level K) M →
+                    Outside n (ATG.Cycle.Fine.Fields.Gal K) → U.Continuation → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} {n} {M} X b F =>
+  ∀ (e : Label n), (∀ (i : ATG.Cycle.Edge n), e ≠ Sum.inl (Sum.inl i)) → Paper.cost F.spectrum (parts X b e) = 0
+def RimEuler.AllPairs.UnitSections.{u_1, u_2} : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → System n L → Prop :=
+fun {G} [Group G] [Fintype G] {L} {n} S =>
+  ∀ (j : ℤ), 0 < j → CategoryTheory.Limits.IsZero ((SlotBridge.H S.Big j).obj (S.R 0 (L.atBand 0 (rectangle n L 0))))
+def RimEuler.AllPairs.WideRule.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → System n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} S D =>
+  ∀ {m : ℝ} (X : RimEuler.Div n L m) (c : Outside n G) (u : ATG.Cycle.Edge n → ATG.Cycle.Fine.Analytic.Signed G)
+    (v : Fin n → ATG.Cycle.Fine.Analytic.Signed G) (t : Outside n G),
+    (∀ (i : ATG.Cycle.Edge n), ATG.Cycle.Fine.Analytic.Allowance D (X.rim i) (u i)) →
+      (∀ (j : Fin n), ATG.Cycle.Fine.Analytic.Allowance D (X.chord j) (v j)) →
+        (∀ (e : Extra n), ATG.Cycle.Fine.Analytic.Allowance D (c e) (t e)) →
+          (∀ (i : ATG.Cycle.Edge n), SlotBridge.incident u v i + fee t i ≤ full X c i) →
+            ∀ (j : ℤ), 0 < j → CategoryTheory.Limits.IsZero ((SlotBridge.H S.Big j).obj (S.R c (L.atBand m X)))
+def RimEuler.AllPairs.same : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → {M : ℝ} → Stage n L M → RimEuler.Div n L M → Outside n G → RimEuler.Div n L M → Outside n G → Prop :=
+fun {G} [Group G] [Fintype G] {L} {n} {M} q X b Y c =>
+  (∀ i ∉ active q, X.unary i = Y.unary i) ∧ ∀ (e : Label n), ¬key e ⊆ active q → parts X b e = parts Y c e
+def RimEuler.AllPairs.ForestTheorem.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → System n L → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} S [MeasurableSpace G] D =>
+  ∀ {m : ℝ} (X : RimEuler.Div n L m) (b : Outside n G),
+    (Graph.asGraph (gamma D X b)).IsAcyclic → HasSum (term S X b) (normalization S * matching D X b Finset.univ)
+def RimEuler.AllPairs.EffectiveTheorem.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → System n L → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} S [MeasurableSpace G] D =>
+  ∀ {m : ℝ} (X : RimEuler.Div n L m) (b : Outside n G) (i : ATG.Cycle.Edge n) (P : L.At m → ℝ),
+    (∀ (v : L.At m), 0 ≤ P v) →
+      (SimpleGraph.induce (↑(Finset.univ.erase i)) (Graph.asGraph (gamma D X b))).IsAcyclic →
+        HasSum (fun j => term S (Paper.plus X i P) b j - term S X b j)
+          (normalization S * Paper.mass L m P * matching D X b (Finset.univ.erase i))
+def RimEuler.AllPairs.ActiveTheorem.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → System n L → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} S [MeasurableSpace G] D =>
+  ∀ {m : ℝ} (q : Stage n L m) (X : RimEuler.Div n L m) (b : Outside n G),
+    ∃ r,
+      ∀ (Y : RimEuler.Div n L m) (c : Outside n G),
+        same q X b Y c →
+          (SimpleGraph.induce (↑(active q)) (Graph.asGraph (gamma D Y c))).IsAcyclic →
+            ∃ a, HasSum (signedLength S.len a) (r * matching D Y c (active q))
+def RimEuler.AllPairs.ForestRR.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → [inst_2 : MeasurableSpace G] → System n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} [MeasurableSpace G] S D =>
+  ∀ {m : ℝ} (X : RimEuler.Div n L m) (b : Outside n G),
+    Graph.forest (gamma D X b) → atAll S X b = normalization S * matching D X b Finset.univ
+def RimEuler.AllPairs.DeletionRR.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → [inst_2 : MeasurableSpace G] → System n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} [MeasurableSpace G] S D =>
+  ∀ {m : ℝ} (X : RimEuler.Div n L m) (b : Outside n G) (i : ATG.Cycle.Edge n) (P : L.At m → ℝ),
+    (∀ (v : L.At m), 0 ≤ P v) →
+      Graph.forest (Graph.subgraph (gamma D X b) (Finset.univ.erase i)) →
+        atAll S (Paper.plus X i P) b - atAll S X b =
+          normalization S * Paper.mass L m P * matching D X b (Finset.univ.erase i)
+def RimEuler.AllPairs.ActiveForests.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → [inst_2 : MeasurableSpace G] → System n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} [MeasurableSpace G] S D =>
+  ∀ {m : ℝ} (q : Stage n L m) (X : RimEuler.Div n L m) (b : Outside n G),
+    ∃ r,
+      ∀ (Y : RimEuler.Div n L m) (c : Outside n G),
+        same q X b Y c →
+          Graph.forest (Graph.subgraph (gamma D Y c) (active q)) →
+            ∃ a, euler S.len (n + 4) a = r * matching D Y c (active q)
+def RimEuler.AllPairs.Sources.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → [inst_2 : MeasurableSpace G] → System n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} [MeasurableSpace G] S D => ActiveForests S D ∨ ForestRR S D ∧ DeletionRR S D
+@[reducible] def RimEuler.AllPairs.core.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          System n L →
+            Outside n G →
+              (Fin n → ATG.Cycle.Fine.Analytic.Signed G) → SlotBridge.Raw n (ATG.Cycle.Fine.Analytic.seam G) L :=
+fun {G} [Group G] [Fintype G] {L} {n} S b y => Background.pull y (pull S b)
+structure SlotBridge.Volume.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {L : ATG.Cycle.Fine.Level G}
+  (R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L) (D : ATG.Cycle.Fine.Analytic.Spectrum G Ω) : Prop
+number of parameters: 8
+fields:
+  SlotBridge.Volume.wide : SlotBridge.Inertia R D
+  SlotBridge.Volume.slots : SlotBridge.Frame R
+constructor:
+  SlotBridge.Volume.mk.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {L : ATG.Cycle.Fine.Level G}
+    {R : ATG.Cycle.Fine.Complexes n (ATG.Cycle.Fine.Analytic.seam G) L} {D : ATG.Cycle.Fine.Analytic.Spectrum G Ω}
+    (wide : SlotBridge.Inertia R D) (slots : SlotBridge.Frame R) : SlotBridge.Volume R D
+def ATG.Cycle.Fine.Fields.separatedFormula : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : ATG.Cycle.Fine.Fields.Models K J} → U.Continuation → Prop :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F =>
+  ∀ (a c : ATG.Cycle.Fine.Analytic.Signed (ATG.Cycle.Fine.Fields.Gal K)) (M : ℝ),
+    ATG.Cycle.Fine.Analytic.Cut a →
+      ATG.Cycle.Fine.Analytic.Cut c →
+        ATG.Cycle.Fine.window (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)) a 1 M →
+          ATG.Cycle.Fine.window (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)) c (-M) (-1) →
+            ∫ (y : ℝ × ATG.Cycle.Fine.Fields.Gal K),
+                ((ATG.Cycle.Fine.Fields.level K).places M).potential
+                  (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)) c
+                  y ∂ATG.Cycle.Fine.ambient (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)) a =
+              (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)).μ a *
+                    (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)).ν c +
+                  (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)).ν a *
+                    (ATG.Cycle.Fine.Analytic.seam (ATG.Cycle.Fine.Fields.Gal K)).μ c -
+                (ATG.Cycle.Fine.Analytic.quadratic F.spectrum (a + c) - ATG.Cycle.Fine.Analytic.quadratic F.spectrum a -
+                  ATG.Cycle.Fine.Analytic.quadratic F.spectrum c)
+structure ATG.Cycle.Fine.Fields.ZeroCount {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} (F : U.Continuation) :
+  Type
+number of parameters: 9
+fields:
+  ATG.Cycle.Fine.Fields.ZeroCount.C : ℝ
+  ATG.Cycle.Fine.Fields.ZeroCount.nn : 0 ≤ self.C
+  ATG.Cycle.Fine.Fields.ZeroCount.window : ∀ (v : ℝ) (s : Finset F.Occurrence),
+      (∀ p ∈ s, |p.snd.fst - v| ≤ 1) → ∑ p ∈ s, ↑(U.dim p.fst) ≤ self.C * (1 + Real.log (2 + |v|))
+constructor:
+  ATG.Cycle.Fine.Fields.ZeroCount.mk {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} {F : U.Continuation}
+    (C : ℝ) (nn : 0 ≤ C)
+    (window :
+      ∀ (v : ℝ) (s : Finset F.Occurrence),
+        (∀ p ∈ s, |p.snd.fst - v| ≤ 1) → ∑ p ∈ s, ↑(U.dim p.fst) ≤ C * (1 + Real.log (2 + |v|))) :
+    ATG.Cycle.Fine.Fields.ZeroCount F
+def Quantitative.Book2283 : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] [MeasurableSpace G] D =>
+  ∀ (a b c : ℝ),
+    0 < a → a < 1 / 2 → 1 / 2 < b → 1 ≤ c → ∃ k C, Quantitative.WrittenAt (Quantitative.BookMatch D) a b c k C
+def Quantitative.Corollary65 : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] → {U : ATG.Cycle.Fine.Fields.Models K J} → U.Continuation → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} F =>
+  ∀ (a b c : ℝ), 0 < a → a < b → 1 ≤ c → ∃ k C, Quantitative.WrittenAt (Quantitative.IntegralJets F) a b c k C
+inductive RimEuler.Cells.Cell : {G : Type} → [inst : Group G] → ATG.Cycle.Fine.Level G → Type
+number of parameters: 3
+constructors:
+RimEuler.Cells.Cell.place : {G : Type} → [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → L.All → Cells.Cell L
+RimEuler.Cells.Cell.time : {G : Type} →
+  [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → (a b : ℝ) → a < b → G → Cells.Cell L
+@[reducible] def RimEuler.Cells.Point : {G : Type} → [inst : Group G] → ATG.Cycle.Fine.Level G → Type :=
+fun {G} [Group G] L => L.All ⊕ ℝ × G
+def RimEuler.Cells.indicator : {G : Type} →
+  [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → Cells.Cell L → Cells.Point L → ℝ :=
+fun {G} [Group G] {L} x =>
+  match (motive := Cells.Cell L → Cells.Point L → ℝ) x with
+  | Cells.Cell.place v => Sum.elim (fun w => if w = v then 1 else 0) 0
+  | Cells.Cell.time a b lt g => Sum.elim 0 fun p => if p.2 = g then (Set.Ico a b).indicator (fun x => 1) p.1 else 0
+def RimEuler.Cells.poles : {G : Type} →
+  [inst : Group G] → (L : ATG.Cycle.Fine.Level G) → Submodule ℝ (Cells.Point L → ℝ) :=
+fun {G} [Group G] L => Submodule.span ℝ (Set.range Cells.indicator)
+def RimEuler.Cells.atom : {G : Type} → [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → Cells.Cell L → Cells.Pole L :=
+fun {G} [Group G] {L} c => ⟨Cells.indicator c, ⋯⟩
+def RimEuler.Cells.Effective : {G : Type} → [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → Cells.Pole L → Prop :=
+fun {G} [Group G] {L} B => ∀ (t : Cells.Point L), 0 ≤ ↑B t
+def RimEuler.Cells.mass : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → Cells.Pole L → ℝ :=
+fun {G} [Group G] [Fintype G] {L} P =>
+  ∑' (v : L.All), placeWeight L v * ↑P (Sum.inl v) + (∑ g, ∫ (t : ℝ), ↑P (Sum.inr (t, g))) / ↑(Fintype.card G)
+def RimEuler.Cells.fromTable : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → (L : ATG.Cycle.Fine.Level G) → (m : ℝ) → (L.At m → ℝ) → Cells.Pole L :=
+fun {G} [Group G] [Fintype G] L m P => ⟨Sum.elim (Function.extend (L.place m) P 0) 0, ⋯⟩
+def RimEuler.Cells.fromDiv : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G) → ATG.Cycle.Edge n → Cells.Pole L :=
+fun {G} [Group G] [Fintype G] {L} {n} X i => ⟨Sum.elim ((↑X).unary i) 0, ⋯⟩
+def RimEuler.Cells.pinPart : {G : Type} →
+  [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → Cells.Pole L → Cells.Pole L :=
+fun {G} [Group G] {L} P => ⟨Sum.elim (fun v => ↑P (Sum.inl v)) 0, ⋯⟩
+def RimEuler.Cells.anchor : {G : Type} →
+  [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → Cells.Pole L → Cells.Pole L :=
+fun {G} [Group G] {L} P => P - Cells.pinPart P
+def RimEuler.Cells.entries : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → Cells.Pole L → (m : ℝ) → L.At m → ℝ :=
+fun {G} [Group G] [Fintype G] {L} P m v => ↑P (Sum.inl (L.place m v))
+structure RimEuler.Cells.Divisor {G : Type} [Group G] (n : ℕ) (L : ATG.Cycle.Fine.Level G) : Type
+number of parameters: 4
+fields:
+  RimEuler.Cells.Divisor.pole : ATG.Cycle.Edge n → Cells.Pole L
+  RimEuler.Cells.Divisor.profile : Label n → ATG.Cycle.Fine.Analytic.Signed G
+constructor:
+  RimEuler.Cells.Divisor.mk {G : Type} [Group G] {n : ℕ} {L : ATG.Cycle.Fine.Level G}
+    (pole : ATG.Cycle.Edge n → Cells.Pole L) (profile : Label n → ATG.Cycle.Fine.Analytic.Signed G) : Cells.Divisor n L
+def RimEuler.Cells.embedPlaces : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → Outside n G → L.Divisor n (ATG.Cycle.Fine.Analytic.Signed G) → Cells.Divisor n L :=
+fun {G} [Group G] [Fintype G] {L} {n} b X =>
+  { pole := Cells.fromDiv X, profile := Sum.elim (Sum.elim (↑X).rim (↑X).chord) b }
+def RimEuler.Cells.reference : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → (n : ℕ) → (L : ATG.Cycle.Fine.Level G) → Cells.Divisor n L :=
+fun {G} [Group G] [Fintype G] n L => { pole := fun x => Cells.arch L, profile := 0 }
+def RimEuler.Cells.LEq : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → Cells.Divisor n L → Prop :=
+fun {G} [Group G] [Fintype G] {L} {n} X Y =>
+  (∀ (i : ATG.Cycle.Edge n) (t : Cells.Point L), ↑(X.pole i) t ≤ ↑(Y.pole i) t) ∧
+    ∀ (e : Label n) (t : ℝ) (g : G),
+      (ATG.Cycle.Fine.Analytic.seam G).val (X.profile e) t g ≤ (ATG.Cycle.Fine.Analytic.seam G).val (Y.profile e) t g
+def RimEuler.Cells.Single : {G : Type} →
+  [inst : Group G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → Cells.Divisor n L → Prop :=
+fun {G} [Group G] {L} {n} X Y =>
+  (X.profile = Y.profile ∧ ∃ i, ∀ (j : ATG.Cycle.Edge n), j ≠ i → X.pole j = Y.pole j) ∨
+    X.pole = Y.pole ∧ ∃ e, ∀ (f : Label n), f ≠ e → X.profile f = Y.profile f
+structure RimEuler.Cells.Diagram.{u, v} {G : Type} [Group G] [Fintype G] (n : ℕ) (L : ATG.Cycle.Fine.Level G) :
+  Type (max (u + 1) (v + 1))
+number of parameters: 5
+fields:
+  RimEuler.Cells.Diagram.C : Type
+  RimEuler.Cells.Diagram.cat : CategoryTheory.Category.{0, 0} self.C
+  RimEuler.Cells.Diagram.abelian : CategoryTheory.Abelian self.C
+  RimEuler.Cells.Diagram.len : ATG.Cycle.Fine.Length self.C
+  RimEuler.Cells.Diagram.Big : Type u
+  RimEuler.Cells.Diagram.bigCat : CategoryTheory.Category.{v, u} self.Big
+  RimEuler.Cells.Diagram.bigAb : CategoryTheory.Abelian self.Big
+  RimEuler.Cells.Diagram.embed : CategoryTheory.Functor self.C self.Big
+  RimEuler.Cells.Diagram.full : self.embed.Full
+  RimEuler.Cells.Diagram.faithful : self.embed.Faithful
+  RimEuler.Cells.Diagram.leftExact : CategoryTheory.Limits.PreservesFiniteLimits self.embed
+  RimEuler.Cells.Diagram.rightExact : CategoryTheory.Limits.PreservesFiniteColimits self.embed
+  RimEuler.Cells.Diagram.R : Cells.Divisor n L → CochainComplex self.Big ℤ
+  RimEuler.Cells.Diagram.finite : ∀ (X : Cells.Divisor n L) (j : ℤ),
+      ∃ U, Nonempty (self.embed.obj U ≅ (ATG.Cycle.Fine.Hfun self.Big j).obj (self.R X))
+  RimEuler.Cells.Diagram.up : {X Y : Cells.Divisor n L} → Cells.LEq X Y → (self.R X ⟶ self.R Y)
+  RimEuler.Cells.Diagram.ident : ∀ (X : Cells.Divisor n L), self.up ⋯ = CategoryTheory.CategoryStruct.id (self.R X)
+  RimEuler.Cells.Diagram.comp : ∀ {X Y Z : Cells.Divisor n L} (a : Cells.LEq X Y) (b : Cells.LEq Y Z),
+      CategoryTheory.CategoryStruct.comp (self.up a) (self.up b) = self.up ⋯
+  RimEuler.Cells.Diagram.amplitude : ∀ (X : Cells.Divisor n L) (j : ℤ),
+      j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun self.Big j).obj (self.R X))
+  RimEuler.Cells.Diagram.single : ∀ {X Y : Cells.Divisor n L} (h : Cells.LEq X Y),
+      Cells.Single X Y →
+        CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun self.Big (-1)).obj (CochainComplex.mappingCone (self.up h)))
+constructor:
+  RimEuler.Cells.Diagram.mk.{u, v} {G : Type} [Group G] [Fintype G] {n : ℕ} {L : ATG.Cycle.Fine.Level G} (C : Type)
+    [cat : CategoryTheory.Category.{0, 0} C] [abelian : CategoryTheory.Abelian C] (len : ATG.Cycle.Fine.Length C)
+    (Big : Type u) [bigCat : CategoryTheory.Category.{v, u} Big] [bigAb : CategoryTheory.Abelian Big]
+    (embed : CategoryTheory.Functor C Big) [full : embed.Full] [faithful : embed.Faithful]
+    [leftExact : CategoryTheory.Limits.PreservesFiniteLimits embed]
+    [rightExact : CategoryTheory.Limits.PreservesFiniteColimits embed] (R : Cells.Divisor n L → CochainComplex Big ℤ)
+    (finite : ∀ (X : Cells.Divisor n L) (j : ℤ), ∃ U, Nonempty (embed.obj U ≅ (ATG.Cycle.Fine.Hfun Big j).obj (R X)))
+    (up : {X Y : Cells.Divisor n L} → Cells.LEq X Y → (R X ⟶ R Y))
+    (ident : ∀ (X : Cells.Divisor n L), up ⋯ = CategoryTheory.CategoryStruct.id (R X))
+    (comp :
+      ∀ {X Y Z : Cells.Divisor n L} (a : Cells.LEq X Y) (b : Cells.LEq Y Z),
+        CategoryTheory.CategoryStruct.comp (up a) (up b) = up ⋯)
+    (amplitude :
+      ∀ (X : Cells.Divisor n L) (j : ℤ),
+        j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun Big j).obj (R X)))
+    (single :
+      ∀ {X Y : Cells.Divisor n L} (h : Cells.LEq X Y),
+        Cells.Single X Y →
+          CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun Big (-1)).obj (CochainComplex.mappingCone (up h)))) :
+    Cells.Diagram n L
+def RimEuler.Cells.base.{u_1, u_2} : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Diagram n L → System n L :=
+fun {G} [Group G] [Fintype G] {L} {n} W =>
+  { C := W.C, cat := W.cat, abelian := W.abelian, len := W.len, Big := W.Big, bigCat := W.bigCat, bigAb := W.bigAb,
+    embed := W.embed, full := ⋯, faithful := ⋯, leftExact := ⋯, rightExact := ⋯,
+    R := fun b A => W.R (Cells.embedPlaces b A), finite := ⋯, up := fun {x x_1} {A B} h k => W.up ⋯, ident := ⋯,
+    comp := ⋯, amplitude := ⋯, single := ⋯ }
+def RimEuler.Cells.finiteH.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → (W : Cells.Diagram n L) → (X : Cells.Divisor n L) → FiniteH W.embed (W.R X) :=
+fun {G} [Group G] [Fintype G] {L} {n} W X j => { small := ⋯.choose, iso := ⋯.some }
+def RimEuler.Cells.lambda.{u_1, u_2} : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Diagram n L → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} W => W.len.val (Cells.finiteH W (Cells.reference n L) 0).small
+def RimEuler.Cells.UnitObject.{u_1, u_2} : {G : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Diagram n L → Prop :=
+fun {G} [Group G] [Fintype G] {L} {n} W =>
+  ∃ A, W.len.val A = 1 ∧ Nonempty (W.embed.obj A ≅ (ATG.Cycle.Fine.Hfun W.Big 0).obj (W.R (Cells.reference n L)))
+def RimEuler.Cells.termAt.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Diagram n L → Cells.Divisor n L → ℤ → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} W X => signedLength W.len (Cells.finiteH W X)
+def RimEuler.Cells.chi.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Diagram n L → Cells.Divisor n L → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} W X => euler W.len (n + 4) (Cells.finiteH W X)
+def RimEuler.Cells.circle : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} X D =>
+  ∀ (e : Label n), (∀ (i : ATG.Cycle.Edge n), e ≠ Sum.inl (Sum.inl i)) → D.fourier (X.profile e) = 0
+def RimEuler.Cells.pinTable : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → RimEuler.Div n L 0 :=
+fun {G} [Group G] [Fintype G] {L} {n} X =>
+  { unary := fun i v => Cells.mass (X.pole i) * L.unit 0 v, rim := Cells.rim X, chord := Cells.fan X }
+def RimEuler.Cells.pinOnly : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → Cells.Divisor n L :=
+fun {G} [Group G] [Fintype G] {L} {n} X => Cells.embedTable (Cells.pinTable X) (Cells.other X)
+def RimEuler.Cells.widthsOf : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → [inst : MeasurableSpace G] → ATG.Cycle.Edge n → ℝ :=
+fun {G} [Group G] [Fintype G] {L} {n} X [MeasurableSpace G] i => Cells.mass (X.pole i) + Cells.fees X.profile i
+def RimEuler.Cells.fees : {G : Type} →
+  [inst : Fintype G] →
+    {n : ℕ} → [inst : MeasurableSpace G] → (Label n → ATG.Cycle.Fine.Analytic.Signed G) → ATG.Cycle.Edge n → ℝ :=
+fun {G} [Fintype G] {n} [MeasurableSpace G] S i =>
+  ∑ e, ((if (ordered e).1 = i then Paper.mu (S e) else 0) + if (ordered e).2 = i then Paper.nu (S e) else 0)
+def RimEuler.Cells.graph : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          Cells.Divisor n L →
+            [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Graph.Edges (ATG.Cycle.Edge n) :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} X [MeasurableSpace G] D =>
+  Finset.image key {e | Paper.transform D (X.profile e) ≠ 0}
+def RimEuler.Cells.energy : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          Cells.Divisor n L →
+            [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Finset (ATG.Cycle.Edge n) → ℝ :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} X [MeasurableSpace G] D p =>
+  ∑ e, if key e = p then Paper.cost D (X.profile e) else 0
+def RimEuler.Cells.poly : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          Cells.Divisor n L →
+            [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Finset (ATG.Cycle.Edge n) → ℝ :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} X [MeasurableSpace G] D A =>
+  Graph.sum (Cells.widthsOf X) (Cells.energy X D) A (Cells.graph X D)
+def RimEuler.Cells.increase : {G : Type} →
+  [inst : Group G] →
+    {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → ATG.Cycle.Edge n → Cells.Pole L → Cells.Divisor n L :=
+fun {G} [Group G] {L} {n} X i P => { pole := fun j => X.pole j + if j = i then P else 0, profile := X.profile }
+def RimEuler.Cells.slot.{u_1, u_2} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          (W : Cells.Diagram n L) →
+            Cells.Divisor n L →
+              ATG.Cycle.Edge n →
+                (P : Cells.Pole L) → Cells.Effective P → HomologicalComplex W.Big (ComplexShape.up ℤ) :=
+fun {G} [Group G] [Fintype G] {L} {n} W X i P e => CochainComplex.mappingCone (W.up ⋯)
+def RimEuler.Cells.unchanged : {G : Type} →
+  [inst : Group G] →
+    {L : ATG.Cycle.Fine.Level G} → {n : ℕ} → Cells.Divisor n L → ATG.Cycle.Edge n → Cells.Divisor n L → Prop :=
+fun {G} [Group G] {L} {n} X i Y => X.pole i = Y.pole i ∧ ∀ (a : Label n), i ∈ key a → X.profile a = Y.profile a
+def RimEuler.Cells.Erasable : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} →
+          Cells.Divisor n L →
+            ATG.Cycle.Edge n → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} X i [MeasurableSpace G] D =>
+  (SimpleGraph.induce (↑(Finset.univ.erase i)) (Graph.asGraph (Cells.graph X D))).IsAcyclic
+def RimEuler.Cells.ForestLaw.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → Cells.Diagram n L → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} W [MeasurableSpace G] D =>
+  ∀ (Y : Cells.Divisor n L),
+    (Graph.asGraph (Cells.graph Y D)).IsAcyclic →
+      HasSum (Cells.termAt W Y) (Cells.lambda W * Cells.poly Y D Finset.univ)
+def RimEuler.Cells.EffectiveLaw.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → Cells.Diagram n L → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} W [MeasurableSpace G] D =>
+  ∀ (Y : Cells.Divisor n L) (j : ATG.Cycle.Edge n) (Q : Cells.Pole L),
+    Cells.Effective Q →
+      Cells.Erasable Y j D →
+        HasSum (fun t => Cells.termAt W (Cells.increase Y j Q) t - Cells.termAt W Y t)
+          (Cells.lambda W * Cells.mass Q * Cells.poly Y D (Finset.univ.erase j))
+def RimEuler.Cells.SlotLaw.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → Cells.Diagram n L → [inst_2 : MeasurableSpace G] → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} W [MeasurableSpace G] D =>
+  ∀ (Y : Cells.Divisor n L) (j : ATG.Cycle.Edge n) (Q : Cells.Pole L) (p : Cells.Effective Q),
+    ∃ r,
+      ∀ (Z : Cells.Divisor n L),
+        Cells.unchanged Y j Z →
+          Cells.Erasable Z j D → ∃ c, HasSum (signedLength W.len c) (r * Cells.poly Z D (Finset.univ.erase j))
+def RimEuler.Cells.WideLaw.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {L : ATG.Cycle.Fine.Level G} →
+        {n : ℕ} → [inst_2 : MeasurableSpace G] → Cells.Diagram n L → ATG.Cycle.Fine.Analytic.Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {L} {n} [MeasurableSpace G] W D =>
+  ∀ (X : Cells.Divisor n L) (s : Label n → ATG.Cycle.Fine.Analytic.Signed G),
+    (∀ (e : Label n), ATG.Cycle.Fine.Analytic.Allowance D (X.profile e) (s e)) →
+      (∀ (i : ATG.Cycle.Edge n), Cells.fees s i ≤ Cells.widthsOf X i) →
+        ∀ (j : ℤ), 0 < j → CategoryTheory.Limits.IsZero ((ATG.Cycle.Fine.Hfun W.Big j).obj (W.R X))
+def RimEuler.Cells.nullOutside : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] →
+            {U : ATG.Cycle.Fine.Fields.Models K J} →
+              {n : ℕ} → Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → U.Continuation → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} {n} X F =>
+  ∀ (e : Label n), (∀ (i : ATG.Cycle.Edge n), e ≠ Sum.inl (Sum.inl i)) → Paper.cost F.spectrum (X.profile e) = 0
+def RimEuler.Cells.traceTerm : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] →
+            {U : ATG.Cycle.Fine.Fields.Models K J} →
+              {n : ℕ} → Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → (F : U.Continuation) → F.Occurrence → ℝ :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} {n} X F z =>
+  (List.ofFn fun i =>
+          if i = 0 then Matrix.conjTranspose (Paper.transform F.spectrum (Cells.rim X (Fin.rev i)) z)
+          else Paper.transform F.spectrum (Cells.rim X (Fin.rev i)) z).prod.trace.re
+def RimEuler.Cells.Formula.{u_1, u_2} : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] →
+            {U : ATG.Cycle.Fine.Fields.Models K J} →
+              {n : ℕ} →
+                Cells.Diagram n (ATG.Cycle.Fine.Fields.level K) →
+                  Cells.Divisor n (ATG.Cycle.Fine.Fields.level K) → U.Continuation → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} {n} W X F =>
+  (Summable fun z => ‖Cells.traceTerm X F z‖) ∧
+    HasSum (Cells.termAt W X)
+      (Cells.lambda W * (Cells.poly X F.spectrum Finset.univ - ∑' (z : F.Occurrence), Cells.traceTerm X F z))
+structure ATG.Cycle.Fine.Fields.Models (K J : Type) [Field K] [NumberField K] [Fintype J] : Type
+number of parameters: 5
+fields:
+  ATG.Cycle.Fine.Fields.Models.dim : J → ℕ
+  ATG.Cycle.Fine.Fields.Models.pos : ∀ (j : J), 0 < self.dim j
+  ATG.Cycle.Fine.Fields.Models.rep : (j : J) → ATG.Cycle.Fine.Fields.Gal K →* ATG.Spectral.Mat (self.dim j)
+  ATG.Cycle.Fine.Fields.Models.adj : ∀ (j : J) (g : ATG.Cycle.Fine.Fields.Gal K),
+      (self.rep j) g⁻¹ = Matrix.conjTranspose ((self.rep j) g)
+  ATG.Cycle.Fine.Fields.Models.orth : ∀ (i j : J),
+      ∑ g, Matrix.trace ((self.rep i) g) * star (Matrix.trace ((self.rep j) g)) =
+        if i = j then ↑(Fintype.card (ATG.Cycle.Fine.Fields.Gal K)) else 0
+  ATG.Cycle.Fine.Fields.Models.complete : ∑ j, self.dim j ^ 2 = Fintype.card (ATG.Cycle.Fine.Fields.Gal K)
+constructor:
+  ATG.Cycle.Fine.Fields.Models.mk {K J : Type} [Field K] [NumberField K] [Fintype J] (dim : J → ℕ)
+    (pos : ∀ (j : J), 0 < dim j) (rep : (j : J) → ATG.Cycle.Fine.Fields.Gal K →* ATG.Spectral.Mat (dim j))
+    (adj : ∀ (j : J) (g : ATG.Cycle.Fine.Fields.Gal K), (rep j) g⁻¹ = Matrix.conjTranspose ((rep j) g))
+    (orth :
+      ∀ (i j : J),
+        ∑ g, Matrix.trace ((rep i) g) * star (Matrix.trace ((rep j) g)) =
+          if i = j then ↑(Fintype.card (ATG.Cycle.Fine.Fields.Gal K)) else 0)
+    (complete : ∑ j, dim j ^ 2 = Fintype.card (ATG.Cycle.Fine.Fields.Gal K)) : ATG.Cycle.Fine.Fields.Models K J
+structure ATG.Cycle.Fine.Fields.Models.Continuation {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] (U : ATG.Cycle.Fine.Fields.Models K J) : Type
+number of parameters: 8
+fields:
+  ATG.Cycle.Fine.Fields.Models.Continuation.Λ : J → ℂ → ℂ
+  ATG.Cycle.Fine.Fields.Models.Continuation.euler : ∀ (j : J) (z : ℂ),
+      1 < z.re → ∃ l, HasProd (U.factor j z) l ∧ self.Λ j z = U.arch j z * l
+  ATG.Cycle.Fine.Fields.Models.Continuation.extend : ∀ (j : J) (z : ℂ), MeromorphicAt (self.Λ j) z
+  ATG.Cycle.Fine.Fields.Models.Continuation.regular : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → AnalyticAt ℂ (self.Λ j) z
+  ATG.Cycle.Fine.Fields.Models.Continuation.nonzero : ∀ (j : J) (u : ℝ),
+      ¬∀ᶠ (z : ℂ) in nhds (ATG.Cycle.Fine.Fields.Models.crit u), self.Λ j z = 0
+  ATG.Cycle.Fine.Fields.Models.Continuation.onLine : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → self.Λ j z = 0 → z.re = 1 / 2
+constructor:
+  ATG.Cycle.Fine.Fields.Models.Continuation.mk {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : ATG.Cycle.Fine.Fields.Models K J} (Λ : J → ℂ → ℂ)
+    (euler : ∀ (j : J) (z : ℂ), 1 < z.re → ∃ l, HasProd (U.factor j z) l ∧ Λ j z = U.arch j z * l)
+    (extend : ∀ (j : J) (z : ℂ), MeromorphicAt (Λ j) z)
+    (regular : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → AnalyticAt ℂ (Λ j) z)
+    (nonzero : ∀ (j : J) (u : ℝ), ¬∀ᶠ (z : ℂ) in nhds (ATG.Cycle.Fine.Fields.Models.crit u), Λ j z = 0)
+    (onLine : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → Λ j z = 0 → z.re = 1 / 2) : U.Continuation
+@[reducible] def ATG.Cycle.Fine.Fields.Models.Continuation.Occurrence : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : ATG.Cycle.Fine.Fields.Models K J} → U.Continuation → Type :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F =>
+  (j : J) × (u : ℝ) × Fin (F.mult j u)

@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=29mm,bottom=28mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{163E53}
+\definecolor{link}{HTML}{00625F}
+\hypersetup{linkcolor=link,citecolor=link,urlcolor=link,pdfauthor={Fuxiang Zhu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\paperheader}[2]{%
+ \pagestyle{fancy}\fancyhf{}
+ \fancyhead[L]{\small\color{ink}#1}
+ \fancyhead[R]{\small\color{ink}#2}
+ \fancyfoot[C]{\thepage}
+ \renewcommand{\headrulewidth}{0.25pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000\widowpenalty=8000\raggedbottom
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathfrak m}
+\newcommand{\dif}{\mathcal D}
+\newcommand{\vol}[3]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex\#L#1-L#2}{#3}}
+\newcommand{\artin}{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex\#L1874-L1903}{Artin, Corollary 6.5}}
+\newcommand{\repo}[2]{\href{https://github.com/luoluoduo218-png/tensors-and-periods/blob/main/cycles/#1}{#2}}
+\begin{document}
+\paperheader{The simple-cycle term}{Synthetic arithmetic cohomology}
+\hypersetup{pdftitle={The simple-cycle term in synthetic arithmetic Riemann--Roch}}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{link} RESEARCH NOTE \quad 03 \qquad / \qquad PREPRINT \quad v1}\\[14pt]
+{\LARGE\bfseries\color{ink}The simple-cycle term in synthetic\\[3pt] arithmetic Riemann--Roch\par}\vspace{10pt}
+{\large\href{https://github.com/luoluoduo218-png}{Fuxiang Zhu}}\\[4pt]
+{\small Research with ChatGPT and Codex \quad $\cdot$ \quad 30 December 2026}
+\end{center}
+\begin{abstract}
+Deleting a vertex of a simple cycle leaves a forest. This determines the
+Euler characteristic up to a constant in the unary variables. We propose
+a formula for that constant under the hypotheses of OpenAI's Volume I
+and its companion paper on Artin interpolation. It is the negative real
+polarization of the energy between the convolution along a path and the
+edge joining its endpoints, times the rectangle normalization. Translating
+one edge can reverse the sign on a triangle with fixed widths and energies.
+A Lean~4 development checks the deduction from explicit upstream inputs.
+\end{abstract}
+
+\section{The question and the formula}
+In \vol{9459}{9486}{Volume I, after the forest theorem}, take three widths
+zero and three energies equal to $E>0$. The matching sum is zero. A
+determinant with positive square roots gives $2E^{3/2}$. What information
+can distinguish the two and decide whether either value works?
+
+Use the real-width frames and length hypotheses of Volume I. At a common
+totally imaginary finite Galois level put $X=\R\times G$, with Lebesgue
+measure and uniform probability on $G$. Label a spanning cycle by
+$1,\ldots,n$, $n\ge3$. Write its signed seams as $p_i=p_{i,i+1}$ for $i<n$
+and $p_n=z=p_{1n}$. All other seams must have zero spectral packet.
+Keep both endpoint masses $\mu(u)=\int_X u$ and $\nu(u)=\int_X e^t u$
+of \emph{every} seam in the adjusted widths $w_i$.
+
+Write $\alpha(u)$ for the list of the following matrices at the Artin
+zeros, counted with analytic multiplicity, and define
+\[
+ \widehat u_{\rho,\gamma}=\int_X e^{(1/2+i\gamma)t}u(t,g)\rho(g)^{-1}\,dt\,dg,
+ \qquad \E(u)=\tfrac12\|\alpha(u)\|_2^2
+ =\tfrac12\sum_{\rho,\gamma}\|\widehat u_{\rho,\gamma}\|_{\rm HS}^2 .
+\]
+Use ordinary group convolution on $X$. Put $P=p_1*\cdots*p_{n-1}$,
+$B(u,v)=\E(u+v)-\E(u)-\E(v)$ and let $\lambda$ denote the reference
+rectangle length. With $M$ ranging over matchings of the cycle, set
+\[
+ \M(D)=\sum_M(-1)^{|M|}\prod_{e\in M}\E(p_e)\prod_{i\notin V(M)} w_i .
+\]
+\begin{theorem}[Conditional simple-cycle formula]
+Assume the frame, cut, forest, deletion, spectral and interpolation
+inputs in Sections 2--4 below, as specified in the accompanying
+\repo{lean4-rings-reviewed/SOURCES.md}{input table}. For arbitrary
+admissible signed seams as above and arbitrary unary poles,
+\begin{equation}\label{main}
+ \boxed{\ \chi(D)=\lambda\big(\M(D)-T_n\big),\quad
+ T_n=B(P,z)=\operatorname{Re}\sum_{\rho,\gamma}
+       \tr(\widehat z^{\,*}\widehat p_{n-1}\cdots\widehat p_1).\ }
+\end{equation}
+All factors in a trace use the same index $(\rho,\gamma)$.
+\end{theorem}
+\newpage
+\paragraph{Convolution and the trace.}
+Balancing by $f_u(t,g)=e^{t/2}u(t,g)$ commutes with convolution.
+The decay of $f_u$ and its derivatives at a rate greater than $1/2$
+persists under finite convolution, with a slightly reduced rate.
+Here an admissible seam is a real smooth profile with this balanced decay. The inverse in the transform gives $\widehat{u*v}=\widehat v\widehat u$.
+Expansion of the polarization gives the trace in \eqref{main}.
+Cauchy--Schwarz on two columns of Hilbert--Schmidt norms and sup
+bounds on the others give absolute convergence and
+$|T_n|\le\prod_{i=1}^n\|\alpha(p_i)\|_2$. Both masses are multiplicative.
+
+\paragraph{Answer for a triangle.}
+Use the \vol{8894}{8972}{isolated pair of zeta zeros} in Volume I.
+Take a profile $u$ whose packet is $1$ at the trivial type at
+$\pm\omega$ and zero elsewhere, with $\omega>0$ of multiplicity $m$.
+Set every path edge equal to $u$ and $z(t,g)=e^{-s/2}u(t-s,g)$.
+This multiplies each closing entry by $e^{i\gamma s}$. All energies stay
+$m$ and $T_n=2m\cos(\omega s)$. Reset the unary poles to keep all widths
+zero. For a triangle and $\lambda=1$, the values at $s=0,\pi/\omega$
+are $-2m,+2m$. The first excludes both proposed values. For four axes
+the two perfect matchings survive and the answer is $2m^2-2m\cos(\omega s)$.
+
+\section{A small packet controls the remainder}
+Set $C=\chi-\lambda\M$. The \vol{9459}{9477}{deletion identity} for a
+unary increment at $j$ gives the same difference for $\chi$ and for
+$\lambda\M$, since deleting $j$ leaves a forest. Remaining widths include
+masses from the deleted vertex. Thus $C$ is invariant under unary shifts. This deduction uses
+no formula for the value of $C$.
+
+Choose real balanced representatives of the packets, uniformly bounded in the norm
+\[\|f\|_{\eta,k}=\max_{j\le k}\sup_{t,g}e^{\eta|t|}|\partial_t^jf(t,g)|,\]
+where $\eta=1/4$ and $k$ suffices for the \vol{2275}{2323}{allowance estimate}
+and the packet norm bound. If one cycle edge $e$ has a representative
+of norm $\varepsilon\le1$, then $C=O(\varepsilon)$ at fixed level and $n$.
+Indeed the allowance construction supplies effective $u,v$ with packets
+$\alpha(p_e),-\alpha(p_e)$ and both masses $O(\varepsilon)$.
+Shift all widths to a sufficiently large common value. Now $D-u,D,D+v$
+are wide, and both outer graphs are forests. Single effective cuts have
+no negative cohomology, hence the two successive section maps are
+injective. Width concentration and the forest formula give
+\[
+ \lambda\M(D-u)\le\chi(D)\le\lambda\M(D+v).
+\]
+Only two widths change by $O(\varepsilon)$ and the energy on $e$ is
+$O(\varepsilon^2)$. Boundedness of all other variables proves the claim.
+This keeps even the perfect matchings avoiding $e$ in both comparisons.
+\newpage
+\section{A one-sided comparison for path cuts}
+Take smooth effective compact increments $a_i$ on the path and $c$ on the
+closing edge. For the proof we need only path times at least $1$ and
+closing times at most $-1$. Write $\Delta_a F(D)=F(D+a)-F(D)$ and
+$\dif=\Delta_{a_1}\cdots\Delta_{a_{n-1}}\Delta_c$. Then
+\begin{equation}\label{mixed}
+ \dif\M=\nu(c)\prod_{i<n}\mu(a_i)+\mu(c)\prod_{i<n}\nu(a_i).
+\end{equation}
+A matching with $k>0$ edges gives terms involving at most $n-k$ variables
+after expanding the widths. For the empty matching each edge must supply
+one distinct vertex. There are exactly two orientations. With an effective
+unary cut $Q$ at $n$ replacing $c$, deletion forces the allocation
+backwards from vertex $n-1$. The mixed difference of $\chi$ is then
+$\lambda\,\operatorname{mass}(Q)\prod_{i<n}\mu(a_i)$.
+
+\paragraph{The comparison of quotients.}
+Set $H_1=a_1$. Let $H_j$ on $(1,j+1)$ guard $H_{j-1},a_j$ for
+$2\le j<n$ and let $Q$ guard $H_{n-1},c$, in the sense of
+\vol{5774}{5815}{Rules 3 and 4}. Shift the unary data together so all
+corners involving the cuts and guards are wide. This leaves $\dif\chi$
+unchanged by Section 2 and \eqref{mixed}. The auxiliary chords are used
+only in the cut rules. At the common upper corner $D_*$ write
+$W=H^0R(D_*)$, $J_U=\mathrm{im}(H^0R(D_*-U)\to W)$ and
+$L=\sum_{i<n}J_{a_i}$.
+Functorial degree-zero truncation at every corner identifies $H^0$ of the
+total cut complex with $W/\sum J_U$. The guard map for $V$ guarding
+$U,U'$ vanishes on double-cut cohomology. Composing with the natural
+map from sections at $D_*-V$ gives $J_V\subseteq J_U+J_{U'}$.
+Induction gives $J_Q\subseteq L+J_c$.
+
+The \vol{6424}{6451}{cut forest bound} and wideness concentrate the path
+complex in degree zero at both ends of the closing cut. Its cone $K$ can
+therefore contribute only in degrees $-1,0$. The path with one unary mark
+is itself a cut forest. Taking lengths in the resulting quotient map gives
+\begin{equation}\label{deficit}
+ \lambda\,\operatorname{mass}(Q)\prod_{i<n}\mu(a_i)-\dif\chi
+ =\ell\big((L+J_c)/(L+J_Q)\big)+\ell H^{-1}K\ \ge 0 .
+\end{equation}
+In particular no regularity of the closed sequence of cuts is required.
+
+\paragraph{Construction on small pieces.}
+Split each $a_i$ into nonnegative smooth pieces of one group label,
+height and time diameter at most $\delta<1$. For a tuple of pieces write
+$I_i$ for the time intervals and $h_i$ for the labels. Choose $R\ge1$
+bounding all original times in absolute value. Set $U_1=I_1$, $b_1=1$ and
+\[
+ U_j=U_{j-1}+I_j+[-\delta,\delta],\qquad b_j=b_{j-1}+e^{n(R+1)} .
+\]
+For $2\le j<n$, at label $h_1\cdots h_j$ take a smooth plateau of height $b_j\delta$ on
+$U_{j-1}+I_j$, supported in $U_j$ and bounded by that height. This covers
+the previous guard plus the new piece in common units since the conversion
+factor is at most $e^{n(R+1)}$. More explicitly, for active times $x,y$ the new height dominates
+$H_{j-1}(x,h_1\cdots h_{j-1})+e^{-x}a'_j(y,h_j)$, with $a'_j$ the chosen piece.
+The plateau covers the entire enlarged support of the preceding guard.
+The final guard has height and diameter
+$O(\delta)$, since $|U_j|\le(3j-2)\delta$.
+
+\newpage
+\section{Local costs and two choices of sign}
+For the final guard and $c$, let $V_c$ be the
+\vol{8510}{8548}{separated contact kernel} of Volume I, summed with
+place weights. A single unary guard $Q$ for this tuple satisfies, for
+every composite point $(s,g)=(\sum x_i,h_1\cdots h_{n-1})$ of its pieces,
+\[
+ \operatorname{mass}(Q)\le V_c(s,g)+O(\delta).
+\]
+Here the constant is uniform over tuples. To see this, fix the composite
+point before taking the supremum in the \vol{2491}{2539}{local tests}.
+At an infinite place use coordinates $\pm e^{-t}$. The final guard has
+coordinate diameter at most $A\delta$ on the active branch. Test from its
+active point a distance $2A\delta$ toward the opposite point. The guard
+has integral $O(\delta^2)$ and denominator at least $A\delta$. The other
+denominators stay uniformly separated from zero, so moving the test back
+to the composite point costs $O(\delta)$.
+
+At a prime $r$, a guard of diameter less than $\log 2$ and one label has
+at most one active point per orbit. Opposite colors have distinct times,
+so their contact cap is the base charge. Self-contact pays the full cap.
+If a third point has the same time as either endpoint, the corresponding
+base contact already reaches the cap. Any nonnegative extra ramification
+charge at that time leaves the capped term unchanged. The guard costs
+$O(\delta)$ and dropping the caps on the remaining terms bounds them by
+the finite-place kernel at the guard point. Only finitely many nonzero
+shifts $m\log r$ fit within the fixed time range. Smoothness makes the
+replacement by $s$ cost $O(\delta)$ uniformly. These bounds hold for
+both test orders and all active pairs, hence also for their supremum.
+
+Telescope \eqref{deficit} over the pieces, integrating the cost bound
+against their product. The error is $O(\delta)\prod\mu(a_i)$.
+With $A=a_1*\cdots*a_{n-1}$, letting $\delta$ go to zero gives
+$\dif\chi\le\lambda\int_X A V_c$. The separated polarized formula of
+Volume I and \eqref{mixed} now give
+\begin{equation}\label{onesided}
+ \dif C\le-\lambda B(A,c).
+\end{equation}
+
+\paragraph{Recovering the exact value.}
+For $\sigma=\pm1$ use \artin{} to interpolate effective increments with
+packets $\sigma\alpha(p_1),-\alpha(p_2),\ldots,-\alpha(p_n)$ on the
+prescribed half-lines above. With balanced decay rate $1$, smooth cutoff
+at $N$ leaves tails $O(e^{-3N/4})$ in the norm of Section 2.
+Place $D$ at the all-lower corner for $\sigma=-1$ and at the corner
+upper in the first coordinate alone for $\sigma=+1$. Every other corner
+has at least one packet represented by a signed tail. Its remainder is
+$O(e^{-3N/4})$ by Section 2. The coefficient of $D$ and the product of
+packet signs both equal $s_\sigma=\sigma(-1)^{n-1}$. Multilinearity and
+the trace bound give $s_\sigma C(D)\le-s_\sigma\lambda T_n+O(e^{-3N/4})$.
+For fixed $n$, take $N$ to infinity after the subdivision limit.
+The two signs prove \eqref{main} without continuity of $\chi$.
+\hfill\rule{5pt}{5pt}
+
+\newpage
+\section{Checks and scope}
+\paragraph{Signs and orientation.}
+Formula \eqref{main} uses signed thicknesses. If the data instead give
+positive vanishing conditions $b_i$ subtracted from a rectangle, insert
+$p_i=-b_i$ on every edge. The correction then becomes
+$(-1)^{n+1}\lambda T_n(b_1,\ldots,b_n)$.
+Reversing an individual seam uses $\check u(t,g)=e^{-t}u(-t,g^{-1})$,
+whose transform is the adjoint. Cyclic invariance of trace and taking
+the real part make the result independent of the start and direction
+of traversal.
+
+\paragraph{A four-axis check.}
+With $\lambda=1$ and $E_{ij}=\E(p_{ij})$, expansion gives
+\[
+ \begin{aligned}
+ \chi(D)={}&w_1w_2w_3w_4
+  -E_{12}w_3w_4-E_{23}w_1w_4-E_{34}w_1w_2-E_{14}w_2w_3\\
+ &+E_{12}E_{34}+E_{23}E_{14}
+ -B(p_{12}*p_{23}*p_{34},p_{14}).
+ \end{aligned}
+\]
+Equivalently the last polarization pairs $p_{12}*p_{23}$ with
+$p_{14}*\check p_{34}$. Both compare the two routes between the same
+endpoints. Even if $E_{14}$ tends to zero, $E_{12}E_{34}$ can persist.
+This is why the comparison in Section 2 subtracts the full matching sum.
+
+\paragraph{Lean hypotheses.}
+The theorem \repo{lean4-rings-reviewed/Ring/Review.lean}{\texttt{RingPaper.Review.audited}}
+uses an ambient length and section model and a common spectral level.
+Its arguments include zero counts, the separated explicit formula,
+positive interpolation, wide concentration, the forest law, effective
+unary deletion, the graph condition and the cut rules. The
+\repo{lean4-rings-reviewed/REVIEW.md}{assumption review} explains their
+interpretation, including the equal-time contact check. The model and
+arithmetic inputs are external hypotheses. The isolated-zero example
+also uses the indicated existence data. The conclusion covers one
+spanning simple cycle and its subgraphs. Chords with nonzero packets
+and interacting cycles lie outside this statement.
+
+\paragraph{Sources and reproducibility.}
+This English account presents the main argument of the
+\repo{sac-cycles/README.md}{Chinese manuscript}, equation (2). The latter also
+discusses sharper bounds, phases and cohomological degrees.
+The proof above restricts the auxiliary contact estimate to the two
+half-lines used in interpolation. The final seams need no separation.
+See the \repo{README.md}{reproduction guide} for the pinned Lean build,
+kernel replay and finite checks. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{2}
+\bibitem{I} OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{\emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}}.
+OpenAI Math Release, 25 December 2026. See the forest theorem and the
+\vol{9459}{9486}{paragraph on cycles} following its proof.
+\bibitem{A} OpenAI. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{\emph{Artin holomorphy and positive interpolation}}.
+OpenAI Math Release, 25 December 2026, Corollary 6.5.
+\end{thebibliography}
+\end{document}

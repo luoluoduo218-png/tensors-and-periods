@@ -1,0 +1,767 @@
+structure SlotBridge.Raw.{u, v} {S G : Type} [AddCommGroup S] [Group G] [Fintype G] (n : ℕ) (A : Seam S G)
+  (L : Level G) : Type (max (u + 1) (v + 1))
+number of parameters: 8
+fields:
+  SlotBridge.Raw.C : Type
+  SlotBridge.Raw.cat : CategoryTheory.Category.{0, 0} self.C
+  SlotBridge.Raw.abelian : CategoryTheory.Abelian self.C
+  SlotBridge.Raw.len : Length self.C
+  SlotBridge.Raw.Big : Type u
+  SlotBridge.Raw.bigCat : CategoryTheory.Category.{v, u} self.Big
+  SlotBridge.Raw.bigAb : CategoryTheory.Abelian self.Big
+  SlotBridge.Raw.embed : CategoryTheory.Functor self.C self.Big
+  SlotBridge.Raw.full : self.embed.Full
+  SlotBridge.Raw.faithful : self.embed.Faithful
+  SlotBridge.Raw.leftExact : CategoryTheory.Limits.PreservesFiniteLimits self.embed
+  SlotBridge.Raw.rightExact : CategoryTheory.Limits.PreservesFiniteColimits self.embed
+  SlotBridge.Raw.R : L.Divisor n S → CochainComplex self.Big ℤ
+  SlotBridge.Raw.finite : ∀ (X : L.Divisor n S) (j : ℤ),
+      ∃ U, Nonempty (self.embed.obj U ≅ (Hfun self.Big j).obj (self.R X))
+  SlotBridge.Raw.up : {X Y : L.Divisor n S} → Below A ↑X ↑Y → (self.R X ⟶ self.R Y)
+  SlotBridge.Raw.ident : ∀ (X : L.Divisor n S), self.up ⋯ = CategoryTheory.CategoryStruct.id (self.R X)
+  SlotBridge.Raw.comp : ∀ {X Y Z : L.Divisor n S} (h : Below A ↑X ↑Y) (k : Below A ↑Y ↑Z),
+      CategoryTheory.CategoryStruct.comp (self.up h) (self.up k) = self.up ⋯
+  SlotBridge.Raw.amplitude : ∀ (X : L.Divisor n S) (j : ℤ),
+      j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((Hfun self.Big j).obj (self.R X))
+  SlotBridge.Raw.single : ∀ {X Y : L.Divisor n S} (h : Below A ↑X ↑Y),
+      Mix.Single X Y → CategoryTheory.Limits.IsZero ((Hfun self.Big (-1)).obj (CochainComplex.mappingCone (self.up h)))
+constructor:
+  SlotBridge.Raw.mk.{u, v} {S G : Type} [AddCommGroup S] [Group G] [Fintype G] {n : ℕ} {A : Seam S G} {L : Level G}
+    (C : Type) [cat : CategoryTheory.Category.{0, 0} C] [abelian : CategoryTheory.Abelian C] (len : Length C)
+    (Big : Type u) [bigCat : CategoryTheory.Category.{v, u} Big] [bigAb : CategoryTheory.Abelian Big]
+    (embed : CategoryTheory.Functor C Big) [full : embed.Full] [faithful : embed.Faithful]
+    [leftExact : CategoryTheory.Limits.PreservesFiniteLimits embed]
+    [rightExact : CategoryTheory.Limits.PreservesFiniteColimits embed] (R : L.Divisor n S → CochainComplex Big ℤ)
+    (finite : ∀ (X : L.Divisor n S) (j : ℤ), ∃ U, Nonempty (embed.obj U ≅ (Hfun Big j).obj (R X)))
+    (up : {X Y : L.Divisor n S} → Below A ↑X ↑Y → (R X ⟶ R Y))
+    (ident : ∀ (X : L.Divisor n S), up ⋯ = CategoryTheory.CategoryStruct.id (R X))
+    (comp :
+      ∀ {X Y Z : L.Divisor n S} (h : Below A ↑X ↑Y) (k : Below A ↑Y ↑Z),
+        CategoryTheory.CategoryStruct.comp (up h) (up k) = up ⋯)
+    (amplitude :
+      ∀ (X : L.Divisor n S) (j : ℤ), j < 0 ∨ ↑n + 3 < j → CategoryTheory.Limits.IsZero ((Hfun Big j).obj (R X)))
+    (single :
+      ∀ {X Y : L.Divisor n S} (h : Below A ↑X ↑Y),
+        Mix.Single X Y → CategoryTheory.Limits.IsZero ((Hfun Big (-1)).obj (CochainComplex.mappingCone (up h)))) :
+    Raw n A L
+def SlotBridge.Mix.Single : {n : ℕ} →
+  {S G : Type} → [inst : Group G] → [inst_1 : Fintype G] → {L : Level G} → L.Divisor n S → L.Divisor n S → Prop :=
+fun {n} {S G} [Group G] [Fintype G] {L} X Y => ∃ a, ∀ (b : Component n), b ≠ a → Mix.item X b = Mix.item Y b
+inductive SlotBridge.Piece.Leaves : {n : ℕ} →
+  {S G I : Type} → [inst : AddCommGroup S] → [inst_1 : Group G] → Seam S G → List (Piece n S I) → Prop
+number of parameters: 7
+constructors:
+SlotBridge.Piece.Leaves.nil : ∀ {n : ℕ} {S G I : Type} [inst : AddCommGroup S] [inst_1 : Group G] {A : Seam S G},
+  Piece.Leaves A []
+SlotBridge.Piece.Leaves.node : ∀ {n : ℕ} {S G I : Type} [inst : AddCommGroup S] [inst_1 : Group G] {A : Seam S G}
+  {p : Side n} {x : S} {s : List (Piece n S I)},
+  Piece.Leaves A s →
+    A.cut x →
+      (∀ (q : Side n) (y : S), Piece.edge q y ∈ s → p.ends.2 ≠ q.ends.1 ∧ p.ends.2 ≠ q.ends.2) →
+        Piece.Leaves A (Piece.edge p x :: s)
+inductive SlotBridge.Piece.Forest : {n : ℕ} →
+  {S G I : Type} → [inst : AddCommGroup S] → [inst_1 : Group G] → Seam S G → List (Piece n S I) → Prop
+number of parameters: 7
+constructors:
+SlotBridge.Piece.Forest.bare : ∀ {n : ℕ} {S G I : Type} [inst : AddCommGroup S] [inst_1 : Group G] {A : Seam S G}
+  {s : List (Piece n S I)}, Piece.Leaves A s → Piece.Forest A s
+SlotBridge.Piece.Forest.one : ∀ {n : ℕ} {S G I : Type} [inst : AddCommGroup S] [inst_1 : Group G] {A : Seam S G}
+  {s : List (Piece n S I)} (i : Edge n) (P : I → ℝ),
+  Piece.Leaves A s → (∀ (v : I), 0 ≤ P v) → Piece.Forest A (Piece.pin i P :: s)
+structure SlotBridge.Twists.{u_2, u_3} {S G : Type} [AddCommGroup S] [Group G] (n : ℕ) (A : Seam S G) (I : Type)
+  (D : Type u_2) [CategoryTheory.Category.{u_3, u_2} D] [CategoryTheory.Abelian D] : Type (max u_2 u_3)
+number of parameters: 10
+fields:
+  SlotBridge.Twists.obj : Twist n S I → CochainComplex D ℤ
+  SlotBridge.Twists.up : {X Y : Twist n S I} → Below A X Y → (self.obj X ⟶ self.obj Y)
+  SlotBridge.Twists.ident : ∀ (X : Twist n S I), self.up ⋯ = CategoryTheory.CategoryStruct.id (self.obj X)
+  SlotBridge.Twists.comp : ∀ {X Y Z : Twist n S I} (h : Below A X Y) (k : Below A Y Z),
+      CategoryTheory.CategoryStruct.comp (self.up h) (self.up k) = self.up ⋯
+constructor:
+  SlotBridge.Twists.mk.{u_2, u_3} {S G : Type} [AddCommGroup S] [Group G] {n : ℕ} {A : Seam S G} {I : Type}
+    {D : Type u_2} [CategoryTheory.Category.{u_3, u_2} D] [CategoryTheory.Abelian D]
+    (obj : Twist n S I → CochainComplex D ℤ) (up : {X Y : Twist n S I} → Below A X Y → (obj X ⟶ obj Y))
+    (ident : ∀ (X : Twist n S I), up ⋯ = CategoryTheory.CategoryStruct.id (obj X))
+    (comp :
+      ∀ {X Y Z : Twist n S I} (h : Below A X Y) (k : Below A Y Z),
+        CategoryTheory.CategoryStruct.comp (up h) (up k) = up ⋯) :
+    Twists n A I D
+def SlotBridge.Twists.step.{u_1, u_2} : {S G I : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      {A : Seam S G} →
+        {n : ℕ} →
+          {D : Type u_1} →
+            [inst_2 : CategoryTheory.Category.{u_2, u_1} D] →
+              [inst_3 : CategoryTheory.Abelian D] →
+                (R : Twists n A I D) →
+                  Functions A →
+                    {p : Piece n S I} → Piece.Effective A p → (X : Twist n S I) → R.obj (p.lower X) ⟶ R.obj X :=
+fun {S G I} [AddCommGroup S] [Group G] {A} {n} {D} [CategoryTheory.Category.{u_2, u_1} D] [CategoryTheory.Abelian D] R F
+    {p} hp X =>
+  R.up ⋯
+def SlotBridge.Twists.slot.{u_1, u_2} : {S G I : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      {A : Seam S G} →
+        {n : ℕ} →
+          {D : Type u_1} →
+            [inst_2 : CategoryTheory.Category.{u_2, u_1} D] →
+              [inst_3 : CategoryTheory.Abelian D] →
+                Twists n A I D → Functions A → (s : List (Piece n S I)) → Permitted A s → Twists n A I D :=
+fun {S G I} [AddCommGroup S] [Group G] {A} {n} {D} [CategoryTheory.Category.{u_2, u_1} D] [CategoryTheory.Abelian D] R F
+    x x_1 =>
+  List.brecOn (motive := fun x => Permitted A x → Twists n A I D) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : List (Piece n S I)) →
+            Permitted A x → List.below (motive := fun x => Permitted A x → Twists n A I D) x → Twists n A I D)
+          x, x_2 with
+        | [], x => fun x => R
+        | head :: s, ok => fun x => (x.1 ⋯).cut F ⋯)
+        f)
+    x_1
+def SlotBridge.IsGuard.{u_1, u_2} : {S G I : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      {A : Seam S G} →
+        {n : ℕ} →
+          {D : Type u_1} →
+            [inst_2 : CategoryTheory.Category.{u_2, u_1} D] →
+              [inst_3 : CategoryTheory.Abelian D] →
+                Twists n A I D → Functions A → Piece n S I → Piece n S I → Piece n S I → Prop :=
+fun {S G I} [AddCommGroup S] [Group G] {A} {n} {D} [CategoryTheory.Category.{u_2, u_1} D] [CategoryTheory.Abelian D] R F
+    a b g =>
+  ∀ (X : Twist n S I) (ok : Permitted A [a, b]) (hg : Piece.Effective A g) (j : ℤ),
+    (H D j).map ((R.slot F [a, b] ok).step F hg X) = 0
+structure SlotBridge.Original.{u_2, u_3} {S G : Type} [AddCommGroup S] [Group G] {A : Seam S G} {n : ℕ} [Fintype G]
+  {L : Level G} (R : Complexes n A L) (F : Functions A) : Prop
+number of parameters: 10
+fields:
+  SlotBridge.Original.forest : ∀ {M : ℝ} (X : Twist n S (L.At M)) (s : List (Piece n S (L.At M)))
+      (f : Piece.Forest A s),
+      ∀ j < 0, CategoryTheory.Limits.IsZero ((H R.Big j).obj (((SlotBridge.model R M).slot F s ⋯).obj X))
+  SlotBridge.Original.rule3 : ∀ {M : ℝ} (a b g : Piece n S (L.At M)),
+      PaidContact L A M a b g → IsGuard (SlotBridge.model R M) F a b g
+  SlotBridge.Original.rule4 : ∀ {M : ℝ} (a b g : Piece n S (L.At M)),
+      ThreeAxes A a b g → IsGuard (SlotBridge.model R M) F a b g
+constructor:
+  SlotBridge.Original.mk.{u_2, u_3} {S G : Type} [AddCommGroup S] [Group G] {A : Seam S G} {n : ℕ} [Fintype G]
+    {L : Level G} {R : Complexes n A L} {F : Functions A}
+    (forest :
+      ∀ {M : ℝ} (X : Twist n S (L.At M)) (s : List (Piece n S (L.At M))) (f : Piece.Forest A s),
+        ∀ j < 0, CategoryTheory.Limits.IsZero ((H R.Big j).obj (((SlotBridge.model R M).slot F s ⋯).obj X)))
+    (rule3 : ∀ {M : ℝ} (a b g : Piece n S (L.At M)), PaidContact L A M a b g → IsGuard (SlotBridge.model R M) F a b g)
+    (rule4 : ∀ {M : ℝ} (a b g : Piece n S (L.At M)), ThreeAxes A a b g → IsGuard (SlotBridge.model R M) F a b g) :
+    Original R F
+structure SlotBridge.Canonical.{u_1, u_2} {S G : Type} [AddCommGroup S] [Group G] {A : Seam S G} {n : ℕ} {M : ℝ}
+  [Fintype G] {L : Level G} (B : Board n A (L.At M)) (R : Complexes n A L) (F : Functions A) (s : List (Tag n))
+  (ok : Permitted A (List.map B.part s)) : Type u_2
+number of parameters: 14
+fields:
+  SlotBridge.Canonical.iso : (U : Finset (Tag n)) →
+      Disjoint U (Link.labels s) →
+        (R.embed.obj ((B.small R).slot U (Link.labels s)) ≅
+          (H R.Big 0).obj (((SlotBridge.model R M).slot F (List.map B.part s) ok).obj (B.corner U)))
+  SlotBridge.Canonical.top : ∀ (U : Finset (Tag n)) (t : Disjoint U (Link.labels s)),
+      CategoryTheory.CategoryStruct.comp (R.embed.map ((B.small R).proj U (Link.labels s))) (self.iso U t).hom =
+        CategoryTheory.CategoryStruct.comp (R.compare (B.atCorner U) 0).hom
+          ((H R.Big 0).map ((SlotBridge.model R M).enter F (B.corner U) (List.map B.part s) ok))
+  SlotBridge.Canonical.natural : ∀ {U V : Finset (Tag n)} (h : U ⊆ V) (t : Disjoint U (Link.labels s))
+      (v : Disjoint V (Link.labels s)),
+      CategoryTheory.CategoryStruct.comp (R.embed.map (descend (B.small R) h (Link.labels s))) (self.iso U t).hom =
+        CategoryTheory.CategoryStruct.comp (self.iso V v).hom
+          ((H R.Big 0).map (((SlotBridge.model R M).slot F (List.map B.part s) ok).up ⋯))
+constructor:
+  SlotBridge.Canonical.mk.{u_1, u_2} {S G : Type} [AddCommGroup S] [Group G] {A : Seam S G} {n : ℕ} {M : ℝ} [Fintype G]
+    {L : Level G} {B : Board n A (L.At M)} {R : Complexes n A L} {F : Functions A} {s : List (Tag n)}
+    {ok : Permitted A (List.map B.part s)}
+    (iso :
+      (U : Finset (Tag n)) →
+        Disjoint U (Link.labels s) →
+          (R.embed.obj ((B.small R).slot U (Link.labels s)) ≅
+            (H R.Big 0).obj (((SlotBridge.model R M).slot F (List.map B.part s) ok).obj (B.corner U))))
+    (top :
+      ∀ (U : Finset (Tag n)) (t : Disjoint U (Link.labels s)),
+        CategoryTheory.CategoryStruct.comp (R.embed.map ((B.small R).proj U (Link.labels s))) (iso U t).hom =
+          CategoryTheory.CategoryStruct.comp (R.compare (B.atCorner U) 0).hom
+            ((H R.Big 0).map ((SlotBridge.model R M).enter F (B.corner U) (List.map B.part s) ok)))
+    (natural :
+      ∀ {U V : Finset (Tag n)} (h : U ⊆ V) (t : Disjoint U (Link.labels s)) (v : Disjoint V (Link.labels s)),
+        CategoryTheory.CategoryStruct.comp (R.embed.map (descend (B.small R) h (Link.labels s))) (iso U t).hom =
+          CategoryTheory.CategoryStruct.comp (iso V v).hom
+            ((H R.Big 0).map (((SlotBridge.model R M).slot F (List.map B.part s) ok).up ⋯))) :
+    Canonical B R F s ok
+structure SlotBridge.Frame.{u_1, u_2} {S G : Type} [AddCommGroup S] [Group G] [Fintype G] {A : Seam S G} {n : ℕ}
+  {L : Level G} (R : Complexes n A L) : Prop
+number of parameters: 9
+fields:
+  SlotBridge.Frame.forest : ∀ {M : ℝ} (B : Board n A (L.At M)) (U : Finset (Tag n)) (s : List (Tag n)),
+      s.Nodup →
+        Disjoint U (Link.labels s) →
+          Piece.Forest A (List.map B.part s) →
+            ∀ j < 0, CategoryTheory.Limits.IsZero ((H R.Big j).obj ((B.chain R).K s U))
+  SlotBridge.Frame.rule3 : ∀ {M : ℝ} (B : Board n A (L.At M)) (a b g : Tag n),
+      [a, b, g].Nodup → PaidContact L A M (B.part a) (B.part b) (B.part g) → Guards R B a b g
+  SlotBridge.Frame.rule4 : ∀ {M : ℝ} (B : Board n A (L.At M)) (a b g : Tag n),
+      [a, b, g].Nodup → ThreeAxes A (B.part a) (B.part b) (B.part g) → Guards R B a b g
+constructor:
+  SlotBridge.Frame.mk.{u_1, u_2} {S G : Type} [AddCommGroup S] [Group G] [Fintype G] {A : Seam S G} {n : ℕ}
+    {L : Level G} {R : Complexes n A L}
+    (forest :
+      ∀ {M : ℝ} (B : Board n A (L.At M)) (U : Finset (Tag n)) (s : List (Tag n)),
+        s.Nodup →
+          Disjoint U (Link.labels s) →
+            Piece.Forest A (List.map B.part s) →
+              ∀ j < 0, CategoryTheory.Limits.IsZero ((H R.Big j).obj ((B.chain R).K s U)))
+    (rule3 :
+      ∀ {M : ℝ} (B : Board n A (L.At M)) (a b g : Tag n),
+        [a, b, g].Nodup → PaidContact L A M (B.part a) (B.part b) (B.part g) → Guards R B a b g)
+    (rule4 :
+      ∀ {M : ℝ} (B : Board n A (L.At M)) (a b g : Tag n),
+        [a, b, g].Nodup → ThreeAxes A (B.part a) (B.part b) (B.part g) → Guards R B a b g) :
+    Frame R
+def SlotBridge.Guards.{u_1, u_2} : {S G : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      [inst_2 : Fintype G] →
+        {A : Seam S G} →
+          {n : ℕ} → {L : Level G} → {M : ℝ} → Complexes n A L → Board n A (L.At M) → Tag n → Tag n → Tag n → Prop :=
+fun {S G} [AddCommGroup S] [Group G] [Fintype G] {A} {n} {L} {M} R B a b g =>
+  ∀ (j : ℤ), (H R.Big j).map (((B.chain R).total [a, b]).inc ∅ g) = 0
+def SlotBridge.ThreeAxes : {n : ℕ} →
+  {S G I : Type} →
+    [inst : AddCommGroup S] → [inst_1 : Group G] → Seam S G → Piece n S I → Piece n S I → Piece n S I → Prop :=
+fun {n} {S G I} [AddCommGroup S] [Group G] A a b g =>
+  ∃ i j k p q r x y z,
+    i < j ∧
+      j < k ∧
+        k < n + 3 ∧
+          p.ends = (i, j) ∧
+            q.ends = (j, k) ∧
+              r.ends = (i, k) ∧
+                a = Piece.edge p x ∧
+                  b = Piece.edge q y ∧ g = Piece.edge r z ∧ A.cut x ∧ A.cut y ∧ A.cut z ∧ commonUnits A x y z
+def SlotBridge.PaidContact : {S G : Type} →
+  [inst : AddCommGroup S] →
+    [inst_1 : Group G] →
+      [inst_2 : Fintype G] →
+        {n : ℕ} →
+          (L : Level G) → Seam S G → (M : ℝ) → Piece n S (L.At M) → Piece n S (L.At M) → Piece n S (L.At M) → Prop :=
+fun {S G} [AddCommGroup S] [Group G] [Fintype G] {n} L A M a b g =>
+  ∃ p i x y P,
+    p.ends.2 = ↑i ∧
+      a = Piece.edge p x ∧
+        b = Piece.edge p y ∧
+          g = Piece.pin i P ∧
+            A.cut x ∧
+              A.cut y ∧ (∀ (t : ℝ) (z : G), ¬(0 < A.val x t z ∧ 0 < A.val y t z)) ∧ Covers L A x y (extendPin L M P)
+structure SlotBridge.Covers {S G : Type} [AddCommGroup S] [Group G] [Fintype G] (L : Level G) (A : Seam S G) (a c : S)
+  (p : L.All → ℝ) : Prop
+number of parameters: 10
+fields:
+  SlotBridge.Covers.timeOrder : ∀ (x : ℝ) (g : G) (y : ℝ) (h : G), 0 < A.val a x g → 0 < A.val c y h → y < x
+  SlotBridge.Covers.effective : ∀ (v : L.All), 0 ≤ p v
+  SlotBridge.Covers.infinite : ∀ (v : L.Arch) (x : ℝ) (g : G),
+      0 < A.val a x g →
+        ∀ (y : ℝ) (i : Bool),
+          Chart.other A c (L.conjugation v) g y i →
+            ∃ t,
+              IsGLB
+                  (fees (archMeasure A a (L.conjugation v) g) (archMeasure A c (L.conjugation v) g) (coord x)
+                    (if i = true then coord y else -coord y))
+                  t ∧
+                t ≤ p (Sum.inl v)
+  SlotBridge.Covers.finite : ∀ (q : ℕ),
+      Nat.Prime q →
+        ∀ (v : L.atPrime q) (x : ℝ) (g : G),
+          0 < A.val a x g →
+            ∀ (k : Orbit.Label (L.data q v)),
+              0 < Orbit.weight (L.data q v) q A c x g k →
+                ∀ (ord : Bool) (extra : Orbit.Label (L.data q v) → Orbit.Label (L.data q v) → ℝ),
+                  (∀ (i j : Orbit.Label (L.data q v)), 0 ≤ extra i j) →
+                    ∃ t, HasSum (Orbit.bookTerm (L.data q v) q x A a c g extra k ord) t ∧ t ≤ p (Sum.inr ⟨q, v⟩)
+constructor:
+  SlotBridge.Covers.mk {S G : Type} [AddCommGroup S] [Group G] [Fintype G] {L : Level G} {A : Seam S G} {a c : S}
+    {p : L.All → ℝ} (timeOrder : ∀ (x : ℝ) (g : G) (y : ℝ) (h : G), 0 < A.val a x g → 0 < A.val c y h → y < x)
+    (effective : ∀ (v : L.All), 0 ≤ p v)
+    (infinite :
+      ∀ (v : L.Arch) (x : ℝ) (g : G),
+        0 < A.val a x g →
+          ∀ (y : ℝ) (i : Bool),
+            Chart.other A c (L.conjugation v) g y i →
+              ∃ t,
+                IsGLB
+                    (fees (archMeasure A a (L.conjugation v) g) (archMeasure A c (L.conjugation v) g) (coord x)
+                      (if i = true then coord y else -coord y))
+                    t ∧
+                  t ≤ p (Sum.inl v))
+    (finite :
+      ∀ (q : ℕ),
+        Nat.Prime q →
+          ∀ (v : L.atPrime q) (x : ℝ) (g : G),
+            0 < A.val a x g →
+              ∀ (k : Orbit.Label (L.data q v)),
+                0 < Orbit.weight (L.data q v) q A c x g k →
+                  ∀ (ord : Bool) (extra : Orbit.Label (L.data q v) → Orbit.Label (L.data q v) → ℝ),
+                    (∀ (i j : Orbit.Label (L.data q v)), 0 ≤ extra i j) →
+                      ∃ t, HasSum (Orbit.bookTerm (L.data q v) q x A a c g extra k ord) t ∧ t ≤ p (Sum.inr ⟨q, v⟩)) :
+    Covers L A a c p
+def SlotBridge.Wide : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] → {n : ℕ} → Spectrum G Ω → (L : Level G) → (M : ℝ) → Twist n (Signed G) (L.At M) → Prop :=
+fun {G Ω} [Group G] [Fintype G] {n} D L M X =>
+  ∃ u v,
+    (∀ (i : Edge n), Allowance D (X.rim i) (u i)) ∧
+      (∀ (j : Fin n), Allowance D (X.chord j) (v j)) ∧ ∀ (i : Edge n), incident u v i ≤ widthAt L M X i
+def SlotBridge.Inertia.{u_1, u_2} : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {n : ℕ} → {L : Level G} → Complexes n (seam G) L → Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] {n} {L} R D =>
+  ∀ (M : ℝ) (X : Twist n (Signed G) (L.At M)),
+    Wide D L M X → ∀ (j : ℤ), 0 < j → CategoryTheory.Limits.IsZero ((H R.Big j).obj (R.R (L.atBand M X)))
+structure SlotBridge.Volume.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {L : Level G}
+  (R : Complexes n (seam G) L) (D : Spectrum G Ω) : Prop
+number of parameters: 8
+fields:
+  SlotBridge.Volume.wide : Inertia R D
+  SlotBridge.Volume.slots : Frame R
+constructor:
+  SlotBridge.Volume.mk.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {L : Level G} {R : Complexes n (seam G) L}
+    {D : Spectrum G Ω} (wide : Inertia R D) (slots : Frame R) : Volume R D
+structure ATG.Cycle.Fine.Family {S G : Type} [AddCommGroup S] [Group G] {A : Seam S G} {M : ℝ} {c : S} (n : ℕ)
+  (T : Atlas A c M) : Type
+number of parameters: 9
+fields:
+  ATG.Cycle.Fine.Family.x : Edge n → S
+  ATG.Cycle.Fine.Family.d : Edge n → S
+  ATG.Cycle.Fine.Family.h : ℕ → S
+  ATG.Cycle.Fine.Family.close_eq : self.d (close n) = c
+  ATG.Cycle.Fine.Family.ca : ∀ (i : Edge n), A.cut (self.d i)
+  ATG.Cycle.Fine.Family.cc : A.cut c
+  ATG.Cycle.Fine.Family.wc : window A c (-M) (-1)
+  ATG.Cycle.Fine.Family.first : self.h 0 = atEdge self.d 0
+  ATG.Cycle.Fine.Family.guards : ∀ i ≤ n + 1, A.cut (self.h i)
+  ATG.Cycle.Fine.Family.tiny : ∃ ρ, 0 < ρ ∧ ρ < T.radius ∧ thin A M ρ (self.h (n + 1))
+  ATG.Cycle.Fine.Family.pay : T.admissible (self.h (n + 1))
+constructor:
+  ATG.Cycle.Fine.Family.mk {S G : Type} [AddCommGroup S] [Group G] {A : Seam S G} {M : ℝ} {c : S} {n : ℕ}
+    {T : Atlas A c M} (x d : Edge n → S) (h : ℕ → S) (close_eq : d (close n) = c) (ca : ∀ (i : Edge n), A.cut (d i))
+    (cc : A.cut c) (wc : window A c (-M) (-1)) (first : h 0 = atEdge d 0) (guards : ∀ i ≤ n + 1, A.cut (h i))
+    (tiny : ∃ ρ, 0 < ρ ∧ ρ < T.radius ∧ thin A M ρ (h (n + 1))) (pay : T.admissible (h (n + 1))) : Family n T
+structure ATG.Cycle.Fine.Family.Rules {S G V : Type} [AddCommGroup S] [Group G] [NormedAddCommGroup V] {n : ℕ}
+  {A : Seam S G} {P : S →+ V} {H : Arithmetic (Edge n) P} {M : ℝ} {c : S} {T : Atlas A c M} (Y : Family n T)
+  (u : T.Place → ℝ) (b : Edge n → ℝ) (D : Geometry A H T.β) (F : Functions A) : Prop
+number of parameters: 18
+fields:
+  ATG.Cycle.Fine.Family.Rules.path : ∀ i < n + 2,
+      ∀ (U : Finset (Tag n)), CategoryTheory.Mono ((Y.cube u b D F).rise U (edges (edgeTag n) i) (edgeTag n i))
+  ATG.Cycle.Fine.Family.Rules.pin : CategoryTheory.Mono
+      ((Y.cube u b D F).rise ∅ (edges (edgeTag n) (n + 2)) (lastTag n true))
+  ATG.Cycle.Fine.Family.Rules.join : ∀ i < n + 1,
+      commonUnits A (Y.h i) (atEdge Y.d (i + 1)) (Y.h (i + 1)) →
+        (Y.cube u b D F).rise ∅ {guardTag n i, edgeTag n (i + 1)} (guardTag n (i + 1)) = 0
+  ATG.Cycle.Fine.Family.Rules.closePair : (∀ (v : T.Place),
+        0 ≤ T.duration (Y.h (n + 1)) v ∧ ∀ t ∈ T.tests (Y.h (n + 1)) v, t ≤ T.duration (Y.h (n + 1)) v) →
+      (Y.cube u b D F).rise ∅ {guardTag n (n + 1), lastTag n false} (lastTag n true) = 0
+constructor:
+  ATG.Cycle.Fine.Family.Rules.mk {S G V : Type} [AddCommGroup S] [Group G] [NormedAddCommGroup V] {n : ℕ} {A : Seam S G}
+    {P : S →+ V} {H : Arithmetic (Edge n) P} {M : ℝ} {c : S} {T : Atlas A c M} {Y : Family n T} {u : T.Place → ℝ}
+    {b : Edge n → ℝ} {D : Geometry A H T.β} {F : Functions A}
+    (path :
+      ∀ i < n + 2,
+        ∀ (U : Finset (Tag n)), CategoryTheory.Mono ((Y.cube u b D F).rise U (edges (edgeTag n) i) (edgeTag n i)))
+    (pin : CategoryTheory.Mono ((Y.cube u b D F).rise ∅ (edges (edgeTag n) (n + 2)) (lastTag n true)))
+    (join :
+      ∀ i < n + 1,
+        commonUnits A (Y.h i) (atEdge Y.d (i + 1)) (Y.h (i + 1)) →
+          (Y.cube u b D F).rise ∅ {guardTag n i, edgeTag n (i + 1)} (guardTag n (i + 1)) = 0)
+    (closePair :
+      (∀ (v : T.Place),
+          0 ≤ T.duration (Y.h (n + 1)) v ∧ ∀ t ∈ T.tests (Y.h (n + 1)) v, t ≤ T.duration (Y.h (n + 1)) v) →
+        (Y.cube u b D F).rise ∅ {guardTag n (n + 1), lastTag n false} (lastTag n true) = 0) :
+    Y.Rules u b D F
+structure SlotBridge.EulerInputs.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {D : Spectrum G Ω} {L : Level G}
+  (R : Complexes n (seam G) L) (B : Control D) (s : ℝ) : Prop
+number of parameters: 10
+fields:
+  SlotBridge.EulerInputs.widths : ∀ (M : ℝ) (X : Twist n (Signed G) (L.At M)),
+      X.chord = 0 → R.euler (L.atBand M X) = χ R (fullWidth L M X) X.rim
+  SlotBridge.EulerInputs.unary : ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n) (t : ℝ),
+      χ R (Function.update w i t) x - χ R w x =
+        s * matchingValue n B.family (Function.update w i t) (ATG.Cycle.packet B.P x) -
+          s * matchingValue n B.family w (ATG.Cycle.packet B.P x)
+  SlotBridge.EulerInputs.forest : ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n),
+      D.fourier (x i) = 0 → χ R w x = s * matchingValue n B.family w (ATG.Cycle.packet B.P x)
+constructor:
+  SlotBridge.EulerInputs.mk.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {D : Spectrum G Ω} {L : Level G}
+    {R : Complexes n (seam G) L} {B : Control D} {s : ℝ}
+    (widths :
+      ∀ (M : ℝ) (X : Twist n (Signed G) (L.At M)), X.chord = 0 → R.euler (L.atBand M X) = χ R (fullWidth L M X) X.rim)
+    (unary :
+      ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n) (t : ℝ),
+        χ R (Function.update w i t) x - χ R w x =
+          s * matchingValue n B.family (Function.update w i t) (ATG.Cycle.packet B.P x) -
+            s * matchingValue n B.family w (ATG.Cycle.packet B.P x))
+    (forest :
+      ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n),
+        D.fourier (x i) = 0 → χ R w x = s * matchingValue n B.family w (ATG.Cycle.packet B.P x)) :
+    EulerInputs R B s
+structure ATG.Cycle.Fine.Analytic.CohomologyLaws.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ}
+  {D : Spectrum G Ω} {B : Control D} {L : Level G} {R : Complexes n (seam G) L} {s : ℝ} (E : Deletion R B s)
+  (T : Padding B) (h : ∑ v, L.archWeight v = 1) : Type
+number of parameters: 13
+fields:
+  ATG.Cycle.Fine.Analytic.CohomologyLaws.reserve : ℝ → (Edge n → Signed G) → (Fin n → Signed G) → Edge n → ℝ
+  ATG.Cycle.Fine.Analytic.CohomologyLaws.maps : ∀ (c : Signed G) (M : ℝ) (hc : (seam G).cut c)
+      (hw : window (seam G) c (-M) (-1)) (Y : Family n ((L.places M).atlas (seam G) ⋯ c M hc hw)) (b : Edge n → ℝ),
+      Y.isWide (L.unit M) b (E.geometry T h M (self.reserve M)) →
+        Y.Rules (L.unit M) b (E.geometry T h M (self.reserve M)) ⋯
+constructor:
+  ATG.Cycle.Fine.Analytic.CohomologyLaws.mk.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {n : ℕ} {D : Spectrum G Ω}
+    {B : Control D} {L : Level G} {R : Complexes n (seam G) L} {s : ℝ} {E : Deletion R B s} {T : Padding B}
+    {h : ∑ v, L.archWeight v = 1} (reserve : ℝ → (Edge n → Signed G) → (Fin n → Signed G) → Edge n → ℝ)
+    (maps :
+      ∀ (c : Signed G) (M : ℝ) (hc : (seam G).cut c) (hw : window (seam G) c (-M) (-1))
+        (Y : Family n ((L.places M).atlas (seam G) ⋯ c M hc hw)) (b : Edge n → ℝ),
+        Y.isWide (L.unit M) b (E.geometry T h M (reserve M)) → Y.Rules (L.unit M) b (E.geometry T h M (reserve M)) ⋯) :
+    CohomologyLaws E T h
+structure ATG.Cycle.Fine.Analytic.Padding {G Ω : Type} [Group G] [Fintype G] {D : Spectrum G Ω} (B : Control D) : Type
+number of parameters: 6
+fields:
+  ATG.Cycle.Fine.Analytic.Padding.C : ℝ
+  ATG.Cycle.Fine.Analytic.Padding.nn : 0 ≤ self.C
+  ATG.Cycle.Fine.Analytic.Padding.lift : ∀ (d : Bool) (a : Signed G) (r : ℝ),
+      Jet B.k a r → ∃ y, Facing d y ∧ D.fourier y = D.fourier a ∧ cheap y (self.C * r)
+constructor:
+  ATG.Cycle.Fine.Analytic.Padding.mk {G Ω : Type} [Group G] [Fintype G] {D : Spectrum G Ω} {B : Control D} (C : ℝ)
+    (nn : 0 ≤ C)
+    (lift :
+      ∀ (d : Bool) (a : Signed G) (r : ℝ),
+        Jet B.k a r → ∃ y, Facing d y ∧ D.fourier y = D.fourier a ∧ cheap y (C * r)) :
+    Padding B
+def ATG.Cycle.Fine.Fields.separatedFormula : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : Fields.Models K J} → U.Continuation → Prop :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F =>
+  ∀ (a c : Signed (Fields.Gal K)) (M : ℝ),
+    Cut a →
+      Cut c →
+        window (seam (Fields.Gal K)) a 1 M →
+          window (seam (Fields.Gal K)) c (-M) (-1) →
+            ∫ (y : ℝ × Fields.Gal K),
+                ((Fields.level K).places M).potential (seam (Fields.Gal K)) c y ∂ambient (seam (Fields.Gal K)) a =
+              (seam (Fields.Gal K)).μ a * (seam (Fields.Gal K)).ν c +
+                  (seam (Fields.Gal K)).ν a * (seam (Fields.Gal K)).μ c -
+                (quadratic F.spectrum (a + c) - quadratic F.spectrum a - quadratic F.spectrum c)
+structure Quantitative.Room (C T : ℝ) (E : Set ℝ) : Prop
+number of parameters: 3
+fields:
+  Quantitative.Room.closed : IsClosed E
+  Quantitative.Room.scale : 1 ≤ C
+  Quantitative.Room.intervals : ∀ (L : ℝ), 1 ≤ L → ∃ u, Set.Icc (u - L / 2) (u + L / 2) ⊆ E ∧ |u - T| ≤ C * L
+constructor:
+  Quantitative.Room.mk {C T : ℝ} {E : Set ℝ} (closed : IsClosed E) (scale : 1 ≤ C)
+    (intervals : ∀ (L : ℝ), 1 ≤ L → ∃ u, Set.Icc (u - L / 2) (u + L / 2) ⊆ E ∧ |u - T| ≤ C * L) : Room C T E
+def Quantitative.sample : {G : Type} → ℝ → Test G → ℕ → G → ℝ → ℝ :=
+fun {G} a f n g x => Real.exp (a * |x|) * |iteratedDeriv n (f g) x|
+def Quantitative.rows : {G : Type} → ℝ → Test G → ℕ → Set ℝ :=
+fun {G} a f j => {y | ∃ g x, sample a f j g x = y}
+def Quantitative.paperSize : {G : Type} → ℝ → ℕ → Test G → ℝ :=
+fun {G} a k f => Finset.univ.sup' ⋯ fun n => sSup (rows a f ↑n)
+structure Quantitative.Decay {G : Type} (a : ℝ) (f : Test G) : Prop
+number of parameters: 3
+fields:
+  Quantitative.Decay.positive : 0 < a
+  Quantitative.Decay.smooth : ∀ (g : G), ContDiff ℝ (↑⊤) (f g)
+  Quantitative.Decay.finite : ∀ (k : ℕ), BddAbove (values a k f)
+constructor:
+  Quantitative.Decay.mk {G : Type} {a : ℝ} {f : Test G} (positive : 0 < a) (smooth : ∀ (g : G), ContDiff ℝ (↑⊤) (f g))
+    (finite : ∀ (k : ℕ), BddAbove (values a k f)) : Decay a f
+def Quantitative.WrittenOutput : {G : Type} → ℝ → ℝ → ℝ → Set ℝ → ℕ → (ℕ → ℝ) → Test G → Test G → Prop :=
+fun {G} a b T E k C f P =>
+  (∀ (g : G), ContDiff ℝ (↑⊤) (P g)) ∧
+    (∀ (g : G) (t : ℝ), 0 ≤ P g t) ∧
+      (∀ (g : G), ∀ t ∉ E, P g t = 0) ∧
+        ∀ (j n : ℕ),
+          n ≤ j →
+            ∀ (g : G) (x : ℝ),
+              Real.exp (b * |x|) * |iteratedDeriv n (P g) (T + x)| ≤ C j * Real.exp (a * |T|) * paperSize a (j + k) f
+def Quantitative.WrittenAt : {G : Type} → (Test G → Test G → Prop) → ℝ → ℝ → ℝ → ℕ → (ℕ → ℝ) → Prop :=
+fun {G} R a b c k C =>
+  ∀ (T : ℝ) (E : Set ℝ),
+    Room c T E →
+      ∀ (f : Test G),
+        (∀ (g : G), ContDiff ℝ (↑⊤) (f g)) →
+          (∀ (n : ℕ), BddAbove (rows a f n)) → ∃ P, WrittenOutput a b T E k C f P ∧ R P f
+def Quantitative.dg : (G : Type) → [inst : Fintype G] → [inst : MeasurableSpace G] → MeasureTheory.Measure G :=
+fun G [Fintype G] [MeasurableSpace G] => ENNReal.ofReal (↑(Fintype.card G))⁻¹ • MeasureTheory.Measure.count
+def Quantitative.bookFourier : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      [inst_2 : MeasurableSpace G] → (D : Spectrum G Ω) → Test G → (z : Ω) → ATG.Spectral.Mat (D.dim z) :=
+fun {G Ω} [Group G] [Fintype G] [MeasurableSpace G] D f z i j =>
+  ∫ (p : ℝ × G),
+    ↑(f p.2 p.1) * Complex.exp (Complex.I * ↑(D.freq z) * ↑p.1) *
+      ((D.rep z) p.2)⁻¹ i j ∂MeasureTheory.volume.prod (dg G)
+def Quantitative.BookMatch : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → [inst_2 : MeasurableSpace G] → Spectrum G Ω → Test G → Test G → Prop :=
+fun {G Ω} [Group G] [Fintype G] [MeasurableSpace G] D P f => ∀ (z : Ω), bookFourier D P z = bookFourier D f z
+def Quantitative.Book2283 : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → [inst_2 : MeasurableSpace G] → Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] [MeasurableSpace G] D =>
+  ∀ (a b c : ℝ), 0 < a → a < 1 / 2 → 1 / 2 < b → 1 ≤ c → ∃ k C, WrittenAt (BookMatch D) a b c k C
+def Quantitative.integralF : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      [inst_2 : MeasurableSpace G] → {m : ℕ} → (G →* ATG.Spectral.Mat m) → Test G → ℂ → ATG.Spectral.Mat m :=
+fun {G} [Group G] [Fintype G] [MeasurableSpace G] {m} ρ f s i j =>
+  ∫ (p : ℝ × G), Complex.exp ((s - 1 / 2) * ↑p.1) * ↑(f p.2 p.1) * (ρ p.2)⁻¹ i j ∂MeasureTheory.volume.prod (dg G)
+def Quantitative.IntegralJets : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] → {U : Models K J} → U.Continuation → Test (Gal K) → Test (Gal K) → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} F P f =>
+  ∀ (j : J) (z : ℂ) (h₀ : z ≠ 0) (h₁ : z ≠ 1),
+    F.Λ j z = 0 →
+      ∀ l < ⋯.order.toNat,
+        ∀ (i r : Fin (U.dim j)),
+          iteratedDeriv l (fun s => integralF (U.rep j) P s i r) z =
+            iteratedDeriv l (fun s => integralF (U.rep j) f s i r) z
+def Quantitative.Corollary65 : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] → [inst_4 : Fintype J] → {U : Models K J} → U.Continuation → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} F =>
+  ∀ (a b c : ℝ), 0 < a → a < b → 1 ≤ c → ∃ k C, WrittenAt (IntegralJets F) a b c k C
+structure Quantitative.Output {G : Type} (a b T : ℝ) (E : Set ℝ) (k : ℕ) (C : ℕ → ℝ) (f P : Test G) : Prop
+number of parameters: 9
+fields:
+  Quantitative.Output.smoothDecay : Decay b P
+  Quantitative.Output.nonnegative : ∀ (g : G) (t : ℝ), 0 ≤ P g t
+  Quantitative.Output.supported : ∀ (g : G), tsupport (P g) ⊆ E
+  Quantitative.Output.estimate : ∀ (j : ℕ),
+      paperSize b j (Quantitative.shift T P) ≤ C j * Real.exp (a * |T|) * paperSize a (j + k) f
+constructor:
+  Quantitative.Output.mk {G : Type} {a b T : ℝ} {E : Set ℝ} {k : ℕ} {C : ℕ → ℝ} {f P : Test G} (smoothDecay : Decay b P)
+    (nonnegative : ∀ (g : G) (t : ℝ), 0 ≤ P g t) (supported : ∀ (g : G), tsupport (P g) ⊆ E)
+    (estimate : ∀ (j : ℕ), paperSize b j (Quantitative.shift T P) ≤ C j * Real.exp (a * |T|) * paperSize a (j + k) f) :
+    Output a b T E k C f P
+def Quantitative.Interpolate : {G : Type} → (Test G → Test G → Prop) → ℝ → ℝ → ℝ → ℕ → (ℕ → ℝ) → Prop :=
+fun {G} R a b c k C =>
+  ∀ (T : ℝ) (E : Set ℝ), Room c T E → ∀ (f : Test G), Decay a f → ∃ P, Output a b T E k C f P ∧ R P f
+def Quantitative.mode : {G : Type} →
+  [inst : Group G] → {m : ℕ} → (G →* ATG.Spectral.Mat m) → Test G → ℂ → Fin m → Fin m → G → ℝ → ℂ :=
+fun {G} [Group G] {m} ρ f w i j g t => Complex.exp (w * ↑t) * ↑(f g t) * ρ g⁻¹ i j
+def Quantitative.transform : {G : Type} →
+  [inst : Group G] → {m : ℕ} → [inst_1 : Fintype G] → (G →* ATG.Spectral.Mat m) → Test G → ℂ → ATG.Spectral.Mat m :=
+fun {G} [Group G] {m} [Fintype G] ρ f w i j => (↑(Fintype.card G))⁻¹ • ∑ g, ∫ (t : ℝ), mode ρ f w i j g t
+def Quantitative.packet : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → (D : Spectrum G Ω) → Test G → D.Array :=
+fun {G Ω} [Group G] [Fintype G] D f z => transform (D.rep z) f (Complex.I * ↑(D.freq z))
+def Quantitative.SamePacket : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → Test G → Test G → Prop :=
+fun {G Ω} [Group G] [Fintype G] D P f => Quantitative.packet D P = Quantitative.packet D f
+def Quantitative.VolumeI : {G Ω : Type} → [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → Prop :=
+fun {G Ω} [Group G] [Fintype G] D =>
+  ∀ (a b c : ℝ), 0 < a → a < 1 / 2 → 1 / 2 < b → 1 ≤ c → ∃ k C, Interpolate (SamePacket D) a b c k C
+def Quantitative.MatchJets : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          [inst_4 : Fintype J] → {U : Models K J} → U.Continuation → Test (Gal K) → Test (Gal K) → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} F P f =>
+  ∀ (j : J) (u : ℝ),
+    F.Λ j (Models.crit u) = 0 →
+      ∀ l < F.mult j u,
+        ∀ (i r : Fin (U.dim j)),
+          iteratedDeriv l (fun s => artinMatrix (U.rep j) P s i r) (Models.crit u) =
+            iteratedDeriv l (fun s => artinMatrix (U.rep j) f s i r) (Models.crit u)
+def Quantitative.Artin65 : {K J : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] → [inst_4 : Fintype J] → {U : Models K J} → U.Continuation → Prop :=
+fun {K J} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] [Fintype J] {U} F =>
+  ∀ (a b c : ℝ), 0 < a → a < b → 1 ≤ c → ∃ k C, Interpolate (MatchJets F) a b c k C
+def Quantitative.Fixed : {G Ω : Type} → [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → ℕ → (ℕ → ℝ) → Prop :=
+fun {G Ω} [Group G] [Fintype G] D k C => Interpolate (SamePacket D) (1 / 4) 1 (3 / 2) k C
+structure Quantitative.EulerData.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {L : Level G} {n : ℕ}
+  (R : Complexes n (seam G) L) (D : Spectrum G Ω) (s : ℝ) : Prop
+number of parameters: 9
+fields:
+  Quantitative.EulerData.widths : ∀ (M : ℝ) (X : Twist n (Signed G) (L.At M)),
+      X.chord = 0 → R.euler (L.atBand M X) = χ R (fullWidth L M X) X.rim
+  Quantitative.EulerData.unary : ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n) (t : ℝ),
+      χ R (Function.update w i t) x - χ R w x = s * intrinsic D (Function.update w i t) x - s * intrinsic D w x
+  Quantitative.EulerData.forest : ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n),
+      D.fourier (x i) = 0 → χ R w x = s * intrinsic D w x
+constructor:
+  Quantitative.EulerData.mk.{u_1, u_2} {G Ω : Type} [Group G] [Fintype G] {L : Level G} {n : ℕ}
+    {R : Complexes n (seam G) L} {D : Spectrum G Ω} {s : ℝ}
+    (widths :
+      ∀ (M : ℝ) (X : Twist n (Signed G) (L.At M)), X.chord = 0 → R.euler (L.atBand M X) = χ R (fullWidth L M X) X.rim)
+    (unary :
+      ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n) (t : ℝ),
+        χ R (Function.update w i t) x - χ R w x = s * intrinsic D (Function.update w i t) x - s * intrinsic D w x)
+    (forest :
+      ∀ (w : Edge n → ℝ) (x : Edge n → Signed G) (i : Edge n), D.fourier (x i) = 0 → χ R w x = s * intrinsic D w x) :
+    EulerData R D s
+def Quantitative.intrinsic : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {n : ℕ} → Spectrum G Ω → (Edge n → ℝ) → (Edge n → Signed G) → ℝ :=
+fun {G Ω} [Group G] [Fintype G] {n} D w x =>
+  ATG.Cycle.model (prev n) w 0 0 (fun i x_1 => quadratic D (x i)) fun x => false
+def Quantitative.liftCost : (ℕ → ℝ) → ℝ :=
+fun C => worst 1 * |C 0|
+def Quantitative.worst : ℝ → ℝ :=
+fun b => Real.exp (-(b - 1 / 2)) / (b - 1 / 2)
+def Quantitative.Fixed.padding : {G Ω : Type} →
+  [inst : Group G] →
+    [inst_1 : Fintype G] →
+      {D : Spectrum G Ω} → {k : ℕ} → {C : ℕ → ℝ} → Fixed D k C → (B : Control D) → k ≤ B.k → Padding B :=
+fun {G Ω} [Group G] [Fintype G] {D} {k} {C} I B hk => { C := liftCost C, nn := ⋯, lift := ⋯ }
+def Quantitative.index : ℕ → ℕ :=
+fun k => k - 1
+def Quantitative.axisCost : {n : ℕ} → (Edge n → ℝ) → (Fin n → ℝ) → Edge n → ℝ :=
+fun {n} r s i => r i + r ((prev n) i) + ∑ j, if ↑i = 0 ∨ ↑i = ↑j + 2 then s j else 0
+structure ATG.Cycle.Fine.Analytic.Control {G Ω : Type} [Group G] [Fintype G] (D : Spectrum G Ω) : Type
+number of parameters: 5
+fields:
+  ATG.Cycle.Fine.Analytic.Control.k : ℕ
+  ATG.Cycle.Fine.Analytic.Control.C : ℝ
+  ATG.Cycle.Fine.Analytic.Control.nn : 0 ≤ self.C
+  ATG.Cycle.Fine.Analytic.Control.estimate : ∀ (a : Signed G) (r : ℝ),
+      Jet self.k a r → ∀ (s : Finset Ω), ∑ z ∈ s, ATG.Spectral.hs (D.fourier a z) ^ 2 ≤ (self.C * r) ^ 2
+constructor:
+  ATG.Cycle.Fine.Analytic.Control.mk {G Ω : Type} [Group G] [Fintype G] {D : Spectrum G Ω} (k : ℕ) (C : ℝ) (nn : 0 ≤ C)
+    (estimate :
+      ∀ (a : Signed G) (r : ℝ),
+        Jet k a r → ∀ (s : Finset Ω), ∑ z ∈ s, ATG.Spectral.hs (D.fourier a z) ^ 2 ≤ (C * r) ^ 2) :
+    Control D
+def ATG.Cycle.Fine.Analytic.Jet : {G : Type} → ℕ → Signed G → ℝ → Prop :=
+fun {G} k a r =>
+  0 ≤ r ∧ ∀ (g : G), ∀ n ≤ k, ∀ (t : ℝ), |iteratedDeriv n (balance ↑(a g)) t| ≤ r * Real.exp (-(1 / 4) * |t|)
+def ATG.Cycle.Fine.Analytic.Facing : {G : Type} → Bool → Signed G → Prop :=
+fun {G} left a => Effective a ∧ ∀ (g : G) (x : ℝ), 0 < ↑(a g) x → if left = true then x ≤ -1 else 1 ≤ x
+def ATG.Cycle.Fine.Analytic.cheap : {G : Type} → [inst : Group G] → [inst : Fintype G] → Signed G → ℝ → Prop :=
+fun {G} [Group G] [Fintype G] a r => |(seam G).μ a| ≤ r ∧ |(seam G).ν a| ≤ r
+def ATG.Cycle.Fine.Analytic.Switch : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → Signed G → Signed G → Prop :=
+fun {G Ω} [Group G] [Fintype G] D x s =>
+  ∃ a b, Effective a ∧ Effective b ∧ D.fourier a = D.fourier x ∧ D.fourier b = -D.fourier x ∧ s = a + b
+def ATG.Cycle.Fine.Analytic.Allowance : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → Signed G → Signed G → Prop :=
+fun {G Ω} [Group G] [Fintype G] D x u =>
+  ∃ l r, Switch D x l ∧ Switch D x r ∧ (∀ (g : G) (t : ℝ), ¬(0 < ↑(l g) t ∧ 0 < ↑(r g) t)) ∧ u = l + r
+structure ATG.Cycle.Fine.Fields.ZeroCount {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : Models K J} (F : U.Continuation) : Type
+number of parameters: 9
+fields:
+  ATG.Cycle.Fine.Fields.ZeroCount.C : ℝ
+  ATG.Cycle.Fine.Fields.ZeroCount.nn : 0 ≤ self.C
+  ATG.Cycle.Fine.Fields.ZeroCount.window : ∀ (v : ℝ) (s : Finset F.Occurrence),
+      (∀ p ∈ s, |p.snd.fst - v| ≤ 1) → ∑ p ∈ s, ↑(U.dim p.fst) ≤ self.C * (1 + Real.log (2 + |v|))
+constructor:
+  ATG.Cycle.Fine.Fields.ZeroCount.mk {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : Models K J} {F : U.Continuation} (C : ℝ) (nn : 0 ≤ C)
+    (window :
+      ∀ (v : ℝ) (s : Finset F.Occurrence),
+        (∀ p ∈ s, |p.snd.fst - v| ≤ 1) → ∑ p ∈ s, ↑(U.dim p.fst) ≤ C * (1 + Real.log (2 + |v|))) :
+    ZeroCount F
+structure ATG.Cycle.Fine.Fields.Models (K J : Type) [Field K] [NumberField K] [Fintype J] : Type
+number of parameters: 5
+fields:
+  ATG.Cycle.Fine.Fields.Models.dim : J → ℕ
+  ATG.Cycle.Fine.Fields.Models.pos : ∀ (j : J), 0 < self.dim j
+  ATG.Cycle.Fine.Fields.Models.rep : (j : J) → Gal K →* ATG.Spectral.Mat (self.dim j)
+  ATG.Cycle.Fine.Fields.Models.adj : ∀ (j : J) (g : Gal K), (self.rep j) g⁻¹ = Matrix.conjTranspose ((self.rep j) g)
+  ATG.Cycle.Fine.Fields.Models.orth : ∀ (i j : J),
+      ∑ g, Matrix.trace ((self.rep i) g) * star (Matrix.trace ((self.rep j) g)) =
+        if i = j then ↑(Fintype.card (Gal K)) else 0
+  ATG.Cycle.Fine.Fields.Models.complete : ∑ j, self.dim j ^ 2 = Fintype.card (Gal K)
+constructor:
+  ATG.Cycle.Fine.Fields.Models.mk {K J : Type} [Field K] [NumberField K] [Fintype J] (dim : J → ℕ)
+    (pos : ∀ (j : J), 0 < dim j) (rep : (j : J) → Gal K →* ATG.Spectral.Mat (dim j))
+    (adj : ∀ (j : J) (g : Gal K), (rep j) g⁻¹ = Matrix.conjTranspose ((rep j) g))
+    (orth :
+      ∀ (i j : J),
+        ∑ g, Matrix.trace ((rep i) g) * star (Matrix.trace ((rep j) g)) = if i = j then ↑(Fintype.card (Gal K)) else 0)
+    (complete : ∑ j, dim j ^ 2 = Fintype.card (Gal K)) : Models K J
+structure ATG.Cycle.Fine.Fields.Models.Continuation {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+  [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] (U : Models K J) : Type
+number of parameters: 8
+fields:
+  ATG.Cycle.Fine.Fields.Models.Continuation.Λ : J → ℂ → ℂ
+  ATG.Cycle.Fine.Fields.Models.Continuation.euler : ∀ (j : J) (z : ℂ),
+      1 < z.re → ∃ l, HasProd (U.factor j z) l ∧ self.Λ j z = U.arch j z * l
+  ATG.Cycle.Fine.Fields.Models.Continuation.extend : ∀ (j : J) (z : ℂ), MeromorphicAt (self.Λ j) z
+  ATG.Cycle.Fine.Fields.Models.Continuation.regular : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → AnalyticAt ℂ (self.Λ j) z
+  ATG.Cycle.Fine.Fields.Models.Continuation.nonzero : ∀ (j : J) (u : ℝ),
+      ¬∀ᶠ (z : ℂ) in nhds (Models.crit u), self.Λ j z = 0
+  ATG.Cycle.Fine.Fields.Models.Continuation.onLine : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → self.Λ j z = 0 → z.re = 1 / 2
+constructor:
+  ATG.Cycle.Fine.Fields.Models.Continuation.mk {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [NumberField.IsTotallyComplex K] {J : Type} [Fintype J] {U : Models K J} (Λ : J → ℂ → ℂ)
+    (euler : ∀ (j : J) (z : ℂ), 1 < z.re → ∃ l, HasProd (U.factor j z) l ∧ Λ j z = U.arch j z * l)
+    (extend : ∀ (j : J) (z : ℂ), MeromorphicAt (Λ j) z)
+    (regular : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → AnalyticAt ℂ (Λ j) z)
+    (nonzero : ∀ (j : J) (u : ℝ), ¬∀ᶠ (z : ℂ) in nhds (Models.crit u), Λ j z = 0)
+    (onLine : ∀ (j : J) (z : ℂ), z ≠ 0 → z ≠ 1 → Λ j z = 0 → z.re = 1 / 2) : U.Continuation
+def ATG.Cycle.Fine.Fields.Models.Continuation.mult : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : Models K J} → U.Continuation → J → ℝ → ℕ :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F j u =>
+  ⋯.order.toNat
+@[reducible] def ATG.Cycle.Fine.Fields.Models.Continuation.Occurrence : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : Models K J} → U.Continuation → Type :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F =>
+  (j : J) × (u : ℝ) × Fin (F.mult j u)
+def ATG.Cycle.Fine.Fields.Models.Continuation.spectrum : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      [inst_2 : IsGalois ℚ K] →
+        [inst_3 : NumberField.IsTotallyComplex K] →
+          {J : Type} → [inst_4 : Fintype J] → {U : Models K J} → (F : U.Continuation) → Spectrum (Gal K) F.Occurrence :=
+fun {K} [Field K] [NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K] {J} [Fintype J] {U} F =>
+  { dim := fun p => U.dim p.fst, freq := fun p => p.snd.fst, rep := fun p => U.rep p.fst, adj := ⋯ }
+def Quantitative.TwoEnds : {G : Type} → [inst : Group G] → [inst : Fintype G] → Signed G → ℝ → ℝ → ℝ → Prop :=
+fun {G} [Group G] [Fintype G] y a T c =>
+  |(seam G).μ y| ≤ c * Real.exp (a * |T| - T / 2) ∧ |(seam G).ν y| ≤ c * Real.exp (a * |T| + T / 2)
+def Quantitative.Controlled : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {D : Spectrum G Ω} → Control D → Signed G → ℝ → Prop :=
+fun {G Ω} [Group G] [Fintype G] {D} B x r =>
+  (∃ y, Allowance D x y ∧ cheap y r) ∧
+    ‖B.P x‖ ≤ r ∧ (Summable fun z => ATG.Spectral.hs (D.fourier x z) ^ 2) ∧ packetNorm D x ≤ r
+def Quantitative.combinedRank : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {D : Spectrum G Ω} → Control D → ℕ → ℕ :=
+fun {G Ω} [Group G] [Fintype G] {D} B k => max 2 (B.k + k)
+def Quantitative.combinedCost : {G Ω : Type} →
+  [inst : Group G] → [inst_1 : Fintype G] → {D : Spectrum G Ω} → Control D → (ℕ → ℝ) → ℝ :=
+fun {G Ω} [Group G] [Fintype G] {D} B C => 1 + 4 * liftCost C + |C B.k| + B.C * |C B.k|
+def Quantitative.Paid : {G Ω : Type} → [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → Signed G → ℝ → Prop :=
+fun {G Ω} [Group G] [Fintype G] D x r => ∃ u, Allowance D x u ∧ cheap u r
+def Quantitative.packetNorm : {G Ω : Type} → [inst : Group G] → [inst_1 : Fintype G] → Spectrum G Ω → Signed G → ℝ :=
+fun {G Ω} [Group G] [Fintype G] D x => √(∑' (z : Ω), ATG.Spectral.hs (D.fourier x z) ^ 2)
+def Quantitative.variation : ℕ → ℝ → ℝ :=
+fun n r => sensitivity (prev n) (cap r) * (2 + r)
+def Quantitative.sensitivity : {I : Type} → [inst : Fintype I] → [inst : DecidableEq I] → Equiv.Perm I → ℝ → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] p A => ↑(matchings p).card * ↑(Fintype.card I) * A ^ Fintype.card I
+def Quantitative.flat : (n : ℕ) → ℝ → Edge n → ℝ :=
+fun n r x => 4 * r + 1
+def Quantitative.Around : {n : ℕ} → ℝ → ℝ → (Edge n → ℝ) → Prop :=
+fun {n} r δ v => ∀ (j : Edge n), |flat n r j - v j| ≤ δ + δ
+def Quantitative.cap : ℝ → ℝ :=
+fun r => 1 + 6 * r + r ^ 2

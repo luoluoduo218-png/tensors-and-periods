@@ -1,0 +1,383 @@
+--- a/ATG/Fields.lean
++++ b/ATG/Fields.lean
+@@ -137,6 +137,11 @@
+   inertia := inertia v
+   frobenius := frob v
+   ramification := wild v
++  nonneg := by
++    intro t g
++    have h : 0 ≤ Real.log (q : ℝ) := Real.log_nonneg (by exact_mod_cast (above v).1.one_le)
++    unfold wild
++    positivity
+ 
+ def localDegree (v : fiber K q) :=
+   ramificationIdx (algebraMap ℤ (𝓞 K)) (rational q) v.val * (rational q).inertiaDeg v.val
+--- a/ATG/Level.lean
++++ b/ATG/Level.lean
+@@ -60,6 +60,7 @@
+   inertia : Subgroup G
+   frobenius : G
+   ramification : ℝ → G → ℝ
++  nonneg : ∀ t g, 0 ≤ ramification t g
+ 
+ namespace PrimeChart
+ variable (v : PrimeChart G) {M : ℝ}
+--- a/Axis/Sample.lean
++++ b/Axis/Sample.lean
+@@ -25,7 +25,7 @@
+   nontrivial _ := by decide
+   involution _ := by decide
+   atPrime _ := Unit
+-  data _ _ := ⟨⊥,1,fun _ _ => 0⟩
++  data _ _ := ⟨⊥,1,fun _ _ => 0,fun _ _ => le_rfl⟩
+   archWeight _ := 1
+   archNN _ := zero_le_one
+   primeWeight _ _ := 1
+--- a/Ring.lean
++++ b/Ring.lean
+@@ -1,3 +1,4 @@
++import Ring.Review
+ import Ring.Admissible
+ import Ring.Rows
+ import Ring.AllBoxes
+--- /dev/null
++++ b/Ring/Collision.lean
+@@ -0,0 +1,25 @@
++import Slots.Payments
++/-! Two distinct active labels with the same time. This is a test
++of the numeric cap, not a counterexample in a cohomological frame. -/
++set_option autoImplicit false
++noncomputable section
++open ATG.Cycle.Fine SlotBridge.Orbit
++namespace RingPaper.Collision
++abbrev Two := Multiplicative (Fin 2)
++def chart : PrimeChart Two where
++  inertia := ⊤
++  frobenius := 1
++  ramification := fun _ _ => 1
++  nonneg := fun _ _ => zero_le_one
++
++def k : Label chart := (0, ⟨Multiplicative.ofAdd 1,by simp [chart]⟩)
++
++theorem witness :
++    colour chart k ≠ colour chart (base chart) ∧ dt chart 2 k = 0 ∧
++    cap chart 2 0 k < bookContact chart 2 0 (fun _ _ => 1) (base chart) k := by
++  have time : dt chart 2 k = 0 := by simp [dt,k]
++  refine ⟨?_,time,collision _ _ _ _ _ time zero_lt_one⟩
++  simp only [colour,k,base,PrimeChart.coset,zpow_zero,mul_one]
++  change (Multiplicative.ofAdd (1 : Fin 2)) ≠ (1 : Two)
++  decide
++end RingPaper.Collision
+--- /dev/null
++++ b/Ring/Review.lean
+@@ -0,0 +1,103 @@
++import Ring.Main
++/-! Independent comparison of public inputs to Vol. I.
++No upstream result is declared as a global axiom. -/
++set_option autoImplicit false
++noncomputable section
++open CategoryTheory Limits NumberField SlotBridge Quantitative Finset
++open ATG.Cycle ATG.Cycle.Fine ATG.Cycle.Fine.Analytic ATG.Cycle.Fine.Fields
++open RimEuler RimEuler.Cells RimEuler.AllPairs
++namespace RingPaper.Review
++attribute [local instance] discrete atoms
++variable {n : ℕ} {K J : Type} [Field K] [NumberField K] [IsGalois ℚ K]
++  [IsTotallyComplex K] [Fintype J] {U : Models K J} {F : U.Continuation}
++  {W : Diagram n (level K)}
++
++def finiteChi (W : Diagram n (level K)) (Y : Divisor n (level K)) :=
++  ∑ j ∈ range (n+4), (-1:ℝ)^j * W.len.val ((finiteH W Y (j:ℤ)).small)
++
++theorem value (Y : Divisor n (level K)) : finiteChi W Y = chi W Y := rfl
++
++/-- L9188–9223, without any infinite series as an input. -/
++def forestText (W : Diagram n (level K)) (F : U.Continuation) :=
++  ∀ Y : Divisor n (level K), (Graph.asGraph (graph Y F.spectrum)).IsAcyclic →
++    finiteChi W Y = lambda W * poly Y F.spectrum univ
++
++theorem forest_iff : ForestLaw W F.spectrum ↔ forestText W F := by
++  constructor
++  · intro h Y g
++    exact (sums W Y).unique (h Y g)
++  · intro h Y g
++    rw [← h Y g]
++    exact sums W Y
++
++/-- L9461–9477 with S={i}. No sign assumption on the other entries. -/
++def deletionText (W : Diagram n (level K)) (F : U.Continuation) :=
++  ∀ (Y : Divisor n (level K)) (i : Edge n) (P : Pole (level K)),
++    Cells.Effective P →
++    ((Graph.asGraph (graph Y F.spectrum)).induce
++       (↑(univ.erase i) : Set (Edge n))).IsAcyclic →
++    finiteChi W (increase Y i P) - finiteChi W Y =
++      lambda W * mass P * poly Y F.spectrum (univ.erase i)
++
++theorem deletion_iff : EffectiveLaw W F.spectrum ↔ deletionText W F := by
++  constructor
++  · intro h Y i P p g
++    exact ((sums W _).sub (sums W _)).unique (h Y i P p g)
++  · intro h Y i P p g
++    rw [← h Y i P p g]
++    exact (sums W _).sub (sums W _)
++
++/-- Finite cohomology of the actual cones is the only additional
++object-existence fact needed in the reverse direction (L8118–8122). -/
++def finiteSlot (W : Diagram n (level K)) :=
++  ∀ (Y : Divisor n (level K)) i P (p : Cells.Effective P),
++    Nonempty (FiniteH W.embed (slot W Y i P p))
++
++theorem slot_iff (f : ForestLaw W F.spectrum) (c : finiteSlot W) :
++    SlotLaw W F.spectrum ↔ deletionText W F := by
++  refine ⟨fun a => deletion_iff.mp (from_slot (arch_total (K:=K)) f a), ?_⟩
++  intro h Y i P p
++  refine ⟨lambda W * mass P, ?_⟩
++  intro Z _ g
++  obtain ⟨u⟩ := c Z i P p
++  refine ⟨u,?_⟩
++  rw [← h Z i P p g]
++  exact slot_sum W Z i P p u
++
++theorem unit_iff : UnitObject W ↔ lambda W = 1 := by
++  refine ⟨normalized W, fun h => ?_⟩
++  let Q := finiteH W (reference n (level K)) 0
++  exact ⟨Q.small,h,⟨Q.iso⟩⟩
++
++/-- L1853–1860, constants absorbed at a fixed field. -/
++def countText (F : U.Continuation) :=
++  ∃ a b : ℝ, ∀ v : ℝ, ∀ s : Finset F.Occurrence, (∀ z ∈ s, |z.2.1-v| ≤ 1) →
++    ∑ z ∈ s, (U.dim z.1 : ℝ) ≤ a + b * Real.log (2+|v|)
++
++theorem count_iff : Nonempty (ZeroCount F) ↔ countText F := by
++  constructor
++  · rintro ⟨h⟩
++    refine ⟨h.C,h.C,fun v s p => ?_⟩
++    simpa only [mul_add,mul_one] using h.window v s p
++  · rintro ⟨a,b,h⟩
++    refine ⟨⟨|a|+|b|,by positivity,?_⟩⟩
++    intro v s p
++    have l : 0 ≤ Real.log (2+|v|) := Real.log_nonneg (by linarith [abs_nonneg v])
++    apply (h v s p).trans
++    rw [mul_add,mul_one]
++    exact add_le_add ((le_abs_self a).trans (le_add_of_nonneg_right (abs_nonneg b)))
++      (mul_le_mul_of_nonneg_right ((le_abs_self b).trans
++        (le_add_of_nonneg_left (abs_nonneg a))) l)
++
++theorem audited (z : countText F) (e : separatedFormula F)
++    (a : Corollary65 F) (w : WideLaw W F.spectrum)
++    (f : forestText W F) (d : deletionText W F)
++    (X : Divisor n (level K)) (u : circle X F.spectrum)
++    (o : Original (restrict (base W) (other X)).diagram (functions_spec (Gal K))) :
++    Manuscript W X F (lambda W) := by
++  obtain ⟨Z⟩ := count_iff.mpr z
++  exact equation_two Z e w (forest_iff.mpr f) X u o (direct F a)
++    (deletion_iff.mpr d)
++
++end RingPaper.Review
++
+--- a/Rings.lean
++++ b/Rings.lean
+@@ -1,3 +1,4 @@
++import Ring.Collision
+ import Ring.Gaussian
+ import Axis
+ import Ring
+--- a/Slots/Payments.lean
++++ b/Slots/Payments.lean
+@@ -17,7 +17,81 @@
+     extendPin L M P (L.place M v) = P v :=
+   (L.distinct M).extend_apply _ _ _
+ 
++namespace Orbit
++open scoped Classical
++variable (v : PrimeChart G) (q : ℕ) (x : ℝ)
++
++/-- Vol. I, local cost. Leave the entire extra term at equal time
++arbitrary. In particular it may be the upper ramification integral. -/
++def bookContact (extra : Label v → Label v → ℝ) (i j : Label v) :=
++  unitFee v q * min (exp (x + dt v q i)) (exp (x + dt v q j)) +
++    if dt v q i = dt v q j then extra i j else 0
++
++/-- Opposite points are base and k. The self contact is infinite,
++so its capped contribution is just the opposite contact. -/
++def bookRate (extra : Label v → Label v → ℝ) (k : Label v) (ord : Bool) (j : Label v) : ℝ :=
++  let m := bookContact v q x extra (base v) k
++  if j = base v then m
++  else min m (if ord then bookContact v q x extra (base v) j
++    else if j = k then m else bookContact v q x extra k j)
++
++def bookTerm (A : Seam S G) (a c : S) (g : G)
++    (extra : Label v → Label v → ℝ) (k : Label v) (ord : Bool) (j : Label v) : ℝ :=
++  (weight v q A a x g j + weight v q A c x g j) * bookRate v q x extra k ord j
++
++theorem cross (extra : Label v → Label v → ℝ) (k : Label v) (ne : dt v q k ≠ 0) :
++    bookContact v q x extra (base v) k = cap v q x k := by
++  have e : dt v q (base v) = 0 := by simp [dt,base]
++  rw [bookContact,e,if_neg (Ne.symm ne),add_zero,add_zero,cap]
++
++/-- An error in the old *domain* of Rule 3 is visible even on two
++labels of a single time. Disjoint labels alone do not imply cross. -/
++theorem collision (extra : Label v → Label v → ℝ) (k : Label v)
++    (same : dt v q k = 0) (pos : 0 < extra (base v) k) :
++    cap v q x k < bookContact v q x extra (base v) k := by
++  have e : dt v q (base v) = 0 := by simp [dt,base]
++  rw [bookContact,e,if_pos same.symm,add_zero,cap]
++  exact lt_add_of_pos_right _ pos
++
++private theorem capped (extra : Label v → Label v → ℝ)
++    (good : ∀ i j, 0 ≤ extra i j)
++    (nn : ∀ t g, 0 ≤ v.ramification t g)
++    (k i j : Label v) (bound : cap v q x k ≤ unitFee v q * exp (x + dt v q i)) :
++    min (cap v q x k) (bookContact v q x extra i j) =
++      min (cap v q x k) (contact v q x i j) := by
++  unfold bookContact contact
++  split
++  · rename_i e
++    rw [← e,min_self,min_eq_left (bound.trans (le_add_of_nonneg_right (good i j))),
++      min_eq_left (bound.trans (le_add_of_nonneg_right (nn _ _)))]
++  · rfl
++
++theorem bookRate_eq (hq : q.Prime) (extra : Label v → Label v → ℝ)
++    (good : ∀ i j, 0 ≤ extra i j)
++    (nn : ∀ t g, 0 ≤ v.ramification t g)
++    (k : Label v) (ne : dt v q k ≠ 0) (ord : Bool) (j : Label v) :
++    bookRate v q x extra k ord j = rate v q x k ord j := by
++  have unit : 0 ≤ unitFee v q :=
++    div_nonneg (log_nonneg (by exact_mod_cast hq.one_le)) (by positivity)
++  simp only [bookRate, cross v q x extra k ne, rate]
++  by_cases e : j = base v
++  · simp [e]
++  rw [if_neg e,if_neg e]
++  cases ord
++  · simp only [Bool.false_eq_true,if_false]
++    by_cases h : j = k
++    · simp [h]
++    rw [if_neg h,if_neg h]
++    exact capped v q x extra good nn k k j (mul_le_mul_of_nonneg_left (min_le_right _ _) unit)
++  · simp only [if_true]
++    apply capped v q x extra good nn
++    rw [show dt v q (base v) = 0 by simp [dt,base],add_zero]
++    exact mul_le_mul_of_nonneg_left (min_le_left _ _) unit
++
++end Orbit
++
+ structure Covers (L : Level G) (A : Seam S G) (a c : S) (p : L.All → ℝ) : Prop where
++  timeOrder : ∀ x g y h, 0 < A.val a x g → 0 < A.val c y h → y < x
+   effective : ∀ v, 0 ≤ p v
+   infinite : ∀ (v : L.Arch) x g, 0 < A.val a x g → ∀ y i,
+     Chart.other A c (L.conjugation v) g y i →
+@@ -26,7 +100,9 @@
+       t ≤ p (.inl v)
+   finite : ∀ q, q.Prime → ∀ (v : L.atPrime q) x g, 0 < A.val a x g →
+     ∀ k : Orbit.Label (L.data q v), 0 < Orbit.weight (L.data q v) q A c x g k →
+-    ∀ ord, ∃ t, HasSum (Orbit.term (L.data q v) q A a c x g k ord) t ∧ t ≤ p (.inr ⟨q,v⟩)
++    ∀ ord (extra : Orbit.Label (L.data q v) → Orbit.Label (L.data q v) → ℝ),
++      (∀ i j, 0 ≤ extra i j) →
++      ∃ t, HasSum (Orbit.bookTerm (L.data q v) q x A a c g extra k ord) t ∧ t ≤ p (.inr ⟨q,v⟩)
+ 
+ /-- This theorem never uses Rule 3. It certifies its numerical hypothesis. -/
+ theorem covers (L : Level G) (F : Functions A) (hc : A.cut c)
+@@ -35,7 +111,10 @@
+     (paid : ∀ v, 0 ≤ P v ∧ ∀ t ∈ ((L.places M).chart v).tests A c a, t ≤ P v) :
+     Covers L A a c (extendPin L M P) := by
+   have ca : A.cut a := by obtain ⟨_,_,_,_,_,_,t,_⟩ := ha; exact t
+-  refine ⟨?_,?_,?_⟩
++  have before : ∀ x g y h, 0 < A.val a x g → 0 < A.val c y h → y < x := by
++    intro x g y h hx hy
++    linarith [(thin_window ha _ _ hx).1,(wc _ _ hy).2]
++  refine ⟨before,?_,?_,?_⟩
+   · intro w
+     by_cases h : ∃ v, L.place M v = w
+     · obtain ⟨v,rfl⟩ := h
+@@ -51,7 +130,18 @@
+     change sInf t ≤ extendPin L M P (L.place M (.inl v))
+     rw [extend_at]
+     exact (paid (.inl v)).2 _ ⟨x,g,hx,y,i,hy,rfl⟩
+-  · intro q hq v x g hx k hk ord
++  · intro q hq v x g hx k hk ord extra good
++    have diff : Orbit.dt (L.data q v) q k ≠ 0 := by
++      have lt := before x g _ _ hx hk
++      intro eq
++      rw [eq,add_zero] at lt
++      exact lt_irrefl _ lt
++    have matchTerm : Orbit.bookTerm (L.data q v) q x A a c g extra k ord =
++        Orbit.term (L.data q v) q A a c x g k ord := by
++      funext j
++      rw [Orbit.bookTerm,Orbit.term,Orbit.bookRate_eq _ _ _ hq extra good
++        (L.data q v).nonneg k diff]
++    rw [matchTerm]
+     have xw : x ∈ Set.Icc 1 M := thin_window ha x g hx
+     obtain ⟨⟨r,rfl⟩,⟨j,rfl⟩⟩ := Orbit.blue_active (L.data q v) hq wc xw hk
+     refine ⟨_, Orbit.full_sum (L.data _ v) F r ha hρ hc wc hx j ord,?_⟩
+--- a/verify.py
++++ b/verify.py
+@@ -368,8 +368,8 @@
+                     "KERNEL PASS RimEuler.Cells.Test.arbitrary_with_anchor" in out,
+                     "Incomplete replay")
+             names=re.findall(r"^KERNEL PASS (.+)$",out,re.M)
+-            require(len(set(names))==len(names)==422 and
+-                    sum(s.startswith("RingPaper.") for s in names)==172,"Incomplete kernel replay list")
++            require(len(set(names))==len(names)==433 and
++                    sum(s.startswith("RingPaper.") for s in names)==180,"Incomplete kernel replay list")
+             (log/"replay.log").write_text(out)
+         checks = {"ring":rings,"ring_inputs":ring_inputs,"axis":axis_audit,"cell":cell_audit,"audit":audit,"replay":replay,"inputs":inputs,
+                   "slots":slots_audit,"external":axis_inputs,"cases":case_tests}
+--- a/verify/Replay.lean
++++ b/verify/Replay.lean
+@@ -464,7 +464,18 @@
+             `RingPaper.GaussianControl.distinguishes,
+             `RingPaper.Difference.top,
+             `RingPaper.Difference.trace_box,
+-            `RingPaper.Difference.all_boxes] do
++            `RingPaper.Difference.all_boxes,
++            `SlotBridge.Orbit.cross,
++            `SlotBridge.Orbit.collision,
++            `SlotBridge.Orbit.bookRate_eq,
++            `RingPaper.Collision.witness,
++            `RingPaper.Review.value,
++            `RingPaper.Review.forest_iff,
++            `RingPaper.Review.deletion_iff,
++            `RingPaper.Review.slot_iff,
++            `RingPaper.Review.unit_iff,
++            `RingPaper.Review.count_iff,
++            `RingPaper.Review.audited] do
+     if !defs.contains n then throw (IO.userError s!"Missing target {n}")
+     IO.println s!"KERNEL PASS {n}"
+   IO.println "No local axioms. All listed kernel declarations replayed."
+--- a/verify/upstream.sha256
++++ b/verify/upstream.sha256
+@@ -21,7 +21,7 @@
+ 5adc46d8a269e821670d2f8de69d647afdff7f3d903d0d2342f8ca9f65f27eb7  ATG/Defect.lean
+ 7e7c4d96cdc474e11edc1f2627a3c97860fcbe76235cfad0cdec33c185e156ac  ATG/Density.lean
+ 99acfa29d498cd9a0928cf9d50ccab89ca0e5751ef031c541b9c4e46046b4de4  ATG/Euler.lean
+-e4af11fcc939b31df1ca7666b3dce1e60d5b3489388158b917be9263ac22a007  ATG/Fields.lean
++1bb103038678d10f06b8e505af6b8e66069db4307c19950ab076e4cc42dcfbf8  ATG/Fields.lean
+ c34e4bf61e86f06732bcff979a6f6379afe611269458302fbbb6a7f854f86e2b  ATG/Fine.lean
+ 24797374c354bcae87d70fef7c61ec622010a154e065b12bd64b0db0f2011da3  ATG/Forest.lean
+ 55efd38bddbcddb6129d2ccc30b1b868c643596bebde339764dd5225302eab30  ATG/Fourier.lean
+@@ -33,7 +33,7 @@
+ 9f4ec976001b9d42488bb1662cb05cc22b33a94d6729cd7509070b6eea74e682  ATG/Haar.lean
+ 3a56f4980b380b40d632cf71e5066abac56edfdd029bf0006a9e04a7e8c807fa  ATG/Integral.lean
+ d6c6bf98070194e1f9747b57f7f433aea242e95e62aceca85f72d92b833de93e  ATG/Jet.lean
+-c7798d318d4d4a4bf0e6015366ef4778dbda12bbbd0b0908d18127af1865a7f0  ATG/Level.lean
++50872a1a07f8d3fe0aa09913dbc7168df720b979da56a52cec06392babbfafc3  ATG/Level.lean
+ 1662f89713ef1989aee0b918879d39c9e16cfa269ef161de64d356f364dd2931  ATG/LocalCost.lean
+ 2ecfef20cc51b6b1ca4ca7b30024ed9db5127372d070a0d02063c557c5a9557b  ATG/Matching.lean
+ 827b93538a8ce6bc99f34dc5ab56074c86873e0bcf5c1d21eb5a7c59f8683b7d  ATG/OneSided.lean
+@@ -146,7 +146,7 @@
+ 3c8f24260cebc3cb8a3c36a28f617b1fb1ee81c19d4ac51332333de0d26418e4  Axis/Reference.lean
+ ac93952d72d10c0b752099418f3fba2a1613e42bc7f39407e87544f161816b30  Axis/Residual.lean
+ d4a37ff2ea7726b74e346ae2a2703609653f9ee6fc29f89ae83343e79b60e23d  Axis/Ring.lean
+-f28226fb7c83ffa3702293cc036df25a77932fa50ca0098ad96b9e424c915978  Axis/Sample.lean
++58755c49c0622636450fd72d710d9b43216e3b68089099d601f7e11579bd36a3  Axis/Sample.lean
+ c542d2cfc60d0a60e2f6368a7df0e72408e40b751a0810000f18942300cfe045  Axis/Scores.lean
+ 017bdf439a13a23256cd9a1b7d3e92b6aa7b10753e89b54bc42a7bb5d60f7861  Axis/Sides.lean
+ b00cc0aba03008158ddc510388bb3bc05d48dea70bed33d0e3890eb64f0db0b8  Axis/Signed.lean
+@@ -246,7 +246,7 @@
+ 4262631714bf76edfac8987270c2a99d048dcad026c2371156e2b92f0a8c7346  Slots/Orbit.lean
+ 2afca58577ac10563a4d99c411465aa32c45e41c6bee0cfed74adaa6b5d18583  Slots/Original.lean
+ 31737cdd7f125c6d2bdf3f57870bab2770af4e8225972fa9d4e77a9030abac88  Slots/Paths.lean
+-b8c2133c30f268582c4a1dc8d7bc8d9e3097173c31c9a62be879109d41b17720  Slots/Payments.lean
++5066e19d62a8481ab9cf35f7fc1903aa84bdd9c7ea55767d41c5fc634cb66b4c  Slots/Payments.lean
+ f85867574354a0fec9cd79fee6094c696ae90dca5d953c434099f0f460a44212  Slots/Pieces.lean
+ b11a5a472ae7581893d24a1be595b7e36faced5190659611954e58db77c946ad  Slots/Propagation.lean
+ c780d8d7407f9c68ee4e423d25cdc74f86d68fea3f06cf94d96781ebe83286ce  Slots/Raw.lean

@@ -1,0 +1,8 @@
+REJECT drop the equal-time term
+  Clean PASS. Challenge.lean:54:30: error: application type mismatch
+REJECT admit coincident times
+  Clean PASS. Challenge.lean:138:24: error: application type mismatch
+REJECT double the price of deletion
+  Clean PASS. Challenge.lean:45:45: error: application type mismatch
+REJECT feed Manuscript to input scanner
+  Clean PASS. Challenge.lean:63:0: error: answer or derived input RingPaper.equation_two RingPaper.Manuscript

@@ -1,0 +1,2 @@
+PASS mixed poles 10800, both signs 3660, nonzero effect of time 10560
+PASS half-open overlap, mass -1/2, positive 1/2, negative 1

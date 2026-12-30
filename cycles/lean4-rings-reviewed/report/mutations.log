@@ -1,0 +1,78 @@
+REJECT Balance.undo_balance / thickness uses wrong exponent
+  Clean prefix PASS. Balance.lean:57:41 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Room.room / endpoint constant used at the centre
+  Clean prefix PASS. Room.lean:41:74 application type mismatch
+REJECT Room.room_iff / gap between half-lines removed
+  Clean prefix PASS. Room.lean:23:30 type mismatch
+REJECT Harmonic.packet_balanced / frequency sign reversed
+  Clean prefix PASS. Harmonic.lean:71:84 unsolved goals
+REJECT Harmonic.packet_balanced / missing uniform normalization
+  Clean prefix PASS. Harmonic.lean:71:84 unsolved goals
+REJECT Book.book_packet / missing matrix inverse
+  Clean prefix PASS. Book.lean:25:40 unsolved goals
+REJECT Uniform.dg_probability / measure not normalized
+  Clean prefix PASS. Uniform.lean:18:48 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Corollary.integralF_strip / Artin shift reversed
+  Clean prefix PASS. Corollary.lean:25:2 type mismatch
+REJECT Direct.at_occurrence / derivative one instead of zero
+  Clean prefix PASS. Direct.lean:44:46 application type mismatch
+REJECT Written.written_iff / opposite translation
+  Clean prefix PASS. Written.lean:53:6 type mismatch
+REJECT Interpolation.Output.bound / derivative loss removed
+  Clean prefix PASS. Interpolation.lean:66:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Tail.tail_integral / left kernel sign
+  Clean prefix PASS. Tail.lean:68:42 unsolved goals
+REJECT Tail.tail_iff / allow endpoint output decay
+  Clean prefix PASS. Tail.lean:36:38 application type mismatch
+REJECT Limits.right_rate / allow endpoint input decay
+  Clean prefix PASS. Limits.lean:19:56 application type mismatch
+REJECT Mass.Output.masses / translation sign of first mass
+  Clean prefix PASS. Mass.lean:36:4 type mismatch
+REJECT Mass.Output.masses / translation sign of second mass
+  Clean prefix PASS. Mass.lean:39:4 type mismatch
+REJECT Ray.ray_integral / left and right coefficients interchanged
+  Clean prefix PASS. Ray.lean:23:2 unsolved goals
+REJECT Padding.Fixed.field / order weakened backwards
+  Clean prefix PASS. Padding.lean:24:60 application type mismatch
+REJECT Order.first_index / control off by one
+  Clean prefix PASS. Order.lean:23:2 omega could not prove the goal:
+REJECT Switch.Interpolate.switch / same sign in switch
+  Clean prefix PASS. Switch.lean:30:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Switch.Interpolate.four / two switches on same side
+  Clean prefix PASS. Switch.lean:45:65 application type mismatch
+REJECT Incident.incident_bound / incorrect chord endpoint
+  Clean prefix PASS. Incident.lean:32:6 type mismatch, term
+REJECT Incident.incident_bound / wrong incoming rim charge
+  Clean prefix PASS. Incident.lean:25:35 application type mismatch
+REJECT Amplitude.built / reversed pulse rotation
+  Clean prefix PASS. Amplitude.lean:68:26 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Transfer.output_jet / arbitrary-order derivative lost
+  Clean prefix PASS. Transfer.lean:29:56 application type mismatch
+REJECT Joint.Interpolate.joint / incorrect simultaneous rank
+  Clean prefix PASS. Joint.lean:46:39 type mismatch
+REJECT Trade.Fixed.trade / wrong opposite endpoint exponent
+  Clean prefix PASS. Trade.lean:38:22 application type mismatch
+REJECT Pieces.split_cheap / loss of one endpoint in allowance
+  Clean prefix PASS. Pieces.lean:39:43 application type mismatch
+REJECT ShiftWidth.regular_width / one wide budget counts just one incidence
+  Clean prefix PASS. ShiftWidth.lean:44:66 application type mismatch
+REJECT Bracket.hzero_sub / wrong direction of lower section inequality
+  Clean prefix PASS. Bracket.lean:20:2 type mismatch
+REJECT Bracket.bracket / add instead of subtract positive part
+  Clean prefix PASS. Bracket.lean:33:43 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Variation.energy_norm / missing energy half
+  Clean prefix PASS. Variation.lean:19:2 tactic 'rfl' failed, the left-hand side
+REJECT SectionThree.small_edge / missing small edge factor
+  Clean prefix PASS. SectionThree.lean:41:76 application type mismatch
+REJECT Small.squeeze_bound / reverse claimed signed correction
+  Clean prefix PASS. Small.lean:40:6 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+REJECT Audit / nested old structure
+  Clean PASS. PREMISES PaddingAudit.smuggled: forbidden dependency ATG.Cycle.Fine.Analytic.Padding
+REJECT Audit / aliased allowance
+  Clean PASS. PREMISES PaddingAudit.extra: forbidden dependency ATG.Cycle.Fine.Analytic.Allowance
+REJECT Audit / extra assumption
+  Clean PASS. PaddingAudit.extra: binder heads changed
+REJECT Audit / recycled mass estimate
+  Clean PASS. BODY PaddingAudit.paid: forbidden dependency ATG.Cycle.Fine.Analytic.cheap
+REJECT Audit / recycled ring theorem
+  Clean PASS. BODY PaddingAudit.recycled: forbidden dependency ATG.Cycle.Fine.Fields.cycle_book
